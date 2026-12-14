@@ -34,3 +34,11 @@ fuente futura y permisos para distribución pública del catálogo definitivo.
   que declara integration_test en Android a 1.2.0 y 3.3.0 respectivamente.
   Evita resolver metadatos de versiones en cada build. Revisar al actualizar
   Flutter; no cambia dependencias de negocio ni configuración global.
+
+- D013: retirar dependencias sin uso (dio, connectivity_plus, json_annotation,
+  intl, path_provider, collection). Ninguna se importaba; dio y
+  connectivity_plus contradecían el enfoque offline-first y la segunda añadía
+  ACCESS_NETWORK_STATE al APK. Verificado: analyze sin problemas, 37 pruebas y
+  APK debug compilado. Reincorporar solo cuando una función real lo requiera.
+- D014: AGENTS.md es la fuente única de instrucciones para cualquier agente;
+  CLAUDE.md solo la importa. No duplicar reglas por herramienta.
