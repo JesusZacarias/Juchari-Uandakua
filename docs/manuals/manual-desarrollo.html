@@ -1,0 +1,81 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Juchári Uandákua · Manual del MVP</title><style>
+:root{color-scheme:light;--purple:#5e4a9c;--ink:#2d2d2d;--muted:#60606a}
+*{box-sizing:border-box}body{margin:0;background:#f7f7fa;color:var(--ink);font:17px/1.7 system-ui,sans-serif}
+header{padding:64px 24px 48px;background:radial-gradient(at 10% 10%,#c5b9e6,transparent 65%),radial-gradient(at 95% 15%,#bfe3ce,transparent 60%),#f3eab5}
+header>div,main{max-width:1000px;margin:auto}h1{font-size:clamp(32px,5vw,54px);line-height:1.1;color:var(--purple);margin:16px 0}
+h2{line-height:1.3;color:var(--purple);font-size:26px}h3{font-size:19px}a{color:var(--purple)}
+.eyebrow{letter-spacing:.15em;text-transform:uppercase;font-size:12px;font-weight:750}.lead{max-width:680px;font-size:20px}
+main{padding:24px}section{background:white;border:1px solid #e6e2ef;border-radius:24px;padding:28px;margin:24px 0}
+.badge{display:inline-block;background:#ffffffbd;border:1px solid #ffffff;padding:6px 14px;border-radius:30px;font-size:14px}
+nav{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:24px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0edf7;border-radius:16px;padding:20px;font-size:14px}
+code{font-family:Consolas,monospace}li{margin:10px 0}.flow{display:flex;flex-wrap:wrap;gap:12px}.flow span{background:#f0edf7;padding:14px;border-radius:16px}
+.note{border-left:4px solid #7dbe9e;padding:12px 18px;background:#eef7f2}footer{padding:24px;text-align:center;color:var(--muted)}
+@media(max-width:500px){main{padding:12px}section{padding:20px}header{padding-top:40px}}@media print{body{background:white}section{break-inside:avoid}nav{display:none}}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+figure{margin:0}figure img{width:100%;border-radius:18px;border:1px solid #ded9eb}
+figcaption{font-size:13px;color:#60606a;margin-top:8px}table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:12px;border-bottom:1px solid #eee;vertical-align:top}
+</style></head><body>
+<header><div><div class="eyebrow">Manual técnico y de estudio</div><h1>Juchári Uandákua</h1><p class="lead">De una palabra documentada a un diccionario offline: cómo se construye y comprueba el MVP.</p><span class="badge">Inicio · Diccionario · Favoritos · Créditos</span><nav aria-label="Secciones"><a href="#result">Resultado</a><a href="#views">Vistas</a><a href="#architecture">Arquitectura</a><a href="#search">Búsqueda</a><a href="#tests">Pruebas</a><a href="#extend">Continuar</a></nav></div></header><main>
+<section id="result"><h2>01 · El recorrido completo</h2>
+<p>Inicio → buscar en ambos idiomas → explorar una categoría → abrir detalle → guardar una palabra → consultarla en Favoritos. Créditos conserva la relación con la publicación y su autor. Las funciones esenciales usan SQLite sin cuenta ni internet.</p>
+<p class="note">flutter analyze: sin problemas. flutter test: 37 pruebas aprobadas. Android: APK debug generado; recorrido del MVP y persistencia entre dos procesos aprobados en Pixel 6 emulado (Skia).</p><p>Aprender y Progreso permanecen identificados como próximos pasos. Consultar o guardar una palabra no cuenta como aprendizaje.</p></section>
+<section id="views"><h2>02 · Las vistas del MVP</h2><div class="gallery"><figure><a href="../evidence/mvp/01-home.png"><img src="../evidence/mvp/01-home.png" alt="01-home"></a><figcaption>01-home</figcaption></figure><figure><a href="../evidence/mvp/02-dictionary-search.png"><img src="../evidence/mvp/02-dictionary-search.png" alt="02-dictionary-search"></a><figcaption>02-dictionary-search</figcaption></figure><figure><a href="../evidence/mvp/03-word-detail.png"><img src="../evidence/mvp/03-word-detail.png" alt="03-word-detail"></a><figcaption>03-word-detail</figcaption></figure><figure><a href="../evidence/mvp/04-favorites.png"><img src="../evidence/mvp/04-favorites.png" alt="04-favorites"></a><figcaption>04-favorites</figcaption></figure><figure><a href="../evidence/mvp/05-dictionary.png"><img src="../evidence/mvp/05-dictionary.png" alt="05-dictionary"></a><figcaption>05-dictionary</figcaption></figure><figure><a href="../evidence/mvp/06-categories.png"><img src="../evidence/mvp/06-categories.png" alt="06-categories"></a><figcaption>06-categories</figcaption></figure><figure><a href="../evidence/mvp/07-credits.png"><img src="../evidence/mvp/07-credits.png" alt="07-credits"></a><figcaption>07-credits</figcaption></figure><figure><a href="../evidence/mvp/08-favorites-empty.png"><img src="../evidence/mvp/08-favorites-empty.png" alt="08-favorites-empty"></a><figcaption>08-favorites-empty</figcaption></figure></div>
+<p>Capturas del árbol Flutter ejecutado en Android y revisadas visualmente. El libro de Home es una identidad provisional; el emblema definitivo se incorporará desde el recurso original. Cada pantalla es desplazable y se prueba con texto grande.</p></section>
+<section id="architecture"><h2>03 · Responsabilidades y organización</h2>
+<div class="flow"><span>Widget → Controller</span><span>UseCase → Repository</span><span>DataSource → SQLite</span></div>
+<pre><code>lib/core/                  tema, componentes, base, DI y rutas
+lib/features/home/         Inicio y accesos
+lib/features/dictionary/   búsqueda, categorías, detalle y modelos
+lib/features/favorites/    contrato, persistencia y estado compartido
+lib/features/credits/      fuentes documentales y su presentación
+assets/content/            vocabulario y referencias
+test/                      reglas, controladores, datos y widgets
+integration_test/          recorrido móvil real</code></pre>
+<p>Domain no importa widgets ni SQLite. Data convierte filas y consulta almacenamiento. Presentation representa estados y captura acciones. GetIt registra dependencias; Riverpod expone estados e inyecta contratos sustituibles en pruebas.</p>
+<p>Conservamos el stack original de Juchári Uandákua. SurtiDespensa inspiró el orden de trabajo, los repositorios de prueba y el manual; aquí permanecen Riverpod, StateNotifier y casos de uso en lugar de migrar a sus ViewModels con Provider.</p></section>
+<section id="search"><h2>04 · Una búsqueda de principio a fin</h2>
+<ol><li>WordSearch recibe texto y DictionaryScreen espera 280 ms después de la última edición.</li><li>DictionaryController publica carga y asigna un número a la solicitud.</li><li>SearchWordsUseCase elimina espacios exteriores y envía texto y categoría al contrato.</li><li>DictionaryLocalDataSource filtra categoría en SQLite y compara ambas palabras en Dart.</li><li>Solo la solicitud más reciente publica resultados; la lista construye tarjetas bajo demanda.</li></ol>
+<pre><code>final ticket = ++_request;
+final words = await searchWordsUseCase(query: state.query,
+    categoryId: state.categoryId);
+if (mounted &amp;&amp; ticket == _request) {
+  state = state.copyWith(words: words, isLoading: false);
+}</code></pre>
+<p>El número de solicitud evita que buscar «a» y luego «ajo» termine mostrando un resultado antiguo. Debounce reduce trabajo; no sustituye esta protección contra respuestas fuera de orden.</p>
+<p>La búsqueda conserva tildes, ï y apóstrofos. SQLite NOCASE no cubre todo Unicode: para las diez entradas se usa comparación literal en Dart. Antes de un catálogo grande se medirá el coste y se diseñará un índice con migración.</p></section>
+<section id="data"><h2>05 · Datos reales y favoritos</h2>
+<p>WordModel respeta la columna existente <code>create_at</code> y serializa DateTime como texto ISO UTC. <code>favorites</code> usa <code>created_at</code>. No se renombró el esquema.</p>
+<p>SeedCatalog valida el lote antes de escribir. SeedImporter inserta o actualiza categorías, palabras y ejemplos dentro de una transacción. Repetirlo no duplica entradas ni borra favoritos.</p>
+<pre><code>await actions.set(word.id, favorite);
+// La interfaz cambia después de confirmar la escritura.
+// Un error conserva el estado anterior y permite reintentar.</code></pre>
+<p>FavoritesController es compartido: guardar en Detalle actualiza las estrellas del Diccionario y la lista de Favoritos. El DataSource usa una clave primaria para impedir duplicados y claves foráneas para rechazar favoritos huérfanos.</p>
+<p class="note">Para anotar: una transacción confirma todo el lote o revierte todo. UPDATE conserva referencias; REPLACE puede eliminar una fila antes de reinsertarla.</p></section>
+<section id="credits"><h2>06 · Fuentes y colaboración</h2>
+<p>El catálogo JSON vincula cada ID de palabra con una publicación y página. CreditsRepository transforma esos metadatos en ContentSource y WordReference. El detalle muestra procedencia; Créditos presenta autor, editorial, edición y un enlace copiable.</p>
+<p>Los errores al leer fuentes no bloquean la consulta textual. Los colaboradores se incorporarán con consentimiento. Las diez entradas están documentadas, con revisión comunitaria pendiente. No se inventan ejemplos ni pronunciaciones.</p>
+<p>Para transcribir las hojas: <a href="../content/README.md">guía de captura</a> y <a href="../content/words-template.csv">plantilla CSV</a>. La conversión y revisión editorial preceden a la importación; no existe todavía un selector de CSV en la app.</p></section>
+<section id="tests"><h2>07 · Pruebas antes de programar</h2>
+<p>Se escribieron primero las pruebas del MVP. La primera ejecución falló por contratos y pantallas faltantes; después se construyeron repositorios, controladores y vistas para satisfacer esos comportamientos.</p>
+<table><tr><th>Nivel</th><th>Evidencia que aporta</th></tr>
+<tr><td>Modelos y casos de uso</td><td>Fechas, traducciones, referencias, detalle e identificadores válidos.</td></tr>
+<tr><td>Controladores</td><td>Errores y reintentos, carrera entre búsquedas, carga de categorías y favoritos.</td></tr>
+<tr><td>SQLite real</td><td>Reapertura, integridad, ausencia de duplicados y rollback.</td></tr>
+<tr><td>Widgets</td><td>Navegación, estados visibles, filtros, créditos y texto 2x en 320 px.</td></tr>
+<tr><td>Android</td><td>Integración con sqflite móvil y capturas del recorrido.</td></tr></table>
+<pre><code>dart format lib test integration_test test_driver
+flutter analyze
+flutter test
+flutter build apk --debug
+flutter drive --driver=test_driver/integration_test.dart   --target=integration_test/mvp_flow_test.dart -d emulator-5554</code></pre>
+<p>El driver guarda capturas para inspección visual; no son comparaciones golden automáticas. Al terminar la integración, generar de nuevo el APK normal con lib/main.dart y verificar persistencia tras detener y reabrir completamente.</p></section>
+<section><h2>Alcance de la evidencia visual</h2><p>Las ocho capturas provienen de RenderRepaintBoundary en Pixel 6 emulado, con Skia (--no-enable-impeller). No incluyen barras del sistema. Se revisaron y corrigieron letras recortadas en tarjetas. La captura nativa del emulador se bloqueaba; queda pendiente probar el renderer predeterminado en un dispositivo físico.</p><p>La prueba de reinicio usa --keep-app-running para impedir que flutter drive desinstale la aplicación al terminar. Se fuerza el cierre entre el guardado y la consulta del favorito.</p></section><section id="android"><h2>08 · Compilación y herramientas</h2>
+<p>El proyecto inicial combinaba Java 25 con Gradle 8.12. Se alineó Android con las plantillas del Flutter 3.47 instalado: Gradle 9.3.1, AGP 9.1.0, Kotlin 2.4.0 y bytecode 17. Esta actualización afecta herramientas de compilación, no el esquema ni las reglas del producto.</p>
+<p>Se conserva applicationId <code>com.example.juchari_uandakua</code> hasta definir identidad de publicación. El APK debug es instalable para pruebas; la firma de distribución necesita una decisión posterior.</p></section>
+<section id="extend"><h2>09 · Agregar una funcionalidad</h2>
+<ol><li>Describe una conducta verificable y escribe su prueba.</li><li>Modela reglas en Domain y reutiliza Word cuando corresponda.</li><li>Agrega contrato y persistencia con una responsabilidad concreta.</li><li>Coordina mediante un controller; contempla carga, vacío, contenido y error.</li><li>Conecta rutas y widgets reutilizando tema, tarjetas y estados.</li><li>Prueba el recorrido, inspecciona el diseño, compila y actualiza contexto y manual.</li></ol>
+<p>Lecciones, progreso real, audio y sincronización se desarrollarán después. Los repositorios permiten ampliar las fuentes de datos sin consultar servicios desde widgets. No existe un backend seleccionado.</p>
+<p>Estudia en este orden: reglas → entidades → contratos → DataSources → casos de uso → controllers/providers → pantallas → pruebas. Consulta <a href="../changes/002-mvp-views.md">el registro de archivos del incremento</a>.</p></section>
+</main><footer>Juchári Uandákua · Documento vivo</footer></body></html>

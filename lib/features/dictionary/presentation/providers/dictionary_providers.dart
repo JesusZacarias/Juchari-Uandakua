@@ -1,19 +1,32 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
-import 'package:juchari_uandakua/core/di/injection_container.dart';
-import 'package:juchari_uandakua/features/dictionary/domain/use_cases/get_all_words_use_case.dart';
-import 'package:juchari_uandakua/features/dictionary/domain/use_cases/get_word_by_id_use_case.dart';
-import 'package:juchari_uandakua/features/dictionary/domain/use_cases/search_words_use_case.dart';
-import 'package:juchari_uandakua/features/dictionary/presentation/controller/dictionary_controller.dart';
-import 'package:juchari_uandakua/features/dictionary/presentation/controller/states/dictionary_state.dart';
+import '../../../../core/di/injection_container.dart';
+import '../../domain/repositories/dictionary_repository.dart';
+import '../../domain/entities/word_detail.dart';
+import '../../domain/use_cases/get_all_words_use_case.dart';
+import '../../domain/use_cases/get_word_by_id_use_case.dart';
+import '../../domain/use_cases/search_words_use_case.dart';
+import '../../domain/use_cases/get_categories_use_case.dart';
+import '../../domain/use_cases/get_word_detail_use_case.dart';
+import '../controller/dictionary_controller.dart';
+import '../controller/states/dictionary_state.dart';
 
-// Provider principal del controller
-// Riverpod solo maneja estados
-// Las dependecias vienen desde GetIT (injection_container).
-final dictionaryControllerProvider =
-    StateNotifierProvider<DictionaryController, DictionaryState>((ref) {
+// Los contratos pueden sustituirse en pruebas sin modificar ninguna pantalla.
+final dictionaryRepositoryProvider = Provider<DictionaryRepository>(
+  (ref) => sl(),
+);
+final dictionaryControllerProvider = StateNotifierProvider.autoDispose
+    .family<DictionaryController, DictionaryState, String>((ref, query) {
+      final repo = ref.watch(dictionaryRepositoryProvider);
       return DictionaryController(
-        sl<GetAllWordsUseCase>(),
-        sl<SearchWordsUseCase>(),
-        sl<GetWordByIdUseCase>(),
-      );
+        GetAllWordsUseCase(repo),
+        SearchWordsUseCase(repo),
+        GetWordByIdUseCase(repo),
+        GetCategoriesUseCase(repo),
+      )..initialize(query: query);
     });
+final wordDetailProvider = FutureProvider.autoDispose
+    .family<WordDetail?, String>(
+      (ref, id) =>
+          GetWordDetailUseCase(ref.watch(dictionaryRepositoryProvider))(id),
+    );

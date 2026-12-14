@@ -1,0 +1,36 @@
+# Decisiones y glosario
+
+- D001: conservar Flutter, Riverpod/StateNotifier, GetIt, GoRouter y sqflite.
+- D002: conservar el esquema v1 y corregir mapeos antes de migrar.
+- D003: catálogo local JSON con IDs estables y fuentes por entrada.
+- D004: no borrar contenido ausente de un lote ni favoritos durante importación.
+- D005: créditos forman parte del MVP; colaboradores con consentimiento.
+- D006: diez entradas documentadas para probar, pendientes de revisión local.
+- D007: sqflite_common_ffi solo para probar SQLite real en escritorio; producción
+  móvil conserva sqflite. Aporta evidencia de transacciones e integridad a cambio
+  de una dependencia de desarrollo.
+
+Repository: contrato de acceso a datos. DataSource: operaciones específicas de
+SQLite. Controller: acciones y estado dibujable. Transacción: todas las
+escrituras se confirman juntas o ninguna. Idempotencia: repetir una operación
+con el mismo contenido no crea duplicados. Seed: lote inicial empaquetado.
+Migración: cambio versionado del esquema conservando datos existentes.
+
+Pendientes: confirmar plataforma definitiva, comunidad/variante de las hojas,
+fuente futura y permisos para distribución pública del catálogo definitivo.
+
+- D008: adaptar Android a las plantillas del SDK instalado para resolver Java 25 /
+  Gradle 8.12. Referencias: https://docs.gradle.org/current/userguide/compatibility.html
+  y https://developer.android.com/build/releases/agp-9-1-0-release-notes .
+  Introduce actualización de herramientas, sin cambios en esquema o arquitectura.
+- D009: búsqueda literal con toLowerCase de Dart después de filtrar categoría en
+  SQLite; evita limitación ASCII de NOCASE y comodines involuntarios. Coste O(n)
+  adecuado al lote inicial; medir e indexar antes de ampliar considerablemente.
+- D010: integration_test del SDK para comprobar el recorrido en Android y capturar
+  evidencia; las capturas se inspeccionan, no equivalen a comparación golden.
+- D011: iconografía de libro provisional en Home; no reconstruir emblemas culturales.
+
+- D012: fijar las versiones dinámicas runner/rules 1.2+ y espresso-core 3.3+
+  que declara integration_test en Android a 1.2.0 y 3.3.0 respectivamente.
+  Evita resolver metadatos de versiones en cada build. Revisar al actualizar
+  Flutter; no cambia dependencias de negocio ni configuración global.

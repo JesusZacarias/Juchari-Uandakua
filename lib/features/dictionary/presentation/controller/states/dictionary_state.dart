@@ -1,28 +1,37 @@
-// Representa el estado de la pantalla del diccionario
-import 'package:juchari_uandakua/features/dictionary/domain/entities/word.dart';
+import '../../../domain/entities/word.dart';
+import '../../../domain/entities/category.dart';
 
 class DictionaryState {
-  // Lista de palabras que se muestran en pantalla
   final List<Word> words;
-
-  // Indica si esta cargando informacion
+  final List<Category> categories;
   final bool isLoading;
-
-  // Mensaje de error
   final String? error;
-
-  DictionaryState({this.words = const [], this.isLoading = false, this.error});
-
-  // Permite crear una copia modificada solo ciertos valores
+  final String query;
+  final String? categoryId;
+  const DictionaryState({
+    this.words = const [],
+    this.categories = const [],
+    this.isLoading = false,
+    this.error,
+    this.query = '',
+    this.categoryId,
+  });
   DictionaryState copyWith({
     List<Word>? words,
+    List<Category>? categories,
     bool? isLoading,
     String? error,
-  }) {
-    return DictionaryState(
-      words: words ?? this.words,
-      isLoading: isLoading ?? this.isLoading,
-      error: error,
-    );
-  }
+    String? query,
+    String? categoryId,
+    bool clearCategory = false,
+  }) => DictionaryState(
+    words: words == null ? this.words : List.unmodifiable(words),
+    categories: categories == null
+        ? this.categories
+        : List.unmodifiable(categories),
+    isLoading: isLoading ?? this.isLoading,
+    error: error,
+    query: query ?? this.query,
+    categoryId: clearCategory ? null : categoryId ?? this.categoryId,
+  );
 }

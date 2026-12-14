@@ -2,6 +2,7 @@ import 'package:juchari_uandakua/features/dictionary/domain/entities/word.dart';
 
 class WordModel extends Word {
   final DateTime createdAt;
+
   WordModel({
     required super.id,
     required super.wordPur,
@@ -13,23 +14,22 @@ class WordModel extends Word {
 
   factory WordModel.fromMap(Map<String, dynamic> map) {
     return WordModel(
-      id: map['id'],
-      wordPur: map['word_pur'],
-      wordEs: map['word_es'],
-      phonetic: map['phonetic'],
-      categoryId: map['category_id'],
-      createdAt: map['created_at'],
+      id: map['id'] as String,
+      wordPur: map['word_pur'] as String,
+      wordEs: map['word_es'] as String,
+      phonetic: map['phonetic'] as String?,
+      categoryId: map['category_id'] as String,
+      // El esquema existente usa create_at; corregimos el modelo, no la tabla.
+      createdAt: DateTime.parse(map['create_at'] as String),
     );
   }
 
-  Map<String, dynamic> toMap() {
-    return {
-      'id': id,
-      'word_pur': wordPur,
-      'word_es': wordPur,
-      'phonetic': phonetic,
-      'category_id': categoryId,
-      'created_at': createdAt,
-    };
-  }
+  Map<String, Object?> toMap() => {
+    'id': id,
+    'word_pur': wordPur,
+    'word_es': wordEs,
+    'phonetic': phonetic,
+    'category_id': categoryId,
+    'create_at': createdAt.toUtc().toIso8601String(),
+  };
 }

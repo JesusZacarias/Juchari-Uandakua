@@ -43,3 +43,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Informes locales generados por Gradle
+/android/build/
+
+# Configuración local de asistentes de código (no compartir)
+.claude/settings.local.json

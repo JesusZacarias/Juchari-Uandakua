@@ -1,19 +1,33 @@
 import 'package:sqflite/sqflite.dart';
+import 'package:flutter/services.dart';
+import 'package:juchari_uandakua/core/database/seed_catalog.dart';
+import 'package:juchari_uandakua/core/database/seed_importer.dart';
 import 'package:path/path.dart';
 
 const _databaseName = 'juchari_uandakua.db';
 const _databaseVersion = 1;
 
-Future<Database> initDatabase() async {
-  final dbPath = await getDatabasesPath();
-  final path = join(dbPath, _databaseName);
+Future<Database> initDatabase({String? databasePath, String? seedJson}) async {
+  final path = databasePath ?? join(await getDatabasesPath(), _databaseName);
+  final catalog = SeedCatalog.fromJson(
+    seedJson ??
+        await rootBundle.loadString('assets/content/dictionary_v1.json'),
+  );
 
-  return openDatabase(
+  final database = await openDatabase(
     path,
     version: _databaseVersion,
+    onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
     onCreate: _onCreate,
     onUpgrade: _onUpgrade,
   );
+  try {
+    await importSeedCatalog(database, catalog);
+    return database;
+  } catch (_) {
+    await database.close();
+    rethrow;
+  }
 }
 
 Future<void> _onCreate(Database db, int version) async {

@@ -13,10 +13,10 @@ dependencies:
   #Control de estados
   flutter_riverpod: ^3.2.1
 
-  #Inyección de dependencias
+  #InyecciÃ³n de dependencias
   get_it: ^9.2.0
   
-  #Navegación
+  #NavegaciÃ³n
   go_router: ^17.0.1
   
   #Bases de datos
@@ -38,9 +38,14 @@ dependencies:
 
 
 dev_dependencies:
+  integration_test:
+    sdk: flutter
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
+  sqflite_common_ffi: ^2.4.4
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/content/dictionary_v1.json

@@ -1,0 +1,139 @@
+{
+  "content_version": 1,
+  "sources": [
+    {
+      "id": "lathrop-2007",
+      "title": "Vocabulario del idioma purépecha",
+      "author": "Maxwell Lathrop",
+      "publisher": "Instituto Lingüístico de Verano, A.C.",
+      "edition": "Segunda edición electrónica, 2007",
+      "url": "https://purepecha.mx/files/G026-VocabularioPurepecha-tsz.pdf",
+      "review_status": "documented_pending_community_review",
+      "region": null,
+      "notes": "Fuente histórica; conservar grafía de esta edición. No asumir una variante universal. El aviso permite reproducción no lucrativa sin alteraciones; revisar uso antes de distribución pública."
+    }
+  ],
+  "categories": [
+    {
+      "id": "seed-nature",
+      "name_es": "Naturaleza y alimentos",
+      "name_pur": "",
+      "description": "Agrupación editorial; nombre en P’urhépecha pendiente."
+    },
+    {
+      "id": "seed-daily",
+      "name_es": "Vida cotidiana",
+      "name_pur": "",
+      "description": null
+    },
+    {
+      "id": "seed-qualities",
+      "name_es": "Cualidades",
+      "name_pur": "",
+      "description": null
+    }
+  ],
+  "words": [
+    {
+      "id": "lathrop-2007-001",
+      "word_pur": "achaati",
+      "word_es": "hombre",
+      "phonetic": null,
+      "category_id": "seed-daily",
+      "create_at": "2026-10-18T00:00:00Z",
+      "source_id": "lathrop-2007",
+      "source_page": 1
+    },
+    {
+      "id": "lathrop-2007-002",
+      "word_pur": "ajusï",
+      "word_es": "ajo",
+      "phonetic": null,
+      "category_id": "seed-nature",
+      "create_at": "2026-10-18T00:00:00Z",
+      "source_id": "lathrop-2007",
+      "source_page": 1
+    },
+    {
+      "id": "lathrop-2007-003",
+      "word_pur": "akamba",
+      "word_es": "maguey",
+      "phonetic": null,
+      "category_id": "seed-nature",
+      "create_at": "2026-10-18T00:00:00Z",
+      "source_id": "lathrop-2007",
+      "source_page": 1
+    },
+    {
+      "id": "lathrop-2007-004",
+      "word_pur": "ambakiti",
+      "word_es": "bueno",
+      "phonetic": null,
+      "category_id": "seed-qualities",
+      "create_at": "2026-10-18T00:00:00Z",
+      "source_id": "lathrop-2007",
+      "source_page": 1
+    },
+    {
+      "id": "lathrop-2007-005",
+      "word_pur": "ambokuta",
+      "word_es": "calle",
+      "phonetic": null,
+      "category_id": "seed-daily",
+      "create_at": "2026-10-18T00:00:00Z",
+      "source_id": "lathrop-2007",
+      "source_page": 1
+    },
+    {
+      "id": "lathrop-2007-006",
+      "word_pur": "anhatapu",
+      "word_es": "árbol",
+      "phonetic": null,
+      "category_id": "seed-nature",
+      "create_at": "2026-10-18T00:00:00Z",
+      "source_id": "lathrop-2007",
+      "source_page": 1
+    },
+    {
+      "id": "lathrop-2007-007",
+      "word_pur": "apopu",
+      "word_es": "chayote",
+      "phonetic": null,
+      "category_id": "seed-nature",
+      "create_at": "2026-10-18T00:00:00Z",
+      "source_id": "lathrop-2007",
+      "source_page": 1
+    },
+    {
+      "id": "lathrop-2007-008",
+      "word_pur": "auani",
+      "word_es": "conejo",
+      "phonetic": null,
+      "category_id": "seed-nature",
+      "create_at": "2026-10-18T00:00:00Z",
+      "source_id": "lathrop-2007",
+      "source_page": 2
+    },
+    {
+      "id": "lathrop-2007-009",
+      "word_pur": "axuni",
+      "word_es": "venado",
+      "phonetic": null,
+      "category_id": "seed-nature",
+      "create_at": "2026-10-18T00:00:00Z",
+      "source_id": "lathrop-2007",
+      "source_page": 2
+    },
+    {
+      "id": "lathrop-2007-010",
+      "word_pur": "chekakua",
+      "word_es": "canoa",
+      "phonetic": null,
+      "category_id": "seed-daily",
+      "create_at": "2026-10-18T00:00:00Z",
+      "source_id": "lathrop-2007",
+      "source_page": 2
+    }
+  ],
+  "examples": []
+}

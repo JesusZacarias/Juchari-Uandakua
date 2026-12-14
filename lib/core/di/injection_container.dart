@@ -1,3 +1,11 @@
+import 'package:flutter/services.dart';
+import '../../features/favorites/domain/favorites_repository.dart';
+import '../../features/favorites/domain/favorites_actions.dart';
+import '../../features/favorites/data/sqlite_favorites_repository.dart';
+import '../../features/credits/domain/content_credits.dart';
+import '../../features/credits/data/asset_credits_repository.dart';
+import '../../features/dictionary/domain/use_cases/get_categories_use_case.dart';
+import '../../features/dictionary/domain/use_cases/get_word_detail_use_case.dart';
 import 'package:get_it/get_it.dart';
 import 'package:juchari_uandakua/features/dictionary/data/data_sources/dictionary_local_data_source.dart';
 import 'package:juchari_uandakua/features/dictionary/data/data_sources/dictionary_local_data_source_impl.dart';
@@ -31,6 +39,7 @@ final sl = GetIt.instance;
 // Punto único de inicializacion de dependencias
 
 Future<void> configureDependencies() async {
+  if (sl.isRegistered<Database>()) return;
   // Registramos base de datos
   final database = await initDatabase();
   sl.registerLazySingleton<Database>(() => database);
@@ -46,4 +55,13 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton(() => GetAllWordsUseCase(sl()));
   sl.registerLazySingleton(() => GetWordByIdUseCase(sl()));
   sl.registerLazySingleton(() => SearchWordsUseCase(sl()));
+  sl.registerLazySingleton(() => GetCategoriesUseCase(sl()));
+  sl.registerLazySingleton(() => GetWordDetailUseCase(sl()));
+  sl.registerLazySingleton<FavoritesRepository>(
+    () => SqliteFavoritesRepository(sl()),
+  );
+  sl.registerLazySingleton(() => FavoritesActions(sl()));
+  sl.registerLazySingleton<CreditsRepository>(
+    () => AssetCreditsRepository(rootBundle),
+  );
 }
