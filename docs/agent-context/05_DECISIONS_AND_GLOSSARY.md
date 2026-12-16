@@ -42,3 +42,17 @@ fuente futura y permisos para distribución pública del catálogo definitivo.
   APK debug compilado. Reincorporar solo cuando una función real lo requiera.
 - D014: AGENTS.md es la fuente única de instrucciones para cualquier agente;
   CLAUDE.md solo la importa. No duplicar reglas por herramienta.
+
+Decisiones de dirección (planes, sin implementación; ver 10_DATA_PLATFORM_VISION.md):
+- D015: la plataforma de corpus es un proyecto separado; la app es su primer
+  cliente. El contrato común es el formato de exportación y después la API.
+- D016: ningún aporte de usuarios se acepta sin procedencia, variante/región,
+  estado de revisión, licencia y alcance de consentimiento.
+- D017: infraestructura portable: PostgreSQL, SQL plano, PostgREST y
+  almacenamiento compatible con S3. Supabase es candidato, pendiente de
+  autorización por ser servicio de pago.
+- D018: sin sistema de pagos ni datos bancarios personales en la app; la
+  aportación voluntaria se hará por enlace o contacto externo.
+
+Corpus: conjunto de datos lingüísticos con procedencia, revisable y exportable.
+Exportación: versión publicada del corpus en archivos, independiente de la API.
