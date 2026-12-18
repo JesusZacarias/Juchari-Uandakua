@@ -3,7 +3,10 @@
 Las vistas de Inicio, Diccionario, Categorías, Detalle, Favoritos y Créditos están
 implementadas. Consulta 06_CURRENT_STATUS.md para la evidencia y sus límites.
 
-- Ampliar y revisar el catálogo con la fuente en papel y hablantes de la comunidad.
+- POSPUESTO (D019): ampliar y revisar el catálogo con la fuente en papel y
+  hablantes. El usuario buscará la versión digital de su diccionario físico;
+  primero se revisa su licencia, autores y editorial, y después la viabilidad
+  de extraer las entradas. El proyecto corpus se retoma al final.
 - Incorporar el emblema definitivo y créditos de colaboradores autorizados.
 - Validar exploratoriamente con el usuario y dispositivos físicos adicionales.
 - Preparar identidad y firma de distribución cuando el usuario autorice publicar.

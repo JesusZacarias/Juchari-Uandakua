@@ -53,6 +53,9 @@ Decisiones de dirección (planes, sin implementación; ver 10_DATA_PLATFORM_VISI
   autorización por ser servicio de pago.
 - D018: sin sistema de pagos ni datos bancarios personales en la app; la
   aportación voluntaria se hará por enlace o contacto externo.
+- D019 (2026-12-15): se posponen la ampliación del catálogo y el proyecto
+  corpus hasta el final; la prioridad vuelve a la app. Antes de usar el
+  diccionario físico del usuario como fuente se revisará su licencia.
 
 Corpus: conjunto de datos lingüísticos con procedencia, revisable y exportable.
 Exportación: versión publicada del corpus en archivos, independiente de la API.
