@@ -1,6 +1,6 @@
 # Preparar un equipo para desarrollar
 
-Requisitos: Flutter 3.35 o posterior (la última verificación usó 3.47), Java 17
+Requisitos: Flutter estable reciente (verificado con 3.50.1 en macOS), Java 17
 o 21, SDK de Android y Git. Xcode solo hace falta para iOS.
 
 ## macOS
@@ -13,6 +13,11 @@ export JAVA_HOME="$(brew --prefix openjdk@21)/libexec/openjdk.jdk/Contents/Home"
 sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 flutter doctor --android-licenses
 ```
+sdkmanager pide aceptar las licencias de Android: léelas y acéptalas tú. Los
+pasos de sdkmanager y la compilación Android en macOS aún no se han verificado.
+
+`flutter pub get` puede modificar pubspec.lock según la versión de Flutter. Usa
+la misma versión en todos tus equipos antes de incluir ese cambio en un commit.
 
 ## Windows
 Instala Git, Flutter (https://docs.flutter.dev/get-started) y Android Studio,

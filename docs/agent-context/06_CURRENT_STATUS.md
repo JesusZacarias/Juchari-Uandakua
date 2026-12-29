@@ -2,8 +2,12 @@
 
 Actualización 2026-12-29: se aprobó un nuevo rumbo (D020 a D026). Solo cambió
 la documentación. Lo descrito abajo es el código existente, anterior a ese
-rumbo; en esa sesión no se ejecutaron pruebas porque Flutter no estaba
-disponible en la terminal.
+rumbo.
+
+Verificación en macOS con Flutter 3.50.1: flutter test, 37 pruebas aprobadas.
+flutter analyze: 27 avisos informativos porque esa versión marca como obsoleto
+package:flutter/material.dart y propone package:material_ui. Sin errores. No se
+migró. Sin compilar ni probar en Android: faltan los paquetes del SDK.
 
 Para retomar:
 1. Revisar y aprobar o corregir ../DISENO_DATOS_V2.md.
