@@ -2,6 +2,8 @@
 
 Estado: PLAN, no implementado. Acordado como dirección el 2026-12-14.
 No construir nada de esto sin un incremento aprobado.
+Desde el 2026-12-29 el orden de trabajo es el de 08_ROADMAP.md; las fases de
+este documento son referencia. El acervo inicial no usa servidor (D022).
 
 ## Propósito
 Reunir vocabulario P’urhépecha por variante y región, con procedencia, y

@@ -1,0 +1,63 @@
+# Colaboración y validación
+
+Estado: APROBADA por el autor el 2026-12-29. No hay nada implementado en la app.
+
+## Idea central
+No hace falta comprobar la identidad legal de todos. Hace falta que **nada se
+publique solo** y que alguien de la misma comunidad confirme cada palabra.
+
+## Papeles
+- **Colaborador:** aporta. Indica región y comunidad de quien habla.
+- **Revisor:** hablante fluido que confirma entradas de su propia comunidad.
+- **Consejo:** 2 o 3 personas que resuelven dudas y nombran revisores. Al
+  principio puede ser el mismo grupo de revisores.
+
+## Cómo se nombra un revisor
+1. Lo recomienda alguien ya conocido por el proyecto.
+2. Tiene una llamada o encuentro breve en p’urhépecha con otro hablante fluido.
+3. Revisa 10 entradas de prueba, algunas con errores puestos a propósito.
+
+No se piden ni guardan identificaciones oficiales: es un riesgo innecesario y
+no demuestra que alguien hable la lengua.
+
+## Camino de una palabra
+Recibida → filtrada → revisada → publicada, o en duda.
+
+- Revisión mínima: un revisor de la misma comunidad, distinto del aportante.
+- Meta cuando haya gente: dos revisores.
+- Si dos comunidades difieren, se guardan ambas variantes.
+- Si no hay revisor de esa comunidad, queda pendiente; no se rechaza.
+- Se registra quién revisó y cuándo para poder deshacer aportes de una persona.
+
+## Registro de colaboradores (propuesto)
+Solo para quien aporta o revisa; consultar nunca pide cuenta.
+
+- **Ahora:** formulario con nombre o seudónimo, comunidad donde aprendió a
+  hablar, nivel (hablo, entiendo, aprendo), quién lo recomienda, correo o
+  WhatsApp a su elección y consentimiento.
+- **Con servidor:** correo verificado con un código, uno por cuenta, más
+  invitación. Sin teléfono obligatorio: verificar por SMS suele costar y muchas
+  familias comparten número.
+- Un correo no impide cuentas dobles. La protección real es la revisión: nadie
+  valida lo suyo y dos revisores deben ser personas conocidas distintas.
+- Antes de abrir el formulario al público hace falta un aviso de privacidad.
+
+## Cómo se ubica cada palabra
+La unidad es la **comunidad**, con su clave de INEGI. La región es una etiqueta
+para agrupar. "Variante" no se elige en un formulario: se observa al comparar.
+
+- Nurio: clave 160650006, municipio de Paracho (065), Michoacán (16).
+- Se registra la comunidad donde la persona aprendió a hablar, no donde vive.
+- La ubicación del teléfono no valida pertenencia: excluye a migrantes, incluye
+  a visitantes y se puede falsificar. No se solicita.
+
+## Etapas
+| Etapa | Entrada de aportes | Protección |
+|---|---|---|
+| Ahora | Solo personas invitadas | Conocerlas y revisar todo |
+| Con difusión | Formulario externo | Revisión manual; sin publicación automática |
+| Con servidor | Desde la app | Límites por persona y tamaño, reportes, bloqueo |
+
+## Límite conocido
+Las entradas del equipo del proyecto siguen la misma regla: también necesitan
+la revisión de un hablante fluido.

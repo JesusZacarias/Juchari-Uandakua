@@ -6,6 +6,10 @@ SQLite juchari_uandakua.db, esquema versión 1:
 - examples: id, word_id, example_pur, example_es.
 - favorites: word_id, created_at.
 
+Migración aprobada en rumbo, sin diseñar ni implementar: región, comunidad,
+fuente, revisión, permisos y audio por entrada. El diseño concreto se presenta
+para aprobación antes de cambiar el esquema.
+
 Atención: words usa create_at, no created_at. Las fechas se serializan como
 texto ISO 8601 UTC. No se cambia el esquema en este incremento.
 

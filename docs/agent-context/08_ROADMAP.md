@@ -1,11 +1,12 @@
-# Después del MVP
+# Después de la versión 1
 
-Fase 2: lecciones offline, repaso, ejercicios y progreso basado en criterios
-explícitos. Fase 3: audio y video con caché, descargas y autoría. Fase 4: cuenta
-opcional y sincronización sin bloquear SQLite; backend y conflictos por definir.
-Fase 5: aportaciones y moderación con revisión lingüística y procedencia.
+Cada etapa empieza solo si la anterior mostró uso real.
 
-No construir anticipadamente colas de sincronización ni modelos de usuarios.
+1. Más comunidades: comparar cómo se dice y cómo suena una palabra en cada una.
+2. Cancionero: 3 a 5 canciones autorizadas, con traducción hecha por personas.
+3. Aportes desde la app, con moderación. Requiere servidor y presupuesto.
+4. Lecciones y repaso con contenido ya revisado.
+5. Plataforma de datos abierta (10_DATA_PLATFORM_VISION.md) y herramientas
+   como el análisis de canciones, tras medir su calidad con hablantes.
 
-La visión de plataforma de datos abierta (corpus separado, app como primer
-cliente) está en 10_DATA_PLATFORM_VISION.md y reordena las fases 4 y 5.
+No construir anticipadamente servidores, cuentas ni sincronización.

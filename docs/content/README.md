@@ -1,22 +1,34 @@
-# Capturar tus palabras en papel
+# Capturar palabras
 
-Empieza con words-template.csv, codificación UTF-8. Una fila por entrada.
-word_pur y word_es son obligatorios. id lo asignaremos una vez y después se
-conserva. category es una etiqueta editorial en español. phonetic, region y
-source_page quedan vacíos cuando no constan. No deduzcas pronunciación.
-source identifica libro, autor o persona; notes conserva dudas de transcripción.
-No publiques datos personales sin consentimiento.
+Usa words-template.csv en una hoja de cálculo, codificación UTF-8. Una fila por
+palabra **y por comunidad**: si Nurio y otra comunidad la dicen distinto, son dos filas.
 
-Revisaremos la captura antes de convertirla al formato de
-assets/content/dictionary_v1.json: content_version, sources, categories, words
-y examples. Cada palabra debe referenciar categoría y fuente existentes.
-Las páginas del lote inicial son las impresas (1–2), equivalentes a páginas
-7–8 del PDF. Los ejemplos y la pronunciación permanecen vacíos.
+## Primera sesión: 10 palabras
+Pregunta por el español; escribe y graba lo que diga la persona:
+madre, padre, agua, casa, maíz, tortilla, fuego, sol, perro, gracias.
+Si no hay equivalente exacto, anótalo en notes. No completes con internet.
 
-La app importa el JSON empaquetado. La importación de un CSV elegido por el
-usuario aún no está implementada. El formato de captura puede ser rellenado
-en una hoja de cálculo o editor sin modificar el esquema de SQLite.
+## Cómo grabar
+1. Pide consentimiento con consentimiento.md antes de grabar.
+2. Lugar silencioso, teléfono a un palmo de la boca.
+3. La persona dice la palabra dos veces, con una pausa.
+4. Un archivo por palabra: nurio-H01-0001.m4a (comunidad, hablante, número).
+5. Conserva el original sin editar y una copia de respaldo.
 
-La procedencia se consulta en sources y source_id/source_page de cada palabra.
-Estado del lote: documentado, pendiente de revisión comunitaria. Para el lote
-definitivo se revisará variante, transcripción y condiciones de distribución.
+## Columnas
+- word_pur, word_es, region, community y speaker_code: obligatorias.
+- id: se asigna una vez y no cambia.
+- phonetic y source_page: vacías si no constan. No deduzcas pronunciación.
+- source: persona (con su código) o publicación.
+- review_status: pendiente, revisada o en_duda.
+- reviewer_code: distinto de speaker_code.
+- permission_*: si o no. Vacío significa no.
+
+## Privacidad
+El CSV usa códigos (H01, H02). La relación entre código, nombre y contacto, los
+consentimientos firmados y los audios originales van fuera del repositorio. Si
+los guardas aquí por comodidad, usa la carpeta privado/, que Git ignora.
+
+## Estado técnico
+La app importa assets/content/dictionary_v1.json; no lee este CSV. Ese formato
+aún no admite audio, comunidad ni permisos: requiere la migración pendiente.

@@ -49,3 +49,6 @@ app.*.map.json
 
 # Configuración local de asistentes de código (no compartir)
 .claude/settings.local.json
+
+# Datos personales y audios originales de colaboradores
+docs/content/privado/

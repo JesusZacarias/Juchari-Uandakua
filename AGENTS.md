@@ -6,6 +6,7 @@ producto y este repositorio son las fuentes de verdad. Informa discrepancias.
 
 ## Producto y colaboración
 Diccionario bilingüe educativo P’urhépecha/español, offline-first, sin cuenta.
+Definición y prioridades vigentes: docs/PROPUESTA_PROYECTO.md.
 Trabaja por incrementos pequeños: explica propósito, reglas, implementación,
 pruebas y límites. Comunica en español; usa nombres técnicos en inglés y
 comentarios útiles en español. Después de cada avance indica archivos y orden

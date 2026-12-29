@@ -1,5 +1,17 @@
 # Estado actual — MVP local
 
+Actualización 2026-12-29: se aprobó un nuevo rumbo (D020 a D026). Solo cambió
+la documentación. Lo descrito abajo es el código existente, anterior a ese
+rumbo; en esa sesión no se ejecutaron pruebas porque Flutter no estaba
+disponible en la terminal.
+
+Para retomar:
+1. Revisar y aprobar o corregir ../DISENO_DATOS_V2.md.
+2. Preparar el equipo con ../ENTORNO.md y repetir analyze y test.
+3. Programar la base v2 y el mapa con Nurio.
+4. En paralelo: fotos de portada y página legal del diccionario físico, y las
+   primeras 10 grabaciones.
+
 ## Implementado
 - Home con identidad pastel, búsqueda que conserva el término y accesos.
 - Diccionario bilingüe con debounce, categorías de SQLite y búsqueda literal

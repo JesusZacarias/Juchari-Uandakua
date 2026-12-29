@@ -1,6 +1,7 @@
 # Juchári Uandákua
 
 Diccionario educativo P’urhépecha/español, Flutter y SQLite, offline-first.
+Definición del proyecto: docs/PROPUESTA_PROYECTO.md.
 Vistas: Inicio, Diccionario, Categorías, Detalle, Favoritos y Créditos.
 
 flutter analyze: sin problemas. flutter test: 37 pruebas aprobadas. Android: APK debug generado; recorrido del MVP y persistencia entre dos procesos aprobados en Pixel 6 emulado (Skia).

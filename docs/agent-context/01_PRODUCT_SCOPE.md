@@ -1,15 +1,19 @@
-# Producto y MVP
+# Producto y versión 1
 
-Juchári Uandákua significa conceptualmente Nuestra palabra. Su propósito es
-facilitar consulta, aprendizaje y preservación del P’urhépecha. Usuarios:
-estudiantes, docentes, hablantes y personas con conectividad limitada.
+Juchári Uandákua significa conceptualmente Nuestra palabra. Da a conocer la
+lengua y la cultura p’urhépecha con contenido confiable y reúne un acervo
+reutilizable. Definición completa: ../PROPUESTA_PROYECTO.md.
 
-MVP: Home fiel a referencias, búsqueda bilingüe local, categorías desde SQLite,
-detalle con campos opcionales, favoritos persistentes, créditos y fuentes,
-contenido documentado, estados de interfaz, accesibilidad, pruebas, manual y
-APK instalable. Recorrido: abrir offline → consultar → detalle → favorito →
-cerrar y reabrir conservando datos. Sin registro ni dependencia de internet.
+Primer público: personas que no conocen la lengua. Primera variante: Nurio,
+municipio de Paracho, Meseta. Android primero; iOS sin confirmar.
 
-Aprender y Progreso permanecen informativos. No hay cuentas, redes sociales,
-audio, cursos, sincronización ni estadísticas ficticias en esta fase.
-Android se toma como primer objetivo provisional; iOS no se ha confirmado.
+Versión 1: 100 palabras o frases con audio y revisión de un hablante fluido,
+búsqueda en ambos sentidos tolerante a acentos, 5 a 8 textos culturales con
+fuente, favoritos, créditos e invitación a colaborar por un medio externo.
+Todo se consulta sin conexión ni cuenta, salvo la invitación a colaborar.
+
+Fuera de la v1: cuentas, servidor, juegos, progreso, traducción automática,
+análisis de canciones, pagos y aportes desde dentro de la app.
+
+Ya implementado: base técnica con 10 palabras de prueba. Audio, textos
+culturales, búsqueda tolerante y contenido de Nurio todavía no existen.

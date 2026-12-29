@@ -53,9 +53,31 @@ Decisiones de dirección (planes, sin implementación; ver 10_DATA_PLATFORM_VISI
   autorización por ser servicio de pago.
 - D018: sin sistema de pagos ni datos bancarios personales en la app; la
   aportación voluntaria se hará por enlace o contacto externo.
-- D019 (2026-12-15): se posponen la ampliación del catálogo y el proyecto
+- D019 (2026-12-15, REEMPLAZADA por D020): se posponen la ampliación del catálogo y el proyecto
   corpus hasta el final; la prioridad vuelve a la app. Antes de usar el
   diccionario físico del usuario como fuente se revisará su licencia.
+
+Rumbo aprobado el 2026-12-29 (ver ../PROPUESTA_PROYECTO.md):
+- D020: el contenido va primero. Orden: acervo, app, herramientas futuras.
+- D021: primera variante Nurio (Paracho, Meseta); primer público, personas que
+  no conocen la lengua.
+- D022: el acervo empieza como hoja de cálculo y audios, sin servidor.
+- D023: las canciones no van en la v1. Primero un cancionero autorizado con
+  traducción humana; el análisis automático sería un servicio aparte.
+- D024: palabras, audio y cultura siempre gratis. Una suscripción solo podría
+  cubrir herramientas con costo por uso. D018 sigue vigente en la app.
+- D025: las 10 palabras de Lathrop son de prueba; se retiran antes de publicar
+  salvo permiso del ILV. Se quitarán las tarjetas Aprender y Progreso.
+- D026: control en la semana 4; sin revisor fluido no se sigue programando.
+- D027: validación aprobada: nada se publica solo, revisa alguien de la misma
+  comunidad y los revisores entran por recomendación (../content/colaboracion.md).
+- D028: la difusión en redes empieza cuando exista una versión que mostrar.
+- D029: mapa por comunidades con datos de INEGI, ampliado con aportes propios.
+  El atlas de Leiden se consultará cuando esté disponible; no se depende de él.
+- D030: toda palabra y texto muestra su fuente, y Créditos la ficha completa.
+  Citar no sustituye el permiso (../content/fuentes.md).
+- D031: el repositorio es público. No se suben datos personales, consentimientos,
+  audios originales ni libros escaneados.
 
 Corpus: conjunto de datos lingüísticos con procedencia, revisable y exportable.
 Exportación: versión publicada del corpus en archivos, independiente de la API.
