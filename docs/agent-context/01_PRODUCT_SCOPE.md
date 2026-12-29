@@ -5,7 +5,8 @@ lengua y la cultura p’urhépecha con contenido confiable y reúne un acervo
 reutilizable. Definición completa: ../PROPUESTA_PROYECTO.md.
 
 Primer público: personas que no conocen la lengua. Primera variante: Nurio,
-municipio de Paracho, Meseta. Android primero; iOS sin confirmar.
+municipio de Paracho, Meseta. Se desarrolla para
+Android e iOS; Android se publica primero y App Store está pendiente (D033).
 
 Versión 1: 100 palabras o frases con audio y revisión de un hablante fluido,
 búsqueda en ambos sentidos tolerante a acentos, 5 a 8 textos culturales con

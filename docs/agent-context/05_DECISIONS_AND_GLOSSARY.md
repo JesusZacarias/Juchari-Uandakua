@@ -78,6 +78,10 @@ Rumbo aprobado el 2026-12-29 (ver ../PROPUESTA_PROYECTO.md):
   Citar no sustituye el permiso (../content/fuentes.md).
 - D031: el repositorio es público. No se suben datos personales, consentimientos,
   audios originales ni libros escaneados.
+- D032: Flutter 3.50.1 en todos los equipos; Gradle 9.5.0, AGP 9.3.1 y Kotlin
+  2.4.20. Sustituye las versiones de D008. Se actualiza en ambos equipos a la vez.
+- D033: se prueba iOS en la Mac de la oficina y Android en casa, con un solo
+  código. Publicar en App Store sigue pendiente: exige membresía anual de pago.
 
 Corpus: conjunto de datos lingüísticos con procedencia, revisable y exportable.
 Exportación: versión publicada del corpus en archivos, independiente de la API.

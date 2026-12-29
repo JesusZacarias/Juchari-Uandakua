@@ -7,11 +7,23 @@ rumbo.
 Verificación en macOS con Flutter 3.50.1: flutter test, 37 pruebas aprobadas.
 flutter analyze: 27 avisos informativos porque esa versión marca como obsoleto
 package:flutter/material.dart y propone package:material_ui. Sin errores. No se
-migró. Sin compilar ni probar en Android: faltan los paquetes del SDK.
+migró. APK debug arm64 compilado en macOS tras alinear Gradle 9.5.0, AGP 9.3.1 y
+Kotlin 2.4.20 con la plantilla de Flutter (D032). No se ejecutó en ningún
+teléfono ni emulador Android en esta etapa.
+
+iOS: primera compilación, con Xcode 27.3. La app abre en un iPhone 17 virtual
+(iOS 27.3) e integration_test/mvp_flow_test.dart aprobó. Flutter migró el
+proyecto iOS: mínimo iOS 15.0, Swift Package Manager y UIScene. Falta probar en
+un iPhone físico y la persistencia tras cerrar la app en iOS.
+
+Avances de esta etapa: definición del proyecto, reglas de colaboración, fuentes y
+consentimiento, plantilla de captura, propuesta de datos v2, guía de los dos
+equipos y entorno Android en la Mac. El código Dart de la app no ha cambiado.
 
 Para retomar:
 1. Revisar y aprobar o corregir ../DISENO_DATOS_V2.md.
-2. Preparar el equipo con ../ENTORNO.md y repetir analyze y test.
+2. Preparar cada equipo con ../ENTORNO.md (la Mac está lista; falta casa) y
+   ver la app actual en un teléfono.
 3. Programar la base v2 y el mapa con Nurio.
 4. En paralelo: fotos de portada y página legal del diccionario físico, y las
    primeras 10 grabaciones.
@@ -41,8 +53,8 @@ La prueba integration_test/mvp_flow_test.dart recorre el MVP en Android y su
 driver guarda capturas en docs/evidence/mvp/ para inspección visual.
 
 ## Configuración Android
-Se alineó el proyecto con las plantillas del Flutter 3.47 instalado: Gradle 9.3.1,
-AGP 9.1.0, Kotlin 2.4.0 y bytecode Java/Kotlin 17. Se conserva applicationId
+Versiones vigentes en ../ENTORNO.md. En el incremento 002 se alineó con las
+plantillas del Flutter 3.47 instalado entonces: Gradle 9.3.1, AGP 9.1.0, Kotlin 2.4.0 y bytecode Java/Kotlin 17. Se conserva applicationId
 com.example.juchari_uandakua. Nombre visible: Juchári Uandákua. No se cambió
 la configuración global de Java ni se modificó SurtiDespensa.
 
