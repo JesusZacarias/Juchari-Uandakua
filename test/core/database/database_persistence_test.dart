@@ -12,7 +12,7 @@ void main() {
   late Directory directory;
   late Database database;
   late String path;
-  final seed = File('assets/content/dictionary_v1.json').readAsStringSync();
+  final seed = File('assets/content/catalog.json').readAsStringSync();
 
   setUpAll(() {
     sqfliteFfiInit();
@@ -68,7 +68,7 @@ void main() {
         whereArgs: ['lathrop-2007-002'],
       )).single;
       final changed = jsonDecode(seed) as Map<String, dynamic>;
-      changed['content_version'] = 2;
+      changed['content_version'] = 3;
       changed['words'][1]['create_at'] = '2027-01-01T00:00:00Z';
       changed['categories'][0]['description'] = 'Nota editorial actualizada';
       await importSeedCatalog(
@@ -110,7 +110,7 @@ void main() {
     final before = await database.query('categories', orderBy: 'id');
     await database.execute("""
       CREATE TRIGGER reject_test_word BEFORE INSERT ON words
-      WHEN NEW.word_es = 'ajo'
+      WHEN NEW.word_pur = 'ajusï'
       BEGIN SELECT RAISE(ABORT, 'Fallo controlado para probar rollback'); END
     """);
     final changed = jsonDecode(seed) as Map<String, dynamic>;

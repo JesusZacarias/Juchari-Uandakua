@@ -36,4 +36,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/content/dictionary_v1.json
+    - assets/content/catalog.json
+    - assets/map/outline.json

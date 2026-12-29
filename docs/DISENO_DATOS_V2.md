@@ -1,6 +1,7 @@
 # Diseño de datos v2
 
-Estado: PROPUESTA para revisar. No implementada; la app sigue en el esquema v1.
+Estado: aprobado e implementado el 2026-12-29. Las tablas articles y
+article_sources existen, pero todavía no tienen contenido ni pantalla.
 
 ## Idea
 Hoy una fila mezcla la palabra con su significado. Para comparar pueblos en el

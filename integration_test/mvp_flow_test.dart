@@ -27,7 +27,7 @@ void main() {
     });
   }
 
-  testWidgets('recorrido offline del MVP en Android', (tester) async {
+  testWidgets('recorrido offline del MVP', (tester) async {
     await tester.pumpWidget(
       RepaintBoundary(
         key: captureKey,
@@ -77,6 +77,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Tus palabras, siempre contigo'), findsOneWidget);
     await capture('08-favorites-empty');
+
+    await tester.tap(find.byKey(const Key('nav-home')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Mapa de voces'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mapa de voces'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('community-160650006')), findsOneWidget);
+    expect(find.text('Nurio'), findsOneWidget);
+    await capture('09-map');
     expect(tester.takeException(), isNull);
   });
 }

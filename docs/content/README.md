@@ -30,5 +30,6 @@ consentimientos firmados y los audios originales van fuera del repositorio. Si
 los guardas aquí por comodidad, usa la carpeta privado/, que Git ignora.
 
 ## Estado técnico
-La app importa assets/content/dictionary_v1.json; no lee este CSV. Ese formato
-aún no admite audio, comunidad ni permisos: requiere la migración pendiente.
+La app importa assets/content/catalog.json; no lee este CSV. Ese formato ya admite
+comunidad, revisión y la ruta del audio, pero falta el convertidor desde el CSV y
+la app todavía no reproduce audio. Los permisos se quedan en la hoja.

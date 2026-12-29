@@ -1,6 +1,7 @@
 # Juchári Uandákua — instrucciones para agentes
 
 ## Lectura previa
+Si piden retomar el proyecto, empieza por docs/RETOMAR.md y mantenlo al día.
 Lee docs/agent-context/README.md y todos sus documentos en orden. El chat del
 producto y este repositorio son las fuentes de verdad. Informa discrepancias.
 

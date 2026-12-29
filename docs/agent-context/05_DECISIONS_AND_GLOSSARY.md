@@ -23,7 +23,7 @@ fuente futura y permisos para distribución pública del catálogo definitivo.
   Gradle 8.12. Referencias: https://docs.gradle.org/current/userguide/compatibility.html
   y https://developer.android.com/build/releases/agp-9-1-0-release-notes .
   Introduce actualización de herramientas, sin cambios en esquema o arquitectura.
-- D009: búsqueda literal con toLowerCase de Dart después de filtrar categoría en
+- D009 (REEMPLAZADA por D034): búsqueda literal con toLowerCase de Dart después de filtrar categoría en
   SQLite; evita limitación ASCII de NOCASE y comodines involuntarios. Coste O(n)
   adecuado al lote inicial; medir e indexar antes de ampliar considerablemente.
 - D010: integration_test del SDK para comprobar el recorrido en Android y capturar
@@ -82,6 +82,9 @@ Rumbo aprobado el 2026-12-29 (ver ../PROPUESTA_PROYECTO.md):
   2.4.20. Sustituye las versiones de D008. Se actualiza en ambos equipos a la vez.
 - D033: se prueba iOS en la Mac de la oficina y Android en casa, con un solo
   código. Publicar en App Store sigue pendiente: exige membresía anual de pago.
+- D034: esquema v2 aprobado. Búsqueda tolerante a acentos y apóstrofos con copias
+  normalizadas; las coincidencias con la grafía exacta aparecen primero.
+- D035: la firma de Apple vive en ios/Flutter/Signing.xcconfig, ignorado por Git.
 
 Corpus: conjunto de datos lingüísticos con procedencia, revisable y exportable.
 Exportación: versión publicada del corpus en archivos, independiente de la API.

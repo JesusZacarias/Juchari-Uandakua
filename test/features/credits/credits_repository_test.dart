@@ -18,7 +18,10 @@ class TestBundle extends CachingAssetBundle {
 void main() {
   test('cada entrada del lote tiene autor y página de procedencia', () async {
     final credits = await AssetCreditsRepository(TestBundle()).load();
-    expect(credits.sources.single.author, 'Maxwell Lathrop');
+    expect(
+      credits.sources.map((source) => source.author),
+      containsAll(['Maxwell Lathrop', 'INEGI']),
+    );
     expect(credits.references, hasLength(10));
     expect(credits.references['lathrop-2007-002']!.page, 1);
     expect(credits.references['lathrop-2007-010']!.page, 2);

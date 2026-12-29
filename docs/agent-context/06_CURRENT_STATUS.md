@@ -1,10 +1,14 @@
 # Estado actual — MVP local
 
-Actualización 2026-12-29: se aprobó un nuevo rumbo (D020 a D026). Solo cambió
-la documentación. Lo descrito abajo es el código existente, anterior a ese
-rumbo.
+Actualización 2026-12-29: rumbo nuevo aprobado e incremento 003 implementado: base
+v2, búsqueda tolerante y mapa con Nurio. Resultados y límites en
+../changes/003-data-v2-map.md. Las secciones de más abajo describen el MVP
+anterior; donde difieran, vale el incremento 003.
 
-Verificación en macOS con Flutter 3.50.1: flutter test, 37 pruebas aprobadas.
+La v1 y la v2 abrieron en un iPhone 15 Pro Max físico en modo profile, según la
+prueba del autor. Pendientes puntuales y avance: ../RETOMAR.md.
+
+Verificación de la v1 en macOS con Flutter 3.50.1: flutter test, 37 pruebas aprobadas.
 flutter analyze: 27 avisos informativos porque esa versión marca como obsoleto
 package:flutter/material.dart y propone package:material_ui. Sin errores. No se
 migró. APK debug arm64 compilado en macOS tras alinear Gradle 9.5.0, AGP 9.3.1 y
@@ -13,18 +17,18 @@ teléfono ni emulador Android en esta etapa.
 
 iOS: primera compilación, con Xcode 27.3. La app abre en un iPhone 17 virtual
 (iOS 27.3) e integration_test/mvp_flow_test.dart aprobó. Flutter migró el
-proyecto iOS: mínimo iOS 15.0, Swift Package Manager y UIScene. Falta probar en
-un iPhone físico y la persistencia tras cerrar la app en iOS.
+proyecto iOS: mínimo iOS 15.0, Swift Package Manager y UIScene. Falta la
+v2 en un iPhone físico y la persistencia tras cerrar la app en iOS.
 
 Avances de esta etapa: definición del proyecto, reglas de colaboración, fuentes y
 consentimiento, plantilla de captura, propuesta de datos v2, guía de los dos
-equipos y entorno Android en la Mac. El código Dart de la app no ha cambiado.
+equipos y entorno Android e iOS en la Mac.
 
 Para retomar:
-1. Revisar y aprobar o corregir ../DISENO_DATOS_V2.md.
-2. Preparar cada equipo con ../ENTORNO.md (la Mac está lista; falta casa) y
+1. Preparar cada equipo con ../ENTORNO.md (la Mac está lista; falta casa) y
    ver la app actual en un teléfono.
-3. Programar la base v2 y el mapa con Nurio.
+2. Probar la v2 en iPhone y Android físicos.
+3. Seguir con 07_PENDING_FEATURES.md.
 4. En paralelo: fotos de portada y página legal del diccionario físico, y las
    primeras 10 grabaciones.
 

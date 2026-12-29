@@ -10,7 +10,7 @@ void main() {
   late Directory directory;
   late Database db;
   late String path;
-  final seed = File('assets/content/dictionary_v1.json').readAsStringSync();
+  final seed = File('assets/content/catalog.json').readAsStringSync();
   setUpAll(() {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
@@ -48,6 +48,9 @@ void main() {
     final repo = DictionaryRepositoryImpl(DictionaryLocalDataSourceImpl(db));
     expect((await repo.searchWords(' AJUSÏ ')).single.wordEs, 'ajo');
     expect(await repo.searchWords('%'), isEmpty);
+    expect(await repo.searchWords('’'), isEmpty);
+    expect((await repo.searchWords('ajusi')).single.wordPur, 'ajusï');
+    expect((await repo.searchWords('ARBOL')).single.wordEs, 'árbol');
     expect(await repo.searchWords('ajo', categoryId: 'seed-daily'), isEmpty);
     expect(await repo.getCategories(), hasLength(3));
     expect(await repo.getExamples('lathrop-2007-002'), isEmpty);

@@ -26,19 +26,13 @@ class Dashboard extends StatelessWidget {
           icon: Icons.star_rounded,
           onTap: () => context.go('/favorites'),
         ),
-        const DashboardItem(
-          title: 'Aprender',
-          subtitle: 'Próximamente',
+        DashboardItem(
+          title: 'Mapa de voces',
+          subtitle: 'Cómo se dice en cada pueblo',
           color: AppColors.blueSoft,
-          iconColor: Color(0xFF426A78),
-          icon: Icons.school_rounded,
-        ),
-        const DashboardItem(
-          title: 'Progreso',
-          subtitle: 'Próximamente',
-          color: AppColors.yellowSoft,
-          iconColor: Color(0xFF80601E),
-          icon: Icons.insights_rounded,
+          iconColor: const Color(0xFF426A78),
+          icon: Icons.map_rounded,
+          onTap: () => context.go('/map'),
         ),
       ];
       if (single) {
@@ -60,8 +54,11 @@ class Dashboard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(child: items[index]),
-                    const SizedBox(width: 16),
-                    Expanded(child: items[index + 1]),
+                    // Con un número impar, la última tarjeta ocupa el ancho.
+                    if (index + 1 < items.length) ...[
+                      const SizedBox(width: 16),
+                      Expanded(child: items[index + 1]),
+                    ],
                   ],
                 ),
               ),

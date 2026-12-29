@@ -1,5 +1,7 @@
 import 'package:sqflite/sqlite_api.dart';
+import '../../../../core/text/search_text.dart';
 import 'dictionary_local_data_source.dart';
+import 'word_query.dart';
 import '../models/word_model.dart';
 import '../models/category_model.dart';
 import '../models/example_model.dart';
@@ -11,12 +13,7 @@ class DictionaryLocalDataSourceImpl implements DictionaryLocalDataSource {
   Future<List<WordModel>> getAllWords() => searchWords('');
   @override
   Future<WordModel?> getWordById(String id) async {
-    final rows = await db.query(
-      'words',
-      where: 'id = ?',
-      whereArgs: [id],
-      limit: 1,
-    );
+    final rows = await db.rawQuery('$wordSelect WHERE w.id = ?', [id]);
     return rows.isEmpty ? null : WordModel.fromMap(rows.first);
   }
 
@@ -25,24 +22,27 @@ class DictionaryLocalDataSourceImpl implements DictionaryLocalDataSource {
     String query, {
     String? categoryId,
   }) async {
-    final rows = await db.query(
-      'words',
-      where: categoryId == null ? null : 'category_id = ?',
-      whereArgs: categoryId == null ? null : [categoryId],
-      orderBy: 'word_pur ASC',
+    final term = normalizeForSearch(query);
+    // Solo signos ignorados: no equivale a pedir todo el catálogo.
+    if (term.isEmpty && query.trim().isNotEmpty) return [];
+    // instr compara texto literal: % y _ no actúan como comodines.
+    final rows = await db.rawQuery(
+      '$wordSelect '
+      'WHERE (instr(w.search_pur, ?) > 0 OR instr(c.search_es, ?) > 0) '
+      '${categoryId == null ? '' : 'AND c.category_id = ? '}'
+      'ORDER BY w.word_pur ASC, w.id ASC',
+      [term, term, ?categoryId],
     );
-    final term = query.trim().toLowerCase();
-    // SQLite NOCASE solo cubre ASCII. Este catálogo pequeño usa el case folding
-    // de Dart y búsqueda literal: conserva ï, acentos y apóstrofos; % no es comodín.
-    // Para un corpus grande, medir y añadir un índice normalizado con migración.
-    return rows
-        .map(WordModel.fromMap)
-        .where(
-          (word) =>
-              word.wordPur.toLowerCase().contains(term) ||
-              word.wordEs.toLowerCase().contains(term),
-        )
-        .toList();
+    final words = rows.map(WordModel.fromMap).toList();
+    // Quien escribe la grafía exacta la encuentra antes que las aproximadas.
+    final literal = query.trim().toLowerCase();
+    bool isLiteral(WordModel word) =>
+        word.wordPur.toLowerCase().contains(literal) ||
+        word.wordEs.toLowerCase().contains(literal);
+    return [
+      ...words.where(isLiteral),
+      ...words.where((word) => !isLiteral(word)),
+    ];
   }
 
   @override

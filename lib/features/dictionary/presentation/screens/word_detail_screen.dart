@@ -121,6 +121,18 @@ class WordDetailScreen extends ConsumerWidget {
                             .load(),
                         child: const Text('Reintentar favoritos'),
                       ),
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      key: const Key('detail-map'),
+                      onPressed: () => context.push(
+                        Uri(
+                          path: '/map',
+                          queryParameters: {'concept': word.conceptId},
+                        ).toString(),
+                      ),
+                      icon: const Icon(Icons.map_outlined),
+                      label: const Text('Ver en el mapa'),
+                    ),
                     const SizedBox(height: 20),
                     AppSurface(
                       child: Column(
@@ -196,6 +208,10 @@ class WordDetailScreen extends ConsumerWidget {
                                     reference == null
                                         ? 'Referencia pendiente de incorporar.'
                                         : '${reference.source.author} · ${reference.source.title}${reference.page == null ? '' : ' · p. ${reference.page}'}',
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    'Comunidad: ${word.communityName ?? 'sin registrar'}',
                                   ),
                                   const SizedBox(height: 8),
                                   const Text(

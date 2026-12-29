@@ -9,9 +9,13 @@ class WordModel extends Word {
     required super.wordEs,
     super.phonetic,
     required super.categoryId,
+    required super.conceptId,
+    super.communityId,
+    super.communityName,
     required this.createdAt,
   });
 
+  /// Lee una fila de wordSelect, que reúne palabra, significado y comunidad.
   factory WordModel.fromMap(Map<String, dynamic> map) {
     return WordModel(
       id: map['id'] as String,
@@ -19,17 +23,11 @@ class WordModel extends Word {
       wordEs: map['word_es'] as String,
       phonetic: map['phonetic'] as String?,
       categoryId: map['category_id'] as String,
-      // El esquema existente usa create_at; corregimos el modelo, no la tabla.
+      conceptId: map['concept_id'] as String,
+      communityId: map['community_id'] as String?,
+      communityName: map['community_name'] as String?,
+      // La columna se llama create_at desde la versión 1 de la base.
       createdAt: DateTime.parse(map['create_at'] as String),
     );
   }
-
-  Map<String, Object?> toMap() => {
-    'id': id,
-    'word_pur': wordPur,
-    'word_es': wordEs,
-    'phonetic': phonetic,
-    'category_id': categoryId,
-    'create_at': createdAt.toUtc().toIso8601String(),
-  };
 }

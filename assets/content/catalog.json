@@ -1,0 +1,242 @@
+{
+  "content_version": 2,
+  "communities": [
+    {
+      "id": "160650006",
+      "name": "Nurio",
+      "municipality": "Paracho",
+      "region": "Meseta",
+      "latitude": 19.6553814,
+      "longitude": -102.1304669
+    }
+  ],
+  "sources": [
+    {
+      "id": "lathrop-2007",
+      "type": "book",
+      "title": "Vocabulario del idioma purépecha",
+      "author": "Maxwell Lathrop",
+      "publisher": "Instituto Lingüístico de Verano, A.C.",
+      "edition": "Segunda edición electrónica, 2007",
+      "url": "https://purepecha.mx/files/G026-VocabularioPurepecha-tsz.pdf",
+      "rights_status": "test_only",
+      "notes": "Fuente histórica; conservar grafía de esta edición. No asumir una variante universal. El aviso permite reproducción no lucrativa sin alteraciones; revisar uso antes de distribución pública."
+    },
+    {
+      "id": "inegi-mg-2025",
+      "type": "data",
+      "title": "Marco Geoestadístico",
+      "author": "INEGI",
+      "publisher": "Instituto Nacional de Estadística y Geografía",
+      "edition": "Diciembre de 2025",
+      "url": "https://www.inegi.org.mx/temas/mg/",
+      "rights_status": "free_use_with_credit",
+      "notes": "Contornos municipales simplificados para el mapa."
+    }
+  ],
+  "categories": [
+    {
+      "id": "seed-nature",
+      "name_es": "Naturaleza y alimentos",
+      "name_pur": "",
+      "description": "Agrupación editorial; nombre en P’urhépecha pendiente."
+    },
+    {
+      "id": "seed-daily",
+      "name_es": "Vida cotidiana",
+      "name_pur": "",
+      "description": null
+    },
+    {
+      "id": "seed-qualities",
+      "name_es": "Cualidades",
+      "name_pur": "",
+      "description": null
+    }
+  ],
+  "concepts": [
+    {
+      "id": "concept-lathrop-2007-001",
+      "meaning_es": "hombre",
+      "category_id": "seed-daily",
+      "note": null
+    },
+    {
+      "id": "concept-lathrop-2007-002",
+      "meaning_es": "ajo",
+      "category_id": "seed-nature",
+      "note": null
+    },
+    {
+      "id": "concept-lathrop-2007-003",
+      "meaning_es": "maguey",
+      "category_id": "seed-nature",
+      "note": null
+    },
+    {
+      "id": "concept-lathrop-2007-004",
+      "meaning_es": "bueno",
+      "category_id": "seed-qualities",
+      "note": null
+    },
+    {
+      "id": "concept-lathrop-2007-005",
+      "meaning_es": "calle",
+      "category_id": "seed-daily",
+      "note": null
+    },
+    {
+      "id": "concept-lathrop-2007-006",
+      "meaning_es": "árbol",
+      "category_id": "seed-nature",
+      "note": null
+    },
+    {
+      "id": "concept-lathrop-2007-007",
+      "meaning_es": "chayote",
+      "category_id": "seed-nature",
+      "note": null
+    },
+    {
+      "id": "concept-lathrop-2007-008",
+      "meaning_es": "conejo",
+      "category_id": "seed-nature",
+      "note": null
+    },
+    {
+      "id": "concept-lathrop-2007-009",
+      "meaning_es": "venado",
+      "category_id": "seed-nature",
+      "note": null
+    },
+    {
+      "id": "concept-lathrop-2007-010",
+      "meaning_es": "canoa",
+      "category_id": "seed-daily",
+      "note": null
+    }
+  ],
+  "words": [
+    {
+      "id": "lathrop-2007-001",
+      "concept_id": "concept-lathrop-2007-001",
+      "community_id": null,
+      "word_pur": "achaati",
+      "phonetic": null,
+      "audio_asset": null,
+      "source_id": "lathrop-2007",
+      "source_page": 1,
+      "review_status": "pendiente",
+      "create_at": "2026-10-18T00:00:00Z"
+    },
+    {
+      "id": "lathrop-2007-002",
+      "concept_id": "concept-lathrop-2007-002",
+      "community_id": null,
+      "word_pur": "ajusï",
+      "phonetic": null,
+      "audio_asset": null,
+      "source_id": "lathrop-2007",
+      "source_page": 1,
+      "review_status": "pendiente",
+      "create_at": "2026-10-18T00:00:00Z"
+    },
+    {
+      "id": "lathrop-2007-003",
+      "concept_id": "concept-lathrop-2007-003",
+      "community_id": null,
+      "word_pur": "akamba",
+      "phonetic": null,
+      "audio_asset": null,
+      "source_id": "lathrop-2007",
+      "source_page": 1,
+      "review_status": "pendiente",
+      "create_at": "2026-10-18T00:00:00Z"
+    },
+    {
+      "id": "lathrop-2007-004",
+      "concept_id": "concept-lathrop-2007-004",
+      "community_id": null,
+      "word_pur": "ambakiti",
+      "phonetic": null,
+      "audio_asset": null,
+      "source_id": "lathrop-2007",
+      "source_page": 1,
+      "review_status": "pendiente",
+      "create_at": "2026-10-18T00:00:00Z"
+    },
+    {
+      "id": "lathrop-2007-005",
+      "concept_id": "concept-lathrop-2007-005",
+      "community_id": null,
+      "word_pur": "ambokuta",
+      "phonetic": null,
+      "audio_asset": null,
+      "source_id": "lathrop-2007",
+      "source_page": 1,
+      "review_status": "pendiente",
+      "create_at": "2026-10-18T00:00:00Z"
+    },
+    {
+      "id": "lathrop-2007-006",
+      "concept_id": "concept-lathrop-2007-006",
+      "community_id": null,
+      "word_pur": "anhatapu",
+      "phonetic": null,
+      "audio_asset": null,
+      "source_id": "lathrop-2007",
+      "source_page": 1,
+      "review_status": "pendiente",
+      "create_at": "2026-10-18T00:00:00Z"
+    },
+    {
+      "id": "lathrop-2007-007",
+      "concept_id": "concept-lathrop-2007-007",
+      "community_id": null,
+      "word_pur": "apopu",
+      "phonetic": null,
+      "audio_asset": null,
+      "source_id": "lathrop-2007",
+      "source_page": 1,
+      "review_status": "pendiente",
+      "create_at": "2026-10-18T00:00:00Z"
+    },
+    {
+      "id": "lathrop-2007-008",
+      "concept_id": "concept-lathrop-2007-008",
+      "community_id": null,
+      "word_pur": "auani",
+      "phonetic": null,
+      "audio_asset": null,
+      "source_id": "lathrop-2007",
+      "source_page": 2,
+      "review_status": "pendiente",
+      "create_at": "2026-10-18T00:00:00Z"
+    },
+    {
+      "id": "lathrop-2007-009",
+      "concept_id": "concept-lathrop-2007-009",
+      "community_id": null,
+      "word_pur": "axuni",
+      "phonetic": null,
+      "audio_asset": null,
+      "source_id": "lathrop-2007",
+      "source_page": 2,
+      "review_status": "pendiente",
+      "create_at": "2026-10-18T00:00:00Z"
+    },
+    {
+      "id": "lathrop-2007-010",
+      "concept_id": "concept-lathrop-2007-010",
+      "community_id": null,
+      "word_pur": "chekakua",
+      "phonetic": null,
+      "audio_asset": null,
+      "source_id": "lathrop-2007",
+      "source_page": 2,
+      "review_status": "pendiente",
+      "create_at": "2026-10-18T00:00:00Z"
+    }
+  ],
+  "examples": []
+}

@@ -34,7 +34,7 @@ class CreditsScreen extends ConsumerWidget {
       ),
       const SizedBox(height: 24),
       Text(
-        'Publicaciones consultadas',
+        'Fuentes consultadas',
         style: Theme.of(context).textTheme.titleLarge,
       ),
       const SizedBox(height: 14),

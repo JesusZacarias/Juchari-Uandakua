@@ -8,7 +8,13 @@ import 'package:juchari_uandakua/features/favorites/domain/favorites_repository.
 
 class TestWord extends Word {
   TestWord(String id, String pur, String es, String category)
-    : super(id: id, wordPur: pur, wordEs: es, categoryId: category);
+    : super(
+        id: id,
+        wordPur: pur,
+        wordEs: es,
+        categoryId: category,
+        conceptId: 'concept-$id',
+      );
 }
 
 class TestCategory extends Category {

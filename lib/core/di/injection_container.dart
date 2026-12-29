@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import '../../features/favorites/domain/favorites_repository.dart';
 import '../../features/favorites/domain/favorites_actions.dart';
 import '../../features/favorites/data/sqlite_favorites_repository.dart';
+import '../../features/map/data/map_repository_impl.dart';
+import '../../features/map/domain/map_repository.dart';
 import '../../features/credits/domain/content_credits.dart';
 import '../../features/credits/data/asset_credits_repository.dart';
 import '../../features/dictionary/domain/use_cases/get_categories_use_case.dart';
@@ -61,6 +63,9 @@ Future<void> configureDependencies() async {
     () => SqliteFavoritesRepository(sl()),
   );
   sl.registerLazySingleton(() => FavoritesActions(sl()));
+  sl.registerLazySingleton<MapRepository>(
+    () => MapRepositoryImpl(sl(), rootBundle),
+  );
   sl.registerLazySingleton<CreditsRepository>(
     () => AssetCreditsRepository(rootBundle),
   );

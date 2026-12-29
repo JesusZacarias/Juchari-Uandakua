@@ -8,7 +8,7 @@ class AssetCreditsRepository implements CreditsRepository {
   @override
   Future<ContentCredits> load() async {
     final data =
-        jsonDecode(await bundle.loadString('assets/content/dictionary_v1.json'))
+        jsonDecode(await bundle.loadString('assets/content/catalog.json'))
             as Map<String, dynamic>;
     final sources = (data['sources'] as List)
         .map(

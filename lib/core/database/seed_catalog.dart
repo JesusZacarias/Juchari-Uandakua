@@ -3,13 +3,19 @@ import 'dart:convert';
 /// Valida el lote completo antes de permitir escrituras en SQLite.
 class SeedCatalog {
   final int contentVersion;
+  final List<Map<String, dynamic>> communities;
+  final List<Map<String, dynamic>> sources;
   final List<Map<String, dynamic>> categories;
+  final List<Map<String, dynamic>> concepts;
   final List<Map<String, dynamic>> words;
   final List<Map<String, dynamic>> examples;
 
   SeedCatalog._(
     this.contentVersion,
+    this.communities,
+    this.sources,
     this.categories,
+    this.concepts,
     this.words,
     this.examples,
   );
@@ -20,17 +26,32 @@ class SeedCatalog {
     if (version is! int || version < 1) {
       throw const FormatException('Versión de contenido inválida.');
     }
+    final communities = _rows(data, 'communities');
     final sources = _rows(data, 'sources');
     final categories = _rows(data, 'categories');
+    final concepts = _rows(data, 'concepts');
     final words = _rows(data, 'words');
     final examples = _rows(data, 'examples');
     final sourceIds = _ids(sources);
     final categoryIds = _ids(categories);
+    final communityIds = _ids(communities);
+    final conceptIds = _ids(concepts);
     final wordIds = _ids(words);
     _ids(examples);
     for (final row in sources) {
+      _text(row, 'type');
       _text(row, 'title');
-      _text(row, 'review_status');
+      _text(row, 'rights_status');
+      for (final key in ['author', 'publisher', 'edition', 'url']) {
+        _optionalText(row, key);
+      }
+    }
+    for (final row in communities) {
+      _text(row, 'name');
+      _text(row, 'municipality');
+      _optionalText(row, 'region');
+      _coordinate(row, 'latitude', 90);
+      _coordinate(row, 'longitude', 180);
     }
     for (final row in categories) {
       _text(row, 'name_es');
@@ -42,15 +63,30 @@ class SeedCatalog {
       }
       _optionalText(row, 'description');
     }
+    for (final row in concepts) {
+      _text(row, 'meaning_es');
+      _optionalText(row, 'note');
+      if (!categoryIds.contains(row['category_id'])) {
+        throw const FormatException('Significado sin categoría válida.');
+      }
+    }
     for (final row in words) {
       _text(row, 'word_pur');
-      _text(row, 'word_es');
       _text(row, 'create_at');
       DateTime.parse(row['create_at'] as String);
       _optionalText(row, 'phonetic');
-      if (!categoryIds.contains(row['category_id']) ||
+      _optionalText(row, 'audio_asset');
+      // Las entradas en duda no se empaquetan hasta resolverse.
+      if (!const ['pendiente', 'revisada'].contains(row['review_status'])) {
+        throw const FormatException('Estado de revisión inválido.');
+      }
+      if (row['community_id'] != null &&
+          !communityIds.contains(row['community_id'])) {
+        throw const FormatException('Palabra con comunidad inexistente.');
+      }
+      if (!conceptIds.contains(row['concept_id']) ||
           !sourceIds.contains(row['source_id'])) {
-        throw const FormatException('Palabra sin categoría o fuente válida.');
+        throw const FormatException('Palabra sin significado o fuente válida.');
       }
       if (row['source_page'] != null &&
           (row['source_page'] is! int || (row['source_page'] as int) < 1)) {
@@ -64,7 +100,15 @@ class SeedCatalog {
         throw const FormatException('Ejemplo sin palabra válida.');
       }
     }
-    return SeedCatalog._(version, categories, words, examples);
+    return SeedCatalog._(
+      version,
+      communities,
+      sources,
+      categories,
+      concepts,
+      words,
+      examples,
+    );
   }
 
   static List<Map<String, dynamic>> _rows(
@@ -93,6 +137,13 @@ class SeedCatalog {
       throw FormatException('Texto obligatorio inválido: $key.');
     }
     return value;
+  }
+
+  static void _coordinate(Map<String, dynamic> row, String key, num limit) {
+    final value = row[key];
+    if (value is! num || value.abs() > limit) {
+      throw FormatException('Coordenada inválida: $key.');
+    }
   }
 
   static void _optionalText(Map<String, dynamic> row, String key) {

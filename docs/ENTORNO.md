@@ -86,11 +86,19 @@ Si boot avisa que ya está encendido, continúa con el siguiente comando.
 ### iPhone por cable
 1. Conéctalo, desbloquéalo y acepta "Confiar en esta computadora".
 2. En Xcode, Settings > Accounts: agrega tu Apple ID.
-3. `open ios/Runner.xcworkspace`; en Runner > Signing & Capabilities elige tu
-   equipo personal. Si rechaza com.example.juchariUandakua, hace falta un
+3. Crea ios/Flutter/Signing.xcconfig con una línea: DEVELOPMENT_TEAM = TU_ID.
+   Git lo ignora. Si eliges el equipo en Xcode, el identificador se escribe en
+   project.pbxproj: no subas ese cambio, el repositorio es público. Si rechaza com.example.juchariUandakua, hace falta un
    identificador propio (decisión pendiente).
 4. En el iPhone activa Ajustes > Privacidad y seguridad > Modo de desarrollador.
-5. `flutter run`. Si no abre, confía en tu cuenta en Ajustes > General > VPN y
+5. Instala la versión que abre desde su ícono:
+```sh
+flutter build ios --profile
+xcrun devicectl list devices
+xcrun devicectl device install app --device ID build/ios/iphoneos/Runner.app
+```
+   `flutter run` en modo debug se quedó en blanco esperando a LLDB en el iPhone
+   físico; para programar usa el iPhone virtual. Si no abre, confía en tu cuenta en Ajustes > General > VPN y
    gestión de dispositivos.
 
 Con Apple ID gratuito la app instalada caduca a los 7 días; se vuelve a instalar.

@@ -11,16 +11,13 @@ El plan y sus fechas están en ../PROPUESTA_PROYECTO.md.
 6. Pedir permiso al ILV si se quiere conservar contenido de Lathrop.
 
 ## App (después del control de la semana 4)
-Excepción propuesta para la demo: base v2 y mapa con Nurio, en cuanto se apruebe
-../DISENO_DATOS_V2.md.
+Ya hechos para la demo: base v2, búsqueda tolerante y mapa con Nurio
+(../changes/003-data-v2-map.md).
 
-1. Búsqueda tolerante: arbol encuentra árbol y ajusi encuentra ajusï, sin
-   modificar la grafía guardada.
-2. Diseñar y aprobar la migración del esquema; reproducir audio local.
-3. Textos culturales, invitación a colaborar y retirar Aprender y Progreso.
+1. Reproducir audio local (requiere elegir una dependencia).
+2. Convertir la hoja de captura al catálogo, comprobando permisos y revisión.
+3. Textos culturales e invitación a colaborar (falta un medio de contacto).
 4. Evitar reimportar todo el catálogo en cada arranque.
-5. Probar en teléfonos físicos; identidad y firma de distribución.
-6. Mapa de comunidades (D029) según ../DISENO_DATOS_V2.md.
+5. Probar v2 en teléfonos físicos; identidad y firma de distribución.
 
-Propuestas sin aprobar: ../DISENO_DATOS_V2.md, Palabra del día y Compartir
-palabra como imagen.
+Propuestas sin aprobar: Palabra del día y Compartir palabra como imagen.

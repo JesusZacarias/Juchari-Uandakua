@@ -52,3 +52,6 @@ app.*.map.json
 
 # Datos personales y audios originales de colaboradores
 docs/content/privado/
+
+# Firma de Apple de cada equipo (DEVELOPMENT_TEAM)
+/ios/Flutter/Signing.xcconfig

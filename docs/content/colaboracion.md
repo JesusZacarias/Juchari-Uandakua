@@ -51,6 +51,31 @@ para agrupar. "Variante" no se elige en un formulario: se observa al comparar.
 - La ubicación del teléfono no valida pertenencia: excluye a migrantes, incluye
   a visitantes y se puede falsificar. No se solicita.
 
+## Votación de la comunidad (idea del autor, reglas propuestas)
+Requiere servidor y cuentas. Pendiente de aprobación.
+
+1. Alguien graba una palabra e indica su comunidad.
+2. El teléfono revisa lo medible: duración, volumen, saturación y ruido de fondo.
+   Puede pedir repetir la toma. No decide si la palabra es correcta.
+3. Queda como **propuesta**. Solo la ven colaboradores de esa comunidad.
+4. Cada persona escucha y elige una vez:
+   - Así se dice en mi pueblo.
+   - Aquí se dice distinto: puede grabar su propuesta.
+   - No se entiende.
+   - Reportar: burla, ofensa o contenido ajeno.
+5. Con 3 confirmaciones de personas distintas y el visto bueno de un revisor, se
+   publica. Con pocos usuarios basta el revisor.
+
+Cuidados:
+- "Se dice distinto" no es un voto en contra: puede crear otra forma válida. La
+  mayoría no borra la forma de hablar de una familia o de los mayores.
+- Se retira por ruido, burla o falta de permiso, no por ser minoría.
+- Nadie vota lo suyo. Solo votan cuentas invitadas o recomendadas, porque un
+  correo no impide cuentas falsas.
+- Sin acuerdo, queda en duda y la resuelve el consejo con la comunidad.
+- El público general solo ve lo publicado.
+- El número 3 es un punto de partida; se ajusta con el uso.
+
 ## Etapas
 | Etapa | Entrada de aportes | Protección |
 |---|---|---|
