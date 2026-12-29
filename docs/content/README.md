@@ -12,8 +12,22 @@ Si no hay equivalente exacto, anótalo en notes. No completes con internet.
 1. Pide consentimiento con consentimiento.md antes de grabar.
 2. Lugar silencioso, teléfono a un palmo de la boca.
 3. La persona dice la palabra dos veces, con una pausa.
-4. Un archivo por palabra: nurio-H01-0001.m4a (comunidad, hablante, número).
+4. Un archivo por palabra: nurio-h01-agua.m4a (comunidad, código de la persona y
+   significado en español, sin acentos ni espacios).
 5. Conserva el original sin editar y una copia de respaldo.
+
+## Entregar las primeras 10
+1. Copia primeras-10-nurio.csv a docs/content/privado/. Escribe ahí word_pur y
+   los permisos; lo demás ya viene lleno.
+2. Audio: **m4a**, el formato normal de Notas de voz del iPhone. También sirven
+   wav y mp3. Evita mandarlo por WhatsApp, porque vuelve a comprimirlo.
+3. Carpeta: docs/content/privado/audios/nurio/. Las fotos de libros van en
+   docs/content/privado/libros/.
+4. Del iPhone a la Mac: AirDrop. A la PC de casa: cable o una carpeta privada en
+   la nube. Git ignora privado/, así que **no viaja con git pull** y hay que
+   crearla en cada equipo.
+5. Avísale al asistente. Puede revisar formato, duración, volumen y silencios,
+   pero no confirmar la pronunciación ni la escritura: eso lo hace el hablante.
 
 ## Columnas
 - word_pur, word_es, region, community y speaker_code: obligatorias.

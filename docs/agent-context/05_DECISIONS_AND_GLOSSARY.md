@@ -85,6 +85,10 @@ Rumbo aprobado el 2026-12-29 (ver ../PROPUESTA_PROYECTO.md):
 - D034: esquema v2 aprobado. Búsqueda tolerante a acentos y apóstrofos con copias
   normalizadas; las coincidencias con la grafía exacta aparecen primero.
 - D035: la firma de Apple vive en ios/Flutter/Signing.xcconfig, ignorado por Git.
+- D036: votación por comunidad aprobada: "se dice distinto" no es rechazo y un
+  revisor da el visto bueno. Se busca una grabación publicada por forma y
+  comunidad, y reconocimiento opcional a quien colabora
+  (../content/colaboracion.md).
 
 Corpus: conjunto de datos lingüísticos con procedencia, revisable y exportable.
 Exportación: versión publicada del corpus en archivos, independiente de la API.

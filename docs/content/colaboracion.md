@@ -51,8 +51,9 @@ para agrupar. "Variante" no se elige en un formulario: se observa al comparar.
 - La ubicación del teléfono no valida pertenencia: excluye a migrantes, incluye
   a visitantes y se puede falsificar. No se solicita.
 
-## Votación de la comunidad (idea del autor, reglas propuestas)
-Requiere servidor y cuentas. Pendiente de aprobación.
+## Votación de la comunidad
+Reglas aprobadas por el autor el 2026-12-29. Requiere servidor y cuentas; sin
+implementar.
 
 1. Alguien graba una palabra e indica su comunidad.
 2. El teléfono revisa lo medible: duración, volumen, saturación y ruido de fondo.
@@ -75,6 +76,29 @@ Cuidados:
 - Sin acuerdo, queda en duda y la resuelve el consejo con la comunidad.
 - El público general solo ve lo publicado.
 - El número 3 es un punto de partida; se ajusta con el uso.
+
+## Una sola grabación por palabra
+Objetivo aprobado; detalle propuesto.
+- Se publica una grabación por cada forma de decirlo en cada comunidad.
+- Cada persona tiene una propuesta activa por significado; volver a grabar la
+  reemplaza.
+- Si la palabra ya tiene voz, la app invita a confirmarla, no a grabarla otra vez.
+  Solo se graba de nuevo si se dice distinto o si la toma actual se oye mal.
+- Si hay varias propuestas iguales, el revisor elige la más clara. Las personas
+  que confirmaron también reciben reconocimiento.
+
+## Reconocimiento
+Objetivo aprobado; detalle propuesto.
+- Es opcional y se puede cambiar o quitar: nombre o seudónimo y pueblo. Por
+  defecto, anónimo.
+- En la palabra: "Voz de [nombre], de Nurio". En el perfil: palabras publicadas.
+- Foto: más adelante. Exige moderación y consentimiento propio; al inicio, un
+  dibujo o las iniciales.
+- Estrellas solo por aportes **publicados** y confirmaciones útiles, nunca por
+  subir más. Así no se premia llenar la app de grabaciones.
+- Logros con sentido: "Primera voz de tu pueblo", "10 palabras compartidas".
+- Sin tabla de posiciones al inicio: puede volver competencia algo comunitario.
+- Mostrar a la persona en la app requiere ampliar la base; se diseña aparte.
 
 ## Etapas
 | Etapa | Entrada de aportes | Protección |

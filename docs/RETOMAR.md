@@ -31,11 +31,13 @@ flutter run
 Lo que se enseñará a los primeros creadores de contenido.
 
 ### Contenido (personas)
-- [ ] C1. Grabar 10 palabras de Nurio: `docs/content/README.md`.
+- [ ] C1. Grabar 10 palabras de Nurio en m4a, llenar `primeras-10-nurio.csv` y
+      entregarlas en `docs/content/privado/`. Pasos: `docs/content/README.md`.
 - [ ] C2. Un hablante fluido de Nurio las revisa.
 - [ ] C3. Llegar a 20 o 30 palabras revisadas.
 - [ ] C4. Las mismas 10 palabras en una segunda comunidad.
-- [ ] C5. Fotos de portada y página legal del diccionario físico.
+- [ ] C5. Fotos de portada y página legal de los libros (diccionario e historia).
+      Se toman el 2026-12-29 y se comparten el 2026-12-30.
 - [ ] C6. Quitar las 10 palabras de Lathrop, o permiso escrito del ILV.
 
 ### App
@@ -55,13 +57,14 @@ la dicen, y entiende cómo colaborar, sin ayuda.
 ## Después de la demo
 - [ ] Decidir servidor, costo y responsable de los datos. *Requiere aprobación.*
 - [ ] Aviso de privacidad antes de recibir voces del público.
-- [ ] Cuentas solo para colaborar, aportes desde la app y votación por comunidad:
+- [ ] Cuentas solo para colaborar, aportes desde la app, votación (reglas aprobadas),
+      reconocimiento y una sola grabación por palabra:
       `docs/content/colaboracion.md`.
 - [ ] Identificador definitivo, firma y prueba cerrada de Google Play.
 
 ## Decisiones que esperan al autor
 1. ¿Se aprueba A3, el modo colaborador sin servidor?
-2. ¿Se aprueban las reglas de votación propuestas?
+2. ¿Se aprueba el detalle de reconocimiento y de una sola grabación por palabra?
 3. ¿Se aprueba A4?
 4. ¿Quién será el revisor fluido de Nurio?
 5. ¿Cuál será la segunda comunidad?
