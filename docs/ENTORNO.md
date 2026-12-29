@@ -10,9 +10,13 @@ brew install --cask flutter android-commandlinetools
 flutter config --jdk-dir "$(brew --prefix openjdk@21)/libexec/openjdk.jdk/Contents/Home"
 flutter config --android-sdk "$(brew --prefix)/share/android-commandlinetools"
 export JAVA_HOME="$(brew --prefix openjdk@21)/libexec/openjdk.jdk/Contents/Home"
-sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+export ANDROID_HOME="$(brew --prefix)/share/android-commandlinetools"
+sdkmanager --sdk_root="$ANDROID_HOME" "platform-tools" "platforms/android-36" "build-tools/36.0.0"
 flutter doctor --android-licenses
 ```
+Sin --sdk_root, el enlace de Homebrew falla con "Could not determine SDK root".
+Los avisos de que sdkmanager está obsoleto no impiden usarlo.
+
 sdkmanager pide aceptar las licencias de Android: léelas y acéptalas tú. Los
 pasos de sdkmanager y la compilación Android en macOS aún no se han verificado.
 
