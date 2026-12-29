@@ -1,6 +1,6 @@
 # Pendientes, en orden
 
-El plan y sus fechas están en ../PROPUESTA_PROYECTO.md.
+La lista puntual y vigente está en ../RETOMAR.md; las etapas, en ../LANZAMIENTO.md.
 
 ## Contenido (primero)
 1. Grabar 10 palabras básicas de Nurio con ../content/README.md.

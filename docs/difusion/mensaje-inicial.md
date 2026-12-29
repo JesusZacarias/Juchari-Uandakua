@@ -1,7 +1,7 @@
 # Primer contacto con creadores de las comunidades
 
-Uso: mensaje personal a 2 o 3 personas de confianza, para escuchar su opinión.
-La presentación y la difusión pública se preparan cuando exista la demo (D028).
+EN PAUSA (D037): se contacta a creadores cuando la app esté publicada y estable.
+Este texto se reescribirá entonces; se conserva como borrador.
 
 > Hola, [nombre]. Soy [tu nombre], de Nurio. Estoy empezando Juchári Uandákua, una app
 > gratuita para conocer nuestra lengua con la voz de la gente de cada comunidad.

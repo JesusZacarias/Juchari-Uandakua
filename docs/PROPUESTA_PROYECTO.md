@@ -88,9 +88,8 @@ conjunto de prueba revisado por hablantes y una medición aceptable.
 - Recomendado: cuenta personal de Google Play. Muestra nombre legal, país y
   correo; si se monetiza ahí, también la dirección completa.
 - Una cuenta personal nueva exige 12 testers durante 14 días seguidos.
-- La difusión pública empieza con la demo: 20 a 30 palabras de Nurio revisadas,
-  10 de ellas también en una segunda comunidad, y el mapa. Antes, solo mensajes
-  personales para pedir opinión (`docs/difusion/mensaje-inicial.md`).
+- Etapas en `docs/LANZAMIENTO.md`: autor, familia, prueba cerrada, publicación
+  discreta y solo entonces creadores de contenido.
 
 ## Qué pasa con lo actual
 | Elemento | Propuesta |
@@ -103,6 +102,9 @@ conjunto de prueba revisado por hablantes y una medición aceptable.
 | Visión de plataforma (documento 10) | Conservar como futuro, sin construir |
 
 ## Plan de 12 semanas
+Referencia inicial. El orden vigente es el de `docs/LANZAMIENTO.md`; la semana 12
+corresponde a la prueba con familia y amigos.
+
 | Semanas | Trabajo | Se cumple si |
 |---|---|---|
 | 1 a 4 | Grabar 10 palabras; conseguir un revisor fluido | Un hablante fluido de Nurio revisó las 10 |

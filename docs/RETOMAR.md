@@ -27,15 +27,19 @@ flutter run
 - [x] Mapa de voces con Nurio y datos de INEGI.
 - [x] Transiciones con fondo opaco (por confirmar en el teléfono).
 
-## Falta para la demo
-Lo que se enseñará a los primeros creadores de contenido.
+## Etapa actual: 1, solo el autor
+Las seis etapas y sus condiciones están en LANZAMIENTO.md. Los creadores de
+contenido la reciben ya publicada y estable, no como demo.
+
+## Falta para publicar la primera versión
 
 ### Contenido (personas)
 - [ ] C1. Grabar 10 palabras de Nurio en m4a, llenar `primeras-10-nurio.csv` y
       entregarlas en `docs/content/privado/`. Pasos: `docs/content/README.md`.
 - [ ] C2. Un hablante fluido de Nurio las revisa.
-- [ ] C3. Llegar a 20 o 30 palabras revisadas.
-- [ ] C4. Las mismas 10 palabras en una segunda comunidad.
+- [ ] C3. Llegar a 30 palabras revisadas (etapa 2) y después a 100 (etapa 3).
+- [ ] C4. Las mismas 10 palabras en una segunda comunidad, por medio de familia o
+      amigos.
 - [ ] C5. Fotos de portada y página legal de los libros (diccionario e historia).
       Se toman el 2026-12-29 y se comparten el 2026-12-30.
 - [ ] C6. Quitar las 10 palabras de Lathrop, o permiso escrito del ILV.
@@ -44,26 +48,34 @@ Lo que se enseñará a los primeros creadores de contenido.
 - [ ] A1. Reproducir audio en el detalle y en el mapa. *Aprobar dependencia.*
 - [ ] A2. Convertidor de la hoja CSV al catálogo, que excluya lo no revisado o
       sin permiso.
-- [ ] A3. Modo colaborador sin servidor: grabar, elegir comunidad, aceptar el
-      consentimiento y exportar el archivo. *Por aprobar.*
 - [ ] A4. Palabra del día y compartir como imagen. *Por aprobar.*
 - [ ] A5. Emblema e ícono definitivos; hoy son provisionales.
+- [ ] A3. Textos culturales con fuente.
 - [ ] A6. Probar en el Android de casa y cerrar y abrir para revisar favoritos.
 
-### La demo está lista cuando
+### Publicación
+- [ ] P1. Respaldar los audios originales en dos lugares privados.
+- [ ] P2. Elegir identificador definitivo y correo del proyecto. *Decide el autor.*
+- [ ] P3. Política de privacidad corta, para una app sin cuentas.
+- [ ] P4. Cuenta personal de Google Play y llave de firma respaldada.
+- [ ] P5. Lista de 15 a 20 personas con Android para la prueba cerrada.
+- [ ] P6. Forma sencilla de recibir comentarios y registro de lo corregido.
+
+### Está lista cuando
 Una persona ajena busca una palabra, la escucha, ve en el mapa dos comunidades que
 la dicen, y entiende cómo colaborar, sin ayuda.
 
-## Después de la demo
+## Después de publicar
+- [ ] Material para creadores de contenido y difusión.
+- [ ] Grabar desde la app (antes A3, modo colaborador).
 - [ ] Decidir servidor, costo y responsable de los datos. *Requiere aprobación.*
 - [ ] Aviso de privacidad antes de recibir voces del público.
 - [ ] Cuentas solo para colaborar, aportes desde la app, votación (reglas aprobadas),
       reconocimiento y una sola grabación por palabra:
       `docs/content/colaboracion.md`.
-- [ ] Identificador definitivo, firma y prueba cerrada de Google Play.
 
 ## Decisiones que esperan al autor
-1. ¿Se aprueba A3, el modo colaborador sin servidor?
+1. ¿Se aprueba un paquete para reproducir audio (A1)?
 2. ¿Se aprueba el detalle de reconocimiento y de una sola grabación por palabra?
 3. ¿Se aprueba A4?
 4. ¿Quién será el revisor fluido de Nurio?

@@ -71,7 +71,7 @@ Rumbo aprobado el 2026-12-29 (ver ../PROPUESTA_PROYECTO.md):
 - D026: control en la semana 4; sin revisor fluido no se sigue programando.
 - D027: validación aprobada: nada se publica solo, revisa alguien de la misma
   comunidad y los revisores entran por recomendación (../content/colaboracion.md).
-- D028: la difusión en redes empieza cuando exista una versión que mostrar.
+- D028 (PRECISADA por D037): la difusión en redes empieza cuando exista una versión que mostrar.
 - D029: mapa por comunidades con datos de INEGI, ampliado con aportes propios.
   El atlas de Leiden se consultará cuando esté disponible; no se depende de él.
 - D030: toda palabra y texto muestra su fuente, y Créditos la ficha completa.
@@ -89,6 +89,9 @@ Rumbo aprobado el 2026-12-29 (ver ../PROPUESTA_PROYECTO.md):
   revisor da el visto bueno. Se busca una grabación publicada por forma y
   comunidad, y reconocimiento opcional a quien colabora
   (../content/colaboracion.md).
+- D037: el autor pide probar con familia y amigos y contactar a creadores solo con
+  la app publicada y estable. La prueba cerrada de Google cubre esa etapa. Las
+  cuentas y la colaboración llegan después (../LANZAMIENTO.md).
 
 Corpus: conjunto de datos lingüísticos con procedencia, revisable y exportable.
 Exportación: versión publicada del corpus en archivos, independiente de la API.
