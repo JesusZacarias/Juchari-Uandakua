@@ -18,7 +18,8 @@ reunir ese contenido de forma que sirva para otros proyectos.
 - Sin presupuesto: nada que genere un costo mensual.
 - Hay contacto directo con la comunidad de Nurio y quien grabe las primeras
   palabras. Otros colaboradores posibles están sin confirmar.
-- Falta un hablante fluido que revise. Es el riesgo principal.
+- Hay un familiar para empezar a grabar y otra persona de Nurio que confirma. Falta un
+  especialista para el abecedario y los textos.
 
 ## Tres piezas, en este orden
 1. **Acervo:** palabras, significados, audio, región, fuente y permisos. Es lo
@@ -34,6 +35,7 @@ Incluye:
 - 5 a 8 textos culturales breves con fuente.
 - Botón "Quiero colaborar" que abre un formulario o contacto externo.
 - Mapa de comunidades con datos de INEGI, un punto por comunidad.
+- Abecedario con la voz de un hablante (`docs/content/abecedario.md`).
 - Favoritos y créditos, que ya existen; fuente visible en cada entrada.
 
 No incluye: cuentas, servidor, juegos, progreso, traducción automática,

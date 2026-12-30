@@ -8,7 +8,8 @@ Primer público: personas que no conocen la lengua. Primera variante: Nurio,
 municipio de Paracho, Meseta. Se desarrolla para
 Android e iOS; Android se publica primero y App Store está pendiente (D033).
 
-Versión 1: 100 palabras o frases con audio y revisión de un hablante fluido,
+Versión 1: 100 palabras o frases con audio, confirmadas por otra persona de la
+comunidad, abecedario con voz,
 búsqueda en ambos sentidos tolerante a acentos, 5 a 8 textos culturales con
 fuente, favoritos, créditos e invitación a colaborar por un medio externo.
 Todo se consulta sin conexión ni cuenta, salvo la invitación a colaborar.
@@ -16,5 +17,5 @@ Todo se consulta sin conexión ni cuenta, salvo la invitación a colaborar.
 Fuera de la v1: cuentas, servidor, juegos, progreso, traducción automática,
 análisis de canciones, pagos y aportes desde dentro de la app.
 
-Ya implementado: base técnica con 10 palabras de prueba. Audio, textos
-culturales, búsqueda tolerante y contenido de Nurio todavía no existen.
+Ya implementado: base con 10 palabras de prueba, búsqueda tolerante, mapa,
+reproducción de voces y convertidor. Faltan contenido de Nurio, abecedario y textos.

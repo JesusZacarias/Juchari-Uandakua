@@ -95,6 +95,16 @@ Rumbo aprobado el 2026-12-29 (ver ../PROPUESTA_PROYECTO.md):
 - D038: audioplayers para reproducir voces incluidas en la app, aprobado por el
   autor. Las palabras retiradas se declaran en el catálogo y salen con su favorito
   (../changes/004-audio-importer.md).
+- D039: colaboración por invitación, sin exigir título, con los papeles Voz y
+  Acompañante y constancia a petición. Precisa D027 y D036
+  (../content/colaboracion.md).
+- D040: abecedario con voz en la versión 1. Alfabeto por confirmar
+  (../content/abecedario.md).
+- D041: se muestra por región y se guarda por pueblo; una forma igual en varios
+  pueblos lleva una sola grabación. El detalle por pueblo se abre cuando haya
+  contenido (../content/regiones.md). Precisa D029 y D036.
+- D042: otra persona de la misma comunidad basta para confirmar palabras cotidianas;
+  abecedario y textos requieren especialista. Precisa D026 y D027.
 
 Corpus: conjunto de datos lingüísticos con procedencia, revisable y exportable.
 Exportación: versión publicada del corpus en archivos, independiente de la API.

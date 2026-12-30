@@ -1,16 +1,41 @@
 # Colaboración y validación
 
-Estado: APROBADA por el autor el 2026-12-29. No hay nada implementado en la app.
+Estado: APROBADA por el autor el 2026-12-29 y ajustada el 2026-12-30. No hay nada implementado en la app.
 
 ## Idea central
 No hace falta comprobar la identidad legal de todos. Hace falta que **nada se
 publique solo** y que alguien de la misma comunidad confirme cada palabra.
 
-## Papeles
-- **Colaborador:** aporta. Indica región y comunidad de quien habla.
-- **Revisor:** hablante fluido que confirma entradas de su propia comunidad.
-- **Consejo:** 2 o 3 personas que resuelven dudas y nombran revisores. Al
-  principio puede ser el mismo grupo de revisores.
+## Modelo vigente: por invitación (aprobado el 2026-12-30)
+Colaboran personas de confianza o recomendadas, con registro y consentimiento. No se
+exige título: importa hablar la lengua o aportar algo concreto. Cualquiera puede pedir
+entrar. No necesita servidor ni cuentas.
+
+- **Voz:** hablante que graba palabras de su comunidad.
+- **Acompañante:** graba y escribe por otra persona, por ejemplo sus abuelos.
+- **Revisor:** confirma entradas de su propia comunidad.
+- **Especialista:** cuida escritura, gramática y textos culturales.
+- **Voluntario:** organiza, invita, diseña o prueba.
+
+Una persona puede tener varios papeles, pero nadie revisa lo suyo.
+Borradores: formulario-registro.md y constancia.md.
+
+### Grabar a los abuelos o a un conocido
+1. El permiso lo da quien habla, no quien graba. Se explica en su lengua y puede
+   aceptarlo de viva voz.
+2. Se registra la comunidad de quien habla.
+3. Se muestra el objeto o una foto y se pregunta "¿cómo le dices a esto?", sin corregir.
+4. El acompañante puede escribir la palabra, pero no confirmarla solo.
+5. Por ahora, solo participan adultos.
+
+### Dos formas de confirmar
+Aprobado para empezar sin un profesor:
+- **Uso en la comunidad:** otra persona de la misma comunidad reconoce que así se dice
+  y así se entiende. Basta para palabras cotidianas. Si duda, queda en_duda.
+- **Escritura y gramática:** la revisa un especialista. Es obligatoria para el
+  abecedario y los textos; las palabras cotidianas pueden publicarse sin ella.
+
+Para las primeras 10: habla el familiar (H01) y confirma otra persona de Nurio (H02).
 
 ## Cómo se nombra un revisor
 1. Lo recomienda alguien ya conocido por el proyecto.
@@ -51,7 +76,7 @@ para agrupar. "Variante" no se elige en un formulario: se observa al comparar.
 - La ubicación del teléfono no valida pertenencia: excluye a migrantes, incluye
   a visitantes y se puede falsificar. No se solicita.
 
-## Votación de la comunidad
+## Votación de la comunidad (después, y solo entre colaboradores)
 Reglas aprobadas por el autor el 2026-12-29. Requiere servidor y cuentas; sin
 implementar.
 
@@ -109,4 +134,4 @@ Objetivo aprobado; detalle propuesto.
 
 ## Límite conocido
 Las entradas del equipo del proyecto siguen la misma regla: también necesitan
-la revisión de un hablante fluido.
+la confirmación de otra persona de la comunidad.

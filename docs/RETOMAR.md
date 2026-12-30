@@ -38,23 +38,29 @@ contenido la reciben ya publicada y estable, no como demo.
 ### Contenido (personas)
 - [ ] C1. Grabar 10 palabras de Nurio en m4a, llenar `primeras-10-nurio.csv` y
       entregarlas en `docs/content/privado/`. Pasos: `docs/content/README.md`.
-- [ ] C2. Un hablante fluido de Nurio las revisa.
+- [ ] C2. Otra persona de Nurio las confirma: habla el familiar, confirma el autor o
+      alguien más.
 - [ ] C3. Llegar a 30 palabras revisadas (etapa 2) y después a 100 (etapa 3).
 - [ ] C4. Las mismas 10 palabras en una segunda comunidad, por medio de familia o
       amigos.
 - [ ] C5. Fotos de portada y página legal de los libros (diccionario e historia).
       Se toman el 2026-12-29 y se comparten el 2026-12-30.
+- [ ] C7. Corregir con el familiar `docs/content/abecedario.md` y grabar ejemplos.
+- [ ] C8. Especialista que revise abecedario y textos. No frena las palabras.
 - [ ] C6. Quitar las 10 palabras de Lathrop, o permiso escrito del ILV.
 
 ### App
 - [ ] A4. Palabra del día y compartir como imagen. *Por aprobar.*
 - [ ] A5. Emblema e ícono definitivos; hoy son provisionales.
+- [ ] A7. Pantalla del abecedario. *Espera a C7.*
+- [ ] A8. Mapa y palabras agrupados por región (`docs/content/regiones.md`).
 - [ ] A3. Textos culturales con fuente.
 - [ ] A6. Probar en el Android de casa y cerrar y abrir para revisar favoritos.
 
 ### Publicación
 - [ ] P1. Respaldar los audios originales en dos lugares privados.
 - [ ] P2. Elegir identificador definitivo y correo del proyecto. *Decide el autor.*
+- [ ] P7. Llenar responsable y contacto en el formulario y el consentimiento.
 - [ ] P3. Política de privacidad corta, para una app sin cuentas.
 - [ ] P4. Cuenta personal de Google Play y llave de firma respaldada.
 - [ ] P5. Lista de 15 a 20 personas con Android para la prueba cerrada.
@@ -76,7 +82,7 @@ la dicen, y entiende cómo colaborar, sin ayuda.
 ## Decisiones que esperan al autor
 1. ¿Se aprueba el detalle de reconocimiento y de una sola grabación por palabra?
 2. ¿Se aprueba A4?
-3. ¿Quién será el revisor fluido de Nurio?
+3. ¿Qué alfabeto se usa en Nurio: auani o awani (`docs/content/abecedario.md`)?
 4. ¿Cuál será la segunda comunidad?
 
 ## Cuidados

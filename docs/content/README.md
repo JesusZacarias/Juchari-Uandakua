@@ -28,7 +28,8 @@ Si no hay equivalente exacto, anótalo en notes. No completes con internet.
    la nube. Git ignora privado/, así que **no viaja con git pull** y hay que
    crearla en cada equipo.
 5. Avísale al asistente. Puede revisar formato, duración, volumen y silencios,
-   pero no confirmar la pronunciación ni la escritura: eso lo hace el hablante.
+   pero no confirmar la pronunciación ni la escritura: eso lo hacen el hablante y
+   otra persona de su comunidad (colaboracion.md).
 
 ## Columnas
 - word_pur, word_es, region, community y speaker_code: obligatorias.
