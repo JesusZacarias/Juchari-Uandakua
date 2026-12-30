@@ -3,8 +3,10 @@ import 'package:juchari_uandakua/core/text/search_text.dart';
 import 'package:sqflite/sqflite.dart';
 
 /// Reaplicar el mismo lote no duplica filas ni modifica favoritos.
+/// Solo se borran las palabras que el catálogo declara retiradas.
 Future<void> importSeedCatalog(Database database, SeedCatalog catalog) async {
   await database.transaction((transaction) async {
+    await _removeRetiredWords(transaction, catalog);
     // El orden respeta las claves foráneas.
     for (final community in catalog.communities) {
       await _upsert(
@@ -76,6 +78,19 @@ Future<void> importSeedCatalog(Database database, SeedCatalog catalog) async {
       );
     }
   });
+}
+
+Future<void> _removeRetiredWords(
+  Transaction transaction,
+  SeedCatalog catalog,
+) async {
+  for (final id in catalog.retiredWords) {
+    // Primero lo que apunta a la palabra.
+    for (final table in ['favorites', 'examples']) {
+      await transaction.delete(table, where: 'word_id = ?', whereArgs: [id]);
+    }
+    await transaction.delete('words', where: 'id = ?', whereArgs: [id]);
+  }
 }
 
 Map<String, Object?> _pick(Map<String, dynamic> row, List<String> keys) => {

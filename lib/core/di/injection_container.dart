@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import '../../features/favorites/domain/favorites_repository.dart';
 import '../../features/favorites/domain/favorites_actions.dart';
 import '../../features/favorites/data/sqlite_favorites_repository.dart';
+import '../../features/audio/data/asset_pronunciation_player.dart';
+import '../../features/audio/domain/pronunciation_player.dart';
 import '../../features/map/data/map_repository_impl.dart';
 import '../../features/map/domain/map_repository.dart';
 import '../../features/credits/domain/content_credits.dart';
@@ -66,6 +68,7 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton<MapRepository>(
     () => MapRepositoryImpl(sl(), rootBundle),
   );
+  sl.registerLazySingleton<PronunciationPlayer>(AssetPronunciationPlayer.new);
   sl.registerLazySingleton<CreditsRepository>(
     () => AssetCreditsRepository(rootBundle),
   );

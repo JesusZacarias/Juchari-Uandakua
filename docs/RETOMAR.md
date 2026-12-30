@@ -3,7 +3,7 @@
 Punto de entrada para continuar desde cualquier equipo. Dile al asistente:
 **"Retomemos el proyecto"**. Debe leer este archivo, `AGENTS.md` y
 `docs/agent-context/README.md`, revisar `git status` y `git log`, y proponer el
-primer pendiente abierto. Actualizado: 2026-12-29.
+primer pendiente abierto. Actualizado: 2026-12-30.
 
 ## En una frase
 Juchári Uandákua es una app gratuita para conocer la lengua p’urhépecha con la voz
@@ -26,6 +26,8 @@ flutter run
 - [x] Búsqueda sin necesidad de acentos.
 - [x] Mapa de voces con Nurio y datos de INEGI.
 - [x] Transiciones con fondo opaco (por confirmar en el teléfono).
+- [x] A1. Reproducir voces en listas, mapa y detalle.
+- [x] A2. Convertidor de la hoja y los audios (changes/004-audio-importer.md).
 
 ## Etapa actual: 1, solo el autor
 Las seis etapas y sus condiciones están en LANZAMIENTO.md. Los creadores de
@@ -45,9 +47,6 @@ contenido la reciben ya publicada y estable, no como demo.
 - [ ] C6. Quitar las 10 palabras de Lathrop, o permiso escrito del ILV.
 
 ### App
-- [ ] A1. Reproducir audio en el detalle y en el mapa. *Aprobar dependencia.*
-- [ ] A2. Convertidor de la hoja CSV al catálogo, que excluya lo no revisado o
-      sin permiso.
 - [ ] A4. Palabra del día y compartir como imagen. *Por aprobar.*
 - [ ] A5. Emblema e ícono definitivos; hoy son provisionales.
 - [ ] A3. Textos culturales con fuente.
@@ -75,11 +74,10 @@ la dicen, y entiende cómo colaborar, sin ayuda.
       `docs/content/colaboracion.md`.
 
 ## Decisiones que esperan al autor
-1. ¿Se aprueba un paquete para reproducir audio (A1)?
-2. ¿Se aprueba el detalle de reconocimiento y de una sola grabación por palabra?
-3. ¿Se aprueba A4?
-4. ¿Quién será el revisor fluido de Nurio?
-5. ¿Cuál será la segunda comunidad?
+1. ¿Se aprueba el detalle de reconocimiento y de una sola grabación por palabra?
+2. ¿Se aprueba A4?
+3. ¿Quién será el revisor fluido de Nurio?
+4. ¿Cuál será la segunda comunidad?
 
 ## Cuidados
 - El repositorio es público: sin audios originales, contactos, consentimientos,

@@ -10,6 +10,10 @@ class SeedCatalog {
   final List<Map<String, dynamic>> words;
   final List<Map<String, dynamic>> examples;
 
+  /// Palabras que se quitan de los teléfonos que ya las tenían, por ejemplo
+  /// cuando alguien pide retirar su aportación.
+  final Set<String> retiredWords;
+
   SeedCatalog._(
     this.contentVersion,
     this.communities,
@@ -18,6 +22,7 @@ class SeedCatalog {
     this.concepts,
     this.words,
     this.examples,
+    this.retiredWords,
   );
 
   factory SeedCatalog.fromJson(String text) {
@@ -76,6 +81,10 @@ class SeedCatalog {
       DateTime.parse(row['create_at'] as String);
       _optionalText(row, 'phonetic');
       _optionalText(row, 'audio_asset');
+      final audio = row['audio_asset'] as String?;
+      if (audio != null && !audio.startsWith('assets/audio/')) {
+        throw const FormatException('Ruta de audio inválida.');
+      }
       // Las entradas en duda no se empaquetan hasta resolverse.
       if (!const ['pendiente', 'revisada'].contains(row['review_status'])) {
         throw const FormatException('Estado de revisión inválido.');
@@ -100,6 +109,13 @@ class SeedCatalog {
         throw const FormatException('Ejemplo sin palabra válida.');
       }
     }
+    final retired = data['retired_words'] ?? const <dynamic>[];
+    if (retired is! List || retired.any((id) => id is! String)) {
+      throw const FormatException('Lista inválida: retired_words.');
+    }
+    if (retired.any(wordIds.contains)) {
+      throw const FormatException('Una palabra retirada sigue en el catálogo.');
+    }
     return SeedCatalog._(
       version,
       communities,
@@ -108,6 +124,7 @@ class SeedCatalog {
       concepts,
       words,
       examples,
+      retired.cast<String>().toSet(),
     );
   }
 

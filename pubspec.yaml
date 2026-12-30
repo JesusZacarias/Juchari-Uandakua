@@ -24,6 +24,7 @@ dependencies:
 
   # Construcción de la ruta del archivo SQLite
   path: ^1.9.1
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   integration_test:
@@ -38,3 +39,4 @@ flutter:
   assets:
     - assets/content/catalog.json
     - assets/map/outline.json
+    - assets/audio/

@@ -7,14 +7,20 @@ import 'package:juchari_uandakua/features/dictionary/domain/repositories/diction
 import 'package:juchari_uandakua/features/favorites/domain/favorites_repository.dart';
 
 class TestWord extends Word {
-  TestWord(String id, String pur, String es, String category)
-    : super(
-        id: id,
-        wordPur: pur,
-        wordEs: es,
-        categoryId: category,
-        conceptId: 'concept-$id',
-      );
+  TestWord(
+    String id,
+    String pur,
+    String es,
+    String category, {
+    super.audioAsset,
+    super.isReviewed,
+  }) : super(
+         id: id,
+         wordPur: pur,
+         wordEs: es,
+         categoryId: category,
+         conceptId: 'concept-$id',
+       );
 }
 
 class TestCategory extends Category {
@@ -28,6 +34,8 @@ final sampleWords = <Word>[
 ];
 
 class FakeDictionaryRepository implements DictionaryRepository {
+  FakeDictionaryRepository([List<Word>? words]) : words = words ?? sampleWords;
+  final List<Word> words;
   bool fail = false;
   final requests = <String, Completer<List<Word>>>{};
   @override
@@ -36,7 +44,7 @@ class FakeDictionaryRepository implements DictionaryRepository {
   Future<List<Word>> searchWords(String query, {String? categoryId}) async {
     if (fail) throw StateError('Fallo de lectura');
     if (requests.containsKey(query)) return requests[query]!.future;
-    return sampleWords
+    return words
         .where(
           (w) =>
               (categoryId == null || w.categoryId == categoryId) &&
@@ -48,7 +56,7 @@ class FakeDictionaryRepository implements DictionaryRepository {
   @override
   Future<Word?> getWordById(String id) async {
     if (fail) throw StateError('Fallo de lectura');
-    return sampleWords.where((w) => w.id == id).firstOrNull;
+    return words.where((w) => w.id == id).firstOrNull;
   }
 
   @override

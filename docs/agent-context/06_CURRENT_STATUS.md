@@ -3,7 +3,10 @@
 Actualización 2026-12-29: rumbo nuevo aprobado e incremento 003 implementado: base
 v2, búsqueda tolerante y mapa con Nurio. Resultados y límites en
 ../changes/003-data-v2-map.md. Las secciones de más abajo describen el MVP
-anterior; donde difieran, vale el incremento 003.
+anterior; donde difieran, valen los incrementos 003 y 004.
+
+Actualización 2026-12-30: la app reproduce voces y existe el convertidor desde la
+hoja de captura (../changes/004-audio-importer.md). Aún no hay voces reales.
 
 La v1 y la v2 abrieron en un iPhone 15 Pro Max físico en modo profile, según la
 prueba del autor. Pendientes puntuales y avance: ../RETOMAR.md.
@@ -38,7 +41,7 @@ Para retomar:
   Unicode; conserva tildes y ï. Las respuestas antiguas no reemplazan la última.
 - Categorías con navegación al filtro correspondiente.
 - Detalle con categoría, ejemplos y pronunciación cuando existen, favorito y
-  referencia de la fuente. El audio se identifica como futuro.
+  referencia de la fuente. Permite escuchar la palabra si hay grabación.
 - Favoritos persistentes, sincronizados entre las pantallas; un error de guardado
   no elimina el favorito del estado visible.
 - Créditos con publicaciones, autores, enlace copiable y espacio para futuros

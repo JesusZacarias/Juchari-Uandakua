@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/const/app_colors.dart';
 import '../../../../core/presentation/app_surface.dart';
 import '../../domain/entities/word.dart';
+import '../../../audio/presentation/pronunciation_button.dart';
 import '../../../favorites/presentation/favorites_providers.dart';
 
 class WordCard extends ConsumerWidget {
@@ -45,6 +46,8 @@ class WordCard extends ConsumerWidget {
                 ),
               ),
             ),
+            if (word.audioAsset case final asset?)
+              PronunciationButton(asset: asset, wordPur: word.wordPur),
             Padding(
               padding: const EdgeInsets.only(right: 12),
               child: IconButton(

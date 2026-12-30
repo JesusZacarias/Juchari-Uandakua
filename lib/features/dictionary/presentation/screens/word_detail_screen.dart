@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/presentation/app_surface.dart';
 import '../../../../core/presentation/status_panel.dart';
 import '../providers/dictionary_providers.dart';
+import '../../../audio/presentation/pronunciation_button.dart';
 import '../../../favorites/presentation/favorites_providers.dart';
 import '../../../credits/presentation/credits_providers.dart';
 
@@ -82,6 +83,17 @@ class WordDetailScreen extends ConsumerWidget {
                             const SizedBox(height: 16),
                             Text('Pronunciación escrita: ${word.phonetic}'),
                           ],
+                          const SizedBox(height: 16),
+                          if (word.audioAsset case final asset?)
+                            PronunciationButton(
+                              asset: asset,
+                              wordPur: word.wordPur,
+                              extended: true,
+                            )
+                          else
+                            const Text(
+                              'Todavía no tenemos la voz de esta palabra.',
+                            ),
                         ],
                       ),
                     ),
@@ -168,20 +180,6 @@ class WordDetailScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    const AppSurface(
-                      child: Row(
-                        children: [
-                          Icon(Icons.volume_off_outlined),
-                          SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              'Audio de pronunciación disponible en una próxima etapa.',
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 16),
                     ref
                         .watch(contentCreditsProvider)
                         .when(
@@ -214,8 +212,10 @@ class WordDetailScreen extends ConsumerWidget {
                                     'Comunidad: ${word.communityName ?? 'sin registrar'}',
                                   ),
                                   const SizedBox(height: 8),
-                                  const Text(
-                                    'La escritura corresponde a la fuente consultada. Revisión comunitaria pendiente.',
+                                  Text(
+                                    word.isReviewed
+                                        ? 'Revisada por otra persona hablante.'
+                                        : 'La escritura corresponde a la fuente consultada. Revisión comunitaria pendiente.',
                                   ),
                                   TextButton(
                                     onPressed: () => context.go('/credits'),

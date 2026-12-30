@@ -92,6 +92,9 @@ Rumbo aprobado el 2026-12-29 (ver ../PROPUESTA_PROYECTO.md):
 - D037: el autor pide probar con familia y amigos y contactar a creadores solo con
   la app publicada y estable. La prueba cerrada de Google cubre esa etapa. Las
   cuentas y la colaboración llegan después (../LANZAMIENTO.md).
+- D038: audioplayers para reproducir voces incluidas en la app, aprobado por el
+  autor. Las palabras retiradas se declaran en el catálogo y salen con su favorito
+  (../changes/004-audio-importer.md).
 
 Corpus: conjunto de datos lingüísticos con procedencia, revisable y exportable.
 Exportación: versión publicada del corpus en archivos, independiente de la API.

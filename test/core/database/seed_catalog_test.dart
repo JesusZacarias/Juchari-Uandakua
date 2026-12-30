@@ -40,6 +40,21 @@ void main() {
       throwsFormatException,
     );
   });
+  test(
+    'rechaza audio fuera de su carpeta y retirar lo que sigue publicado',
+    () {
+      final audio = jsonDecode(seed()) as Map<String, dynamic>;
+      audio['words'][0]['audio_asset'] = 'otra/voz.m4a';
+      final retired = jsonDecode(seed()) as Map<String, dynamic>;
+      retired['retired_words'] = ['lathrop-2007-001'];
+      for (final data in [audio, retired]) {
+        expect(
+          () => SeedCatalog.fromJson(jsonEncode(data)),
+          throwsFormatException,
+        );
+      }
+    },
+  );
   test('rechaza fechas inválidas sin inventar un reemplazo', () {
     final data = jsonDecode(seed()) as Map<String, dynamic>;
     data['words'][0]['create_at'] = 'invalid';

@@ -14,10 +14,10 @@ La lista puntual y vigente está en ../RETOMAR.md; las etapas, en ../LANZAMIENTO
 Ya hechos para la demo: base v2, búsqueda tolerante y mapa con Nurio
 (../changes/003-data-v2-map.md).
 
-1. Reproducir audio local (requiere elegir una dependencia).
-2. Convertir la hoja de captura al catálogo, comprobando permisos y revisión.
-3. Textos culturales e invitación a colaborar (falta un medio de contacto).
-4. Evitar reimportar todo el catálogo en cada arranque.
-5. Probar v2 en teléfonos físicos; identidad y firma de distribución.
+Audio local y convertidor de la hoja: hechos (../changes/004-audio-importer.md).
+
+1. Textos culturales e invitación a colaborar (falta un medio de contacto).
+2. Evitar reimportar todo el catálogo en cada arranque.
+3. Probar v2 en teléfonos físicos; identidad y firma de distribución.
 
 Propuestas sin aprobar: Palabra del día y Compartir palabra como imagen.

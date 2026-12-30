@@ -93,6 +93,27 @@ void main() {
     },
   );
 
+  test('una palabra declarada retirada sale con su favorito', () async {
+    for (final id in ['lathrop-2007-001', 'lathrop-2007-002']) {
+      await database.insert('favorites', {
+        'word_id': id,
+        'created_at': '2026-10-19T00:00:00Z',
+      });
+    }
+    final changed = jsonDecode(seed) as Map<String, dynamic>;
+    (changed['words'] as List).removeAt(0);
+    changed['retired_words'] = ['lathrop-2007-001'];
+    await importSeedCatalog(
+      database,
+      SeedCatalog.fromJson(jsonEncode(changed)),
+    );
+    expect(await database.query('words'), hasLength(9));
+    expect(
+      (await database.query('favorites')).single['word_id'],
+      'lathrop-2007-002',
+    );
+  });
+
   test(
     'SQLite rechaza un favorito que apunta a una palabra inexistente',
     () async {

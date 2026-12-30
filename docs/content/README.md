@@ -20,7 +20,8 @@ Si no hay equivalente exacto, anótalo en notes. No completes con internet.
 1. Copia primeras-10-nurio.csv a docs/content/privado/. Escribe ahí word_pur y
    los permisos; lo demás ya viene lleno.
 2. Audio: **m4a**, el formato normal de Notas de voz del iPhone. También sirven
-   wav y mp3. Evita mandarlo por WhatsApp, porque vuelve a comprimirlo.
+   wav y mp3. En Ajustes, Notas de voz, Calidad de audio, elige Comprimida: la
+   versión sin pérdida no suena en todos los Android. Evita mandarlo por WhatsApp, porque vuelve a comprimirlo.
 3. Carpeta: docs/content/privado/audios/nurio/. Las fotos de libros van en
    docs/content/privado/libros/.
 4. Del iPhone a la Mac: AirDrop. A la PC de casa: cable o una carpeta privada en
@@ -31,7 +32,9 @@ Si no hay equivalente exacto, anótalo en notes. No completes con internet.
 
 ## Columnas
 - word_pur, word_es, region, community y speaker_code: obligatorias.
-- id: se asigna una vez y no cambia.
+- id: vacía. Se forma con comunidad, código y significado. Si la misma persona da
+  dos formas de decirlo, escribe un id propio en la segunda: nurio-h01-agua-2.
+- category: Naturaleza y alimentos, Vida cotidiana o Cualidades.
 - phonetic y source_page: vacías si no constan. No deduzcas pronunciación.
 - source: persona (con su código) o publicación.
 - review_status: pendiente, revisada o en_duda.
@@ -43,7 +46,20 @@ El CSV usa códigos (H01, H02). La relación entre código, nombre y contacto, l
 consentimientos firmados y los audios originales van fuera del repositorio. Si
 los guardas aquí por comodidad, usa la carpeta privado/, que Git ignora.
 
-## Estado técnico
-La app importa assets/content/catalog.json; no lee este CSV. Ese formato ya admite
-comunidad, revisión y la ruta del audio, pero falta el convertidor desde el CSV y
-la app todavía no reproduce audio. Los permisos se quedan en la hoja.
+## Pasar la hoja a la app
+Desde la raíz del proyecto. Sirve igual en Mac y Windows.
+```sh
+dart run tool/import_words.dart docs/content/privado/primeras-10-nurio.csv --revisar
+dart run tool/import_words.dart docs/content/privado/primeras-10-nurio.csv
+flutter run
+```
+La primera línea solo explica qué entraría y qué falta en cada fila. La segunda
+actualiza assets/content/catalog.json y copia los audios a assets/audio/, ya sin
+datos incrustados. Eso sí se sube a GitHub y es público.
+
+Para escuchar en tu teléfono palabras que aún nadie revisó, agrega
+`--con-pendientes`. El permiso sigue siendo obligatorio. No subas ese resultado:
+repite el comando sin la opción y saldrán de nuevo.
+
+Para retirar una palabra, escribe no en permission_app y repite el comando.
+Reglas completas: ../changes/004-audio-importer.md.

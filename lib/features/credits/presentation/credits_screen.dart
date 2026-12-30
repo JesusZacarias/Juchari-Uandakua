@@ -61,7 +61,13 @@ class CreditsScreen extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Icon(Icons.menu_book_rounded, size: 32),
+                                // Las voces de colaboradores no tienen enlace.
+                                Icon(
+                                  source.url.isEmpty
+                                      ? Icons.record_voice_over_rounded
+                                      : Icons.menu_book_rounded,
+                                  size: 32,
+                                ),
                                 const SizedBox(height: 12),
                                 Text(
                                   source.title,
@@ -74,36 +80,42 @@ class CreditsScreen extends ConsumerWidget {
                                     context,
                                   ).textTheme.titleMedium,
                                 ),
-                                Text(source.publisher),
-                                Text(source.edition),
-                                const SizedBox(height: 14),
-                                SelectableText(
-                                  source.url,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                                TextButton.icon(
-                                  onPressed: () async {
-                                    await Clipboard.setData(
-                                      ClipboardData(text: source.url),
-                                    );
-                                    if (context.mounted) {
-                                      ScaffoldMessenger.of(
-                                        context,
-                                      ).showSnackBar(
-                                        const SnackBar(
-                                          content: Text('Enlace copiado'),
-                                        ),
+                                if (source.publisher.isNotEmpty)
+                                  Text(source.publisher),
+                                if (source.edition.isNotEmpty)
+                                  Text(source.edition),
+                                if (source.url.isNotEmpty) ...[
+                                  const SizedBox(height: 14),
+                                  SelectableText(
+                                    source.url,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.bodySmall,
+                                  ),
+                                  TextButton.icon(
+                                    onPressed: () async {
+                                      await Clipboard.setData(
+                                        ClipboardData(text: source.url),
                                       );
-                                    }
-                                  },
-                                  icon: const Icon(
-                                    Icons.copy_rounded,
-                                    size: 18,
+                                      if (context.mounted) {
+                                        ScaffoldMessenger.of(
+                                          context,
+                                        ).showSnackBar(
+                                          const SnackBar(
+                                            content: Text('Enlace copiado'),
+                                          ),
+                                        );
+                                      }
+                                    },
+                                    icon: const Icon(
+                                      Icons.copy_rounded,
+                                      size: 18,
+                                    ),
+                                    label: const Text(
+                                      'Copiar enlace de la fuente',
+                                    ),
                                   ),
-                                  label: const Text(
-                                    'Copiar enlace de la fuente',
-                                  ),
-                                ),
+                                ],
                               ],
                             ),
                           ),
