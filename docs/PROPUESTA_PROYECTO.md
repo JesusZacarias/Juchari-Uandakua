@@ -18,8 +18,8 @@ reunir ese contenido de forma que sirva para otros proyectos.
 - Sin presupuesto: nada que genere un costo mensual.
 - Hay contacto directo con la comunidad de Nurio y quien grabe las primeras
   palabras. Otros colaboradores posibles están sin confirmar.
-- Hay un familiar para empezar a grabar y otra persona de Nurio que confirma. Falta un
-  especialista para el abecedario y los textos.
+- Hay contacto con hablantes de Nurio y de Santa Cruz Tanaco. Falta quien confirme en
+  cada comunidad y un especialista para el abecedario y los textos.
 
 ## Tres piezas, en este orden
 1. **Acervo:** palabras, significados, audio, región, fuente y permisos. Es lo
@@ -30,7 +30,8 @@ reunir ese contenido de forma que sirva para otros proyectos.
 
 ## Versión 1
 Incluye:
-- 100 palabras o frases de la Meseta con audio, revisadas por un hablante.
+- 300 significados con al menos una forma confirmada, 100 con voz
+  (`docs/ESTRUCTURA_DESARROLLO.md`).
 - Búsqueda en ambos sentidos, tolerante a acentos y a la letra ï.
 - 5 a 8 textos culturales breves con fuente.
 - Botón "Quiero colaborar" que abre un formulario o contacto externo.
@@ -46,7 +47,7 @@ análisis de canciones, pagos ni aportes desde dentro de la app.
 |---|---|
 | Palabra | Como la escribe la fuente o el hablante |
 | Significado en español | Obligatorio |
-| Audio | Obligatorio en la v1 |
+| Audio | En al menos 100 significados de la v1 |
 | Región y comunidad | Obligatorio; no se supone |
 | Fuente o persona | Nombre solo con consentimiento |
 | Revisión | Pendiente o revisada, y por quién |

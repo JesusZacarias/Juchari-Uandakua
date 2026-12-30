@@ -105,6 +105,13 @@ Rumbo aprobado el 2026-12-29 (ver ../PROPUESTA_PROYECTO.md):
   contenido (../content/regiones.md). Precisa D029 y D036.
 - D042: otra persona de la misma comunidad basta para confirmar palabras cotidianas;
   abecedario y textos requieren especialista. Precisa D026 y D027.
+- D043: base cerrada de significados, a partir de la lista IDS de Key y Comrie; esquema
+  v3 con significado, forma y testimonio. Se publica con 300 significados, 100 con voz.
+- D044: una forma se confirma con dos personas de la misma comunidad, o con una persona
+  y una fuente publicada que coincida. Precisa D042. Segunda comunidad: Santa Cruz
+  Tanaco (../ESTRUCTURA_DESARROLLO.md).
 
+Forma: manera concreta de decir y escribir un significado.
+Testimonio: persona, comunidad o fuente que respalda una forma.
 Corpus: conjunto de datos lingüísticos con procedencia, revisable y exportable.
 Exportación: versión publicada del corpus en archivos, independiente de la API.

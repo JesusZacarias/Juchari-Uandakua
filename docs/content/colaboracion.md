@@ -35,7 +35,11 @@ Aprobado para empezar sin un profesor:
 - **Escritura y gramática:** la revisa un especialista. Es obligatoria para el
   abecedario y los textos; las palabras cotidianas pueden publicarse sin ella.
 
-Para las primeras 10: habla el familiar (H01) y confirma otra persona de Nurio (H02).
+Corrección del 2026-12-30: quien iba a grabar primero es de Santa Cruz Tanaco, no de
+Nurio. Son dos comunidades: cada voz se registra con la suya y la confirma otra persona
+de esa misma comunidad. Mientras no la haya, la palabra queda pendiente y solo se prueba
+en el teléfono del autor. También sirve una fuente publicada que coincida
+(../ESTRUCTURA_DESARROLLO.md).
 
 ## Cómo se nombra un revisor
 1. Lo recomienda alguien ya conocido por el proyecto.
@@ -48,7 +52,8 @@ no demuestra que alguien hable la lengua.
 ## Camino de una palabra
 Recibida → filtrada → revisada → publicada, o en duda.
 
-- Revisión mínima: un revisor de la misma comunidad, distinto del aportante.
+- Revisión mínima: otra persona de la misma comunidad, o una fuente publicada que
+  coincida.
 - Meta cuando haya gente: dos revisores.
 - Si dos comunidades difieren, se guardan ambas variantes.
 - Si no hay revisor de esa comunidad, queda pendiente; no se rechaza.

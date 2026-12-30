@@ -1,0 +1,301 @@
+id,nivel,tema,significado,aclaracion,referencia
+persona,base,Personas y familia,persona,,IDS 2-100
+hombre,base,Personas y familia,hombre,,IDS 2-210
+mujer,base,Personas y familia,mujer,,IDS 2-220
+muchacho,base,Personas y familia,muchacho,,IDS 2-250
+muchacha,base,Personas y familia,muchacha,,IDS 2-260
+ninho,base,Personas y familia,niño,,IDS 2-270
+bebe,base,Personas y familia,bebé,,IDS 2-280
+padre,piloto,Personas y familia,padre,,IDS 2-350
+madre,piloto,Personas y familia,madre,,IDS 2-360
+hijo,base,Personas y familia,hijo,,IDS 2-410
+hija,base,Personas y familia,hija,,IDS 2-420
+hermano-mayor,base,Personas y familia,hermano mayor,,IDS 2-444
+hermano-menor,base,Personas y familia,hermano menor,,IDS 2-445
+hermana-mayor,base,Personas y familia,hermana mayor,,IDS 2-454
+hermana-menor,base,Personas y familia,hermana menor,,IDS 2-455
+abuelo,base,Personas y familia,abuelo,,IDS 2-460
+abuela,base,Personas y familia,abuela,,IDS 2-470
+nieto,base,Personas y familia,nieto,,IDS 2-480
+nieta,base,Personas y familia,nieta,,IDS 2-490
+tio,base,Personas y familia,tío,,IDS 2-510
+tia,base,Personas y familia,tía,,IDS 2-520
+primo-o-prima,base,Personas y familia,primo o prima,,IDS 2-550
+esposo,base,Personas y familia,esposo,,IDS 2-310
+esposa,base,Personas y familia,esposa,,IDS 2-320
+familia,base,Personas y familia,familia,,IDS 2-820
+amigo,base,Personas y familia,amigo,,IDS 19-510
+vecino,base,Personas y familia,vecino,,IDS 19-540
+yo,base,Pronombres,yo,,IDS 2-910
+tu,base,Pronombres,tú,,IDS 2-920
+el-o-ella,base,Pronombres,él o ella,,IDS 2-930
+nosotros,base,Pronombres,nosotros,,IDS 2-940
+ustedes,base,Pronombres,ustedes,,IDS 2-950
+ellos,base,Pronombres,ellos,,IDS 2-960
+cuerpo,base,Cuerpo y salud,cuerpo,,IDS 4-110
+cabeza,base,Cuerpo y salud,cabeza,,IDS 4-200
+cabello,base,Cuerpo y salud,cabello,,IDS 4-140
+cara,base,Cuerpo y salud,cara,,IDS 4-204
+ojo,base,Cuerpo y salud,ojo,,IDS 4-210
+oreja,base,Cuerpo y salud,oreja,,IDS 4-220
+nariz,base,Cuerpo y salud,nariz,,IDS 4-230
+boca,base,Cuerpo y salud,boca,,IDS 4-240
+diente,base,Cuerpo y salud,diente,,IDS 4-270
+lengua,base,Cuerpo y salud,lengua,parte del cuerpo,IDS 4-260
+cuello,base,Cuerpo y salud,cuello,,IDS 4-280
+hombro,base,Cuerpo y salud,hombro,,IDS 4-300
+brazo,base,Cuerpo y salud,brazo,,IDS 4-310
+mano,base,Cuerpo y salud,mano,,IDS 4-330
+dedo,base,Cuerpo y salud,dedo,,IDS 4-340
+estomago,base,Cuerpo y salud,estómago,,IDS 4-460
+espalda,base,Cuerpo y salud,espalda,,IDS 4-190
+pierna,base,Cuerpo y salud,pierna,,IDS 4-350
+rodilla,base,Cuerpo y salud,rodilla,,IDS 4-360
+pie,base,Cuerpo y salud,pie,,IDS 4-370
+piel,base,Cuerpo y salud,piel,,IDS 4-120
+hueso,base,Cuerpo y salud,hueso,,IDS 4-160
+sangre,base,Cuerpo y salud,sangre,,IDS 4-150
+corazon,base,Cuerpo y salud,corazón,,IDS 4-440
+enfermo,base,Cuerpo y salud,enfermo,,IDS 4-840
+medicina,base,Cuerpo y salud,medicina,,IDS 4-880
+curar,base,Cuerpo y salud,curar,,IDS 4-860
+dolor,base,Cuerpo y salud,dolor,,IDS 16-310
+cansado,base,Cuerpo y salud,cansado,,IDS 4-910
+fuerte,base,Cuerpo y salud,fuerte,,IDS 4-810
+casa,piloto,Casa y objetos,casa,,IDS 7-120
+puerta,base,Casa y objetos,puerta,,IDS 7-220
+ventana,base,Casa y objetos,ventana,,IDS 7-250
+techo,base,Casa y objetos,techo,,IDS 7-510
+pared,base,Casa y objetos,pared,,IDS 7-270
+cocina,base,Casa y objetos,cocina,lugar,IDS 7-170
+fogon,base,Casa y objetos,fogón,,IDS 7-310
+cama,base,Casa y objetos,cama,,IDS 7-420
+cobija,base,Casa y objetos,cobija,,IDS 7-422
+petate,base,Casa y objetos,petate,,IDS 9-770
+mesa,base,Casa y objetos,mesa,,IDS 7-440
+silla,base,Casa y objetos,silla,,IDS 7-430
+escoba,base,Casa y objetos,escoba,,IDS 9-380
+olla,base,Casa y objetos,olla,,IDS 5-260
+cantaro,base,Casa y objetos,cántaro,,IDS 5-340
+plato,base,Casa y objetos,plato,,IDS 5-320
+cuchara,base,Casa y objetos,cuchara,,IDS 5-370
+cuchillo,base,Casa y objetos,cuchillo,,IDS 5-380
+lenha,base,Casa y objetos,leña,,IDS 1-880
+cuerda,base,Casa y objetos,cuerda,,IDS 9-190
+canasta,base,Casa y objetos,canasta,,IDS 9-760
+metate,base,Casa y objetos,metate,,propuesta del proyecto
+comal,base,Casa y objetos,comal,,propuesta del proyecto
+molcajete,base,Casa y objetos,molcajete,,propuesta del proyecto
+ropa,base,Ropa,ropa,,IDS 6-120
+camisa,base,Ropa,camisa,,IDS 6-440
+pantalon,base,Ropa,pantalón,,IDS 6-480
+falda,base,Ropa,falda,,IDS 6-460
+zapato,base,Ropa,zapato,,IDS 6-510
+sombrero,base,Ropa,sombrero,,IDS 6-550
+faja,base,Ropa,faja,,IDS 6-570
+rebozo,base,Ropa,rebozo,,propuesta del proyecto
+comida,base,Comida,comida,,IDS 5-120
+maiz,piloto,Comida,maíz,,IDS 8-470
+elote,base,Comida,elote,,propuesta del proyecto
+tortilla,piloto,Comida,tortilla,,propuesta del proyecto
+tamal,base,Comida,tamal,,propuesta del proyecto
+atole,base,Comida,atole,,propuesta del proyecto
+masa,base,Comida,masa,,IDS 5-530
+frijol,base,Comida,frijol,,IDS 5-660
+chile,base,Comida,chile,,IDS 5-821
+calabaza,base,Comida,calabaza,,IDS 8-931
+papa,base,Comida,papa,,IDS 5-700
+nopal,base,Comida,nopal,,propuesta del proyecto
+quelite,base,Comida,quelite,,propuesta del proyecto
+fruta,base,Comida,fruta,,IDS 5-710
+aguacate,base,Comida,aguacate,,propuesta del proyecto
+carne,base,Comida,carne,alimento,IDS 5-610
+huevo,base,Comida,huevo,,IDS 5-970
+leche,base,Comida,leche,,IDS 5-860
+sal,base,Comida,sal,,IDS 5-810
+miel,base,Comida,miel,,IDS 5-840
+pan,base,Comida,pan,,IDS 5-510
+hambre,base,Comida,hambre,,IDS 5-141
+sed,base,Comida,sed,,IDS 5-150
+animal,base,Animales,animal,,IDS 3-110
+perro,piloto,Animales,perro,,IDS 3-610
+gato,base,Animales,gato,,IDS 3-620
+gallina,base,Animales,gallina,,IDS 3-540
+gallo,base,Animales,gallo,,IDS 3-520
+guajolote,base,Animales,guajolote,,propuesta del proyecto
+vaca,base,Animales,vaca,,IDS 3-230
+toro,base,Animales,toro,,IDS 3-210
+cerdo,base,Animales,cerdo,,IDS 3-350
+caballo,base,Animales,caballo,,IDS 3-410
+burro,base,Animales,burro,,IDS 3-460
+borrego,base,Animales,borrego,,IDS 3-280
+pajaro,base,Animales,pájaro,,IDS 3-581
+aguila,base,Animales,águila,,IDS 3-584
+colibri,base,Animales,colibrí,,propuesta del proyecto
+conejo,base,Animales,conejo,,IDS 3-614
+venado,base,Animales,venado,,IDS 3-750
+coyote,base,Animales,coyote,,propuesta del proyecto
+ardilla,base,Animales,ardilla,,propuesta del proyecto
+raton,base,Animales,ratón,,IDS 3-630
+tlacuache,base,Animales,tlacuache,,IDS 3-622
+vibora,base,Animales,víbora,,IDS 3-850
+rana,base,Animales,rana,,IDS 3-950
+pescado,base,Animales,pescado,,IDS 3-650
+mariposa,base,Animales,mariposa,,IDS 3-920
+abeja,base,Animales,abeja,,IDS 3-820
+hormiga,base,Animales,hormiga,,IDS 3-817
+aranha,base,Animales,araña,,IDS 3-818
+sol,piloto,Naturaleza,sol,,IDS 1-520
+luna,base,Naturaleza,luna,,IDS 1-530
+estrella,base,Naturaleza,estrella,,IDS 1-540
+cielo,base,Naturaleza,cielo,,IDS 1-510
+nube,base,Naturaleza,nube,,IDS 1-730
+lluvia,base,Naturaleza,lluvia,,IDS 1-750
+viento,base,Naturaleza,viento,,IDS 1-720
+rayo,base,Naturaleza,rayo,,IDS 1-570
+sombra,base,Naturaleza,sombra,,IDS 1-630
+agua,piloto,Naturaleza,agua,,IDS 1-310
+fuego,piloto,Naturaleza,fuego,,IDS 1-810
+humo,base,Naturaleza,humo,,IDS 1-830
+ceniza,base,Naturaleza,ceniza,,IDS 1-840
+tierra,base,Naturaleza,tierra,,IDS 1-210
+piedra,base,Naturaleza,piedra,,IDS 1-440
+cerro,base,Naturaleza,cerro,,IDS 1-220
+rio,base,Naturaleza,río,,IDS 1-360
+lago,base,Naturaleza,lago,,IDS 1-330
+manantial,base,Naturaleza,manantial,,IDS 1-370
+arbol,base,Naturaleza,árbol,,IDS 8-600
+pino,base,Naturaleza,pino,,IDS 8-640
+encino,base,Naturaleza,encino,,IDS 8-610
+rama,base,Naturaleza,rama,,IDS 8-550
+hoja,base,Naturaleza,hoja,,IDS 8-560
+raiz,base,Naturaleza,raíz,,IDS 8-540
+flor,base,Naturaleza,flor,,IDS 8-570
+hierba,base,Naturaleza,hierba,,IDS 8-510
+hongo,base,Naturaleza,hongo,,IDS 8-980
+semilla,base,Naturaleza,semilla,,IDS 8-311
+milpa,base,"Campo, trabajo y comunidad",milpa,,IDS 8-120
+sembrar,base,"Campo, trabajo y comunidad",sembrar,,IDS 8-531
+cosechar,base,"Campo, trabajo y comunidad",cosechar,,IDS 8-320
+azadon,base,"Campo, trabajo y comunidad",azadón,,IDS 8-250
+hacha,base,"Campo, trabajo y comunidad",hacha,,IDS 9-250
+trabajar,base,"Campo, trabajo y comunidad",trabajar,,IDS 9-120
+mercado,base,"Campo, trabajo y comunidad",mercado,,IDS 11-850
+dinero,base,"Campo, trabajo y comunidad",dinero,,IDS 11-430
+vender,base,"Campo, trabajo y comunidad",vender,,IDS 11-820
+comprar,base,"Campo, trabajo y comunidad",comprar,,IDS 11-810
+camino,base,"Campo, trabajo y comunidad",camino,,IDS 10-720
+pueblo,base,"Campo, trabajo y comunidad",pueblo,lugar,IDS 19-160
+iglesia,base,"Campo, trabajo y comunidad",iglesia,,IDS 22-130
+escuela,base,"Campo, trabajo y comunidad",escuela,,IDS 17-280
+maestro,base,"Campo, trabajo y comunidad",maestro,,IDS 17-270
+fiesta,base,"Campo, trabajo y comunidad",fiesta,,propuesta del proyecto
+uno,base,Números y cantidad,uno,,IDS 13-10
+dos,base,Números y cantidad,dos,,IDS 13-20
+tres,base,Números y cantidad,tres,,IDS 13-30
+cuatro,base,Números y cantidad,cuatro,,IDS 13-40
+cinco,base,Números y cantidad,cinco,,IDS 13-50
+seis,base,Números y cantidad,seis,,IDS 13-60
+siete,base,Números y cantidad,siete,,IDS 13-70
+ocho,base,Números y cantidad,ocho,,IDS 13-80
+nueve,base,Números y cantidad,nueve,,IDS 13-90
+diez,base,Números y cantidad,diez,,IDS 13-100
+veinte,base,Números y cantidad,veinte,,IDS 13-104
+mucho,base,Números y cantidad,mucho,,IDS 13-150
+poco,base,Números y cantidad,poco,,IDS 13-170
+dia,base,Tiempo,día,,IDS 14-410
+noche,base,Tiempo,noche,,IDS 14-420
+manhana-parte-del-dia,base,Tiempo,mañana,parte del día,IDS 14-440
+manhana-dia-siguiente,base,Tiempo,mañana,día siguiente,IDS 14-480
+tarde,base,Tiempo,tarde,parte del día,IDS 14-451
+hoy,base,Tiempo,hoy,,IDS 14-470
+ayer,base,Tiempo,ayer,,IDS 14-490
+ahora,base,Tiempo,ahora,,IDS 14-180
+mes,base,Tiempo,mes,,IDS 14-710
+anho,base,Tiempo,año,,IDS 14-730
+grande,base,Cualidades y colores,grande,,IDS 12-550
+pequenho,base,Cualidades y colores,pequeño,,IDS 12-560
+nuevo,base,Cualidades y colores,nuevo,,IDS 14-130
+viejo,base,Cualidades y colores,viejo,objeto,IDS 14-150
+bueno,base,Cualidades y colores,bueno,,IDS 16-710
+malo,base,Cualidades y colores,malo,,IDS 16-720
+bonito,base,Cualidades y colores,bonito,,IDS 16-810
+feo,base,Cualidades y colores,feo,,IDS 16-820
+caliente,base,Cualidades y colores,caliente,,IDS 15-850
+frio,base,Cualidades y colores,frío,,IDS 15-860
+seco,base,Cualidades y colores,seco,,IDS 15-840
+mojado,base,Cualidades y colores,mojado,,IDS 15-830
+limpio,base,Cualidades y colores,limpio,,IDS 15-870
+dulce,base,Cualidades y colores,dulce,,IDS 15-350
+blanco,base,Cualidades y colores,blanco,,IDS 15-640
+negro,base,Cualidades y colores,negro,,IDS 15-650
+rojo,base,Cualidades y colores,rojo,,IDS 15-660
+azul,base,Cualidades y colores,azul,,IDS 15-670
+verde,base,Cualidades y colores,verde,color,IDS 15-680
+amarillo,base,Cualidades y colores,amarillo,,IDS 15-690
+contento,base,Cualidades y colores,contento,,IDS 16-230
+tristeza,base,Cualidades y colores,tristeza,,IDS 16-320
+comer,base,Acciones,comer,,IDS 5-110
+beber,base,Acciones,beber,,IDS 5-130
+dormir,base,Acciones,dormir,,IDS 4-610
+despertarse,base,Acciones,despertarse,,IDS 4-630
+caminar,base,Acciones,caminar,,IDS 10-450
+correr,base,Acciones,correr,,IDS 10-460
+ir,base,Acciones,ir,,IDS 10-470
+venir,base,Acciones,venir,,IDS 10-480
+regresar,base,Acciones,regresar,,IDS 10-481
+traer,base,Acciones,traer,,IDS 10-620
+dar,base,Acciones,dar,,IDS 11-210
+hacer,base,Acciones,hacer,,IDS 9-110
+sentarse,base,Acciones,sentarse,,IDS 12-130
+pararse,base,Acciones,pararse,,IDS 12-150
+caer,base,Acciones,caer,,IDS 10-230
+lavar,base,Acciones,lavar,,IDS 9-360
+cocinar,base,Acciones,cocinar,,IDS 5-210
+cortar,base,Acciones,cortar,,IDS 9-220
+vivir,base,Acciones,vivir,habitar,IDS 7-110
+nacer,base,Acciones,nacer,,IDS 4-720
+morir,base,Acciones,morir,,IDS 4-750
+hablar,base,Acciones,hablar,,IDS 18-210
+decir,base,Acciones,decir,,IDS 18-220
+escuchar,base,Acciones,escuchar,,IDS 15-420
+ver,base,Acciones,ver,,IDS 15-510
+preguntar,base,Acciones,preguntar,,IDS 18-310
+cantar,base,Acciones,cantar,,IDS 18-120
+bailar,base,Acciones,bailar,,IDS 10-440
+reir,base,Acciones,reír,,IDS 16-250
+llorar,base,Acciones,llorar,,IDS 16-370
+jugar,base,Acciones,jugar,,IDS 16-260
+querer,base,Acciones,querer,,IDS 16-270
+saber,base,Acciones,saber,,IDS 17-170
+aprender,base,Acciones,aprender,,IDS 17-240
+ensenhar,base,Acciones,enseñar,,IDS 17-250
+escribir,base,Acciones,escribir,,IDS 18-510
+leer,base,Acciones,leer,,IDS 18-520
+ayudar,base,Acciones,ayudar,,IDS 19-580
+buscar,base,Acciones,buscar,,IDS 11-310
+tejer,base,Acciones,tejer,,IDS 6-330
+que,base,Preguntas y lugar,¿qué?,,IDS 17-640
+quien,base,Preguntas y lugar,¿quién?,,IDS 17-680
+donde,base,Preguntas y lugar,¿dónde?,,IDS 17-660
+cuando,base,Preguntas y lugar,¿cuándo?,,IDS 17-650
+por-que,base,Preguntas y lugar,¿por qué?,,IDS 17-690
+cuanto,base,Preguntas y lugar,¿cuánto?,,IDS 17-630
+si,base,Preguntas y lugar,sí,,IDS 17-550
+no,base,Preguntas y lugar,no,,IDS 17-560
+cerca,base,Preguntas y lugar,cerca,,IDS 12-430
+lejos,base,Preguntas y lugar,lejos,,IDS 12-440
+arriba,base,Preguntas y lugar,arriba,,IDS 12-80
+abajo,base,Preguntas y lugar,abajo,,IDS 12-70
+adentro,base,Preguntas y lugar,adentro,,IDS 12-50
+afuera,base,Preguntas y lugar,afuera,,IDS 12-60
+saludo-de-la-manhana,base,Expresiones,saludo de la mañana,,propuesta del proyecto
+saludo-de-la-tarde,base,Expresiones,saludo de la tarde,,propuesta del proyecto
+saludo-de-la-noche,base,Expresiones,saludo de la noche,,propuesta del proyecto
+como-estas,base,Expresiones,¿cómo estás?,,propuesta del proyecto
+gracias,piloto,Expresiones,gracias,,propuesta del proyecto
+hasta-luego,base,Expresiones,hasta luego,,propuesta del proyecto
+como-te-llamas,base,Expresiones,¿cómo te llamas?,,propuesta del proyecto
+me-llamo,base,Expresiones,me llamo...,,propuesta del proyecto
+no-entiendo,base,Expresiones,no entiendo,,propuesta del proyecto
+vamos,base,Expresiones,vamos,,propuesta del proyecto

@@ -8,8 +8,8 @@ Primer público: personas que no conocen la lengua. Primera variante: Nurio,
 municipio de Paracho, Meseta. Se desarrolla para
 Android e iOS; Android se publica primero y App Store está pendiente (D033).
 
-Versión 1: 100 palabras o frases con audio, confirmadas por otra persona de la
-comunidad, abecedario con voz,
+Versión 1: 300 significados con una forma confirmada, 100 con voz
+(../ESTRUCTURA_DESARROLLO.md), abecedario con voz,
 búsqueda en ambos sentidos tolerante a acentos, 5 a 8 textos culturales con
 fuente, favoritos, créditos e invitación a colaborar por un medio externo.
 Todo se consulta sin conexión ni cuenta, salvo la invitación a colaborar.

@@ -3,6 +3,11 @@
 Usa words-template.csv en una hoja de cálculo, codificación UTF-8. Una fila por
 palabra **y por comunidad**: si Nurio y otra comunidad la dicen distinto, son dos filas.
 
+## Qué palabras buscar
+significados-base.csv tiene los 300 significados de la primera versión; los 10 del
+piloto llevan nivel "piloto". Selección propia basada en Key y Comrie, Intercontinental
+Dictionary Series (https://ids.clld.org), CC BY 4.0, con cambios.
+
 ## Primera sesión: 10 palabras
 Pregunta por el español; escribe y graba lo que diga la persona:
 madre, padre, agua, casa, maíz, tortilla, fuego, sol, perro, gracias.

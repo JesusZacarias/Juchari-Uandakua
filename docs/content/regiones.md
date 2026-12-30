@@ -28,8 +28,9 @@ de las regiones en p’urhépecha.
 2. Si varios pueblos lo dicen igual, es **una sola forma** con la lista de pueblos y
    una grabación. No se repite por pueblo.
 3. Otra forma se agrega solo si cambia la palabra o el sonido de manera clara.
-4. Se empieza con **un pueblo de referencia por región**: Nurio en la Sierra. Primero
-   se completa ahí; los demás se agregan cuando haya una persona de confianza.
+4. Se empieza con **un pueblo de referencia por región**: Nurio en la Sierra. Los demás
+   se agregan cuando haya una persona de confianza. El primero es Tanaco, también en la
+   Sierra (INEGI 160240004, Cherán, 19.7388281, -102.0793839); sirve para comparar.
 5. La escritura sí se unifica, con un solo alfabeto (abecedario.md). La forma de hablar
    no se corrige ni se declara una como la correcta.
 
