@@ -11,6 +11,12 @@ class GetWordDetailUseCase {
     final category = categories
         .where((item) => item.id == word.categoryId)
         .firstOrNull;
-    return WordDetail(word, category, await repository.getExamples(id));
+    final forms = await repository.getWordsByConcept(word.conceptId);
+    return WordDetail(
+      word,
+      category,
+      await repository.getExamples(id),
+      otherForms: forms.where((form) => form.id != id).toList(),
+    );
   }
 }

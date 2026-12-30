@@ -8,6 +8,12 @@ Future<void> importSeedCatalog(Database database, SeedCatalog catalog) async {
   await database.transaction((transaction) async {
     await _removeRetiredWords(transaction, catalog);
     // El orden respeta las claves foráneas.
+    for (final (position, region) in catalog.regions.indexed) {
+      await _upsert(transaction, 'regions', {
+        ..._pick(region, ['id', 'name']),
+        'position': position,
+      });
+    }
     for (final community in catalog.communities) {
       await _upsert(
         transaction,
@@ -16,7 +22,7 @@ Future<void> importSeedCatalog(Database database, SeedCatalog catalog) async {
           'id',
           'name',
           'municipality',
-          'region',
+          'region_id',
           'latitude',
           'longitude',
         ]),
@@ -53,22 +59,35 @@ Future<void> importSeedCatalog(Database database, SeedCatalog catalog) async {
     }
     for (final word in catalog.words) {
       await _upsert(transaction, 'words', {
-        ..._pick(word, [
-          'id',
-          'concept_id',
-          'community_id',
-          'word_pur',
-          'phonetic',
-          'audio_asset',
-          'source_id',
-          'source_page',
-          'review_status',
-        ]),
+        ..._pick(word, ['id', 'concept_id', 'word_pur', 'phonetic', 'origin']),
         'search_pur': normalizeForSearch(word['word_pur'] as String),
         'create_at': DateTime.parse(
           word['create_at'] as String,
         ).toUtc().toIso8601String(),
       });
+    }
+    // Los testimonios no guardan nada del usuario: se reemplazan completos, para
+    // que uno retirado no permanezca en el teléfono.
+    for (final word in catalog.words) {
+      await transaction.delete(
+        'testimonies',
+        where: 'word_id = ?',
+        whereArgs: [word['id']],
+      );
+    }
+    for (final testimony in catalog.testimonies) {
+      await transaction.insert(
+        'testimonies',
+        _pick(testimony, [
+          'id',
+          'word_id',
+          'community_id',
+          'audio_asset',
+          'source_id',
+          'source_page',
+          'review_status',
+        ]),
+      );
     }
     for (final example in catalog.examples) {
       await _upsert(
@@ -86,7 +105,7 @@ Future<void> _removeRetiredWords(
 ) async {
   for (final id in catalog.retiredWords) {
     // Primero lo que apunta a la palabra.
-    for (final table in ['favorites', 'examples']) {
+    for (final table in ['favorites', 'examples', 'testimonies']) {
       await transaction.delete(table, where: 'word_id = ?', whereArgs: [id]);
     }
     await transaction.delete('words', where: 'id = ?', whereArgs: [id]);

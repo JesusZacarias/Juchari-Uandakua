@@ -1,1 +1,1 @@
-id,word_pur,word_es,category,phonetic,region,community,speaker_code,audio_file,source,source_page,review_status,reviewer_code,reviewed_on,permission_app,permission_research,permission_commercial,permission_ai,notes
+id,word_es,word_pur,origin,distinct_form,phonetic,community,speaker_code,audio_file,review_status,reviewer_code,reviewer_community,confirm_source,confirm_page,reviewed_on,permission_app,permission_research,permission_commercial,permission_ai,category,notes

@@ -18,7 +18,9 @@ class WordReference {
 
 class ContentCredits {
   final List<ContentSource> sources;
-  final Map<String, WordReference> references;
+
+  /// Una palabra puede tener varias: quien la dice y el libro que coincide.
+  final Map<String, List<WordReference>> references;
   const ContentCredits(this.sources, this.references);
 }
 

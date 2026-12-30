@@ -3,11 +3,13 @@ import 'dart:convert';
 /// Valida el lote completo antes de permitir escrituras en SQLite.
 class SeedCatalog {
   final int contentVersion;
+  final List<Map<String, dynamic>> regions;
   final List<Map<String, dynamic>> communities;
   final List<Map<String, dynamic>> sources;
   final List<Map<String, dynamic>> categories;
   final List<Map<String, dynamic>> concepts;
   final List<Map<String, dynamic>> words;
+  final List<Map<String, dynamic>> testimonies;
   final List<Map<String, dynamic>> examples;
 
   /// Palabras que se quitan de los teléfonos que ya las tenían, por ejemplo
@@ -16,11 +18,13 @@ class SeedCatalog {
 
   SeedCatalog._(
     this.contentVersion,
+    this.regions,
     this.communities,
     this.sources,
     this.categories,
     this.concepts,
     this.words,
+    this.testimonies,
     this.examples,
     this.retiredWords,
   );
@@ -31,18 +35,25 @@ class SeedCatalog {
     if (version is! int || version < 1) {
       throw const FormatException('Versión de contenido inválida.');
     }
+    final regions = _rows(data, 'regions');
     final communities = _rows(data, 'communities');
     final sources = _rows(data, 'sources');
     final categories = _rows(data, 'categories');
     final concepts = _rows(data, 'concepts');
     final words = _rows(data, 'words');
+    final testimonies = _rows(data, 'testimonies');
     final examples = _rows(data, 'examples');
     final sourceIds = _ids(sources);
     final categoryIds = _ids(categories);
+    final regionIds = _ids(regions);
     final communityIds = _ids(communities);
     final conceptIds = _ids(concepts);
     final wordIds = _ids(words);
+    _ids(testimonies);
     _ids(examples);
+    for (final row in regions) {
+      _text(row, 'name');
+    }
     for (final row in sources) {
       _text(row, 'type');
       _text(row, 'title');
@@ -54,7 +65,9 @@ class SeedCatalog {
     for (final row in communities) {
       _text(row, 'name');
       _text(row, 'municipality');
-      _optionalText(row, 'region');
+      if (!regionIds.contains(row['region_id'])) {
+        throw const FormatException('Comunidad sin región válida.');
+      }
       _coordinate(row, 'latitude', 90);
       _coordinate(row, 'longitude', 180);
     }
@@ -80,6 +93,14 @@ class SeedCatalog {
       _text(row, 'create_at');
       DateTime.parse(row['create_at'] as String);
       _optionalText(row, 'phonetic');
+      if (!const [null, 'purepecha', 'prestamo'].contains(row['origin'])) {
+        throw const FormatException('Origen de palabra inválido.');
+      }
+      if (!conceptIds.contains(row['concept_id'])) {
+        throw const FormatException('Palabra sin significado válido.');
+      }
+    }
+    for (final row in testimonies) {
       _optionalText(row, 'audio_asset');
       final audio = row['audio_asset'] as String?;
       if (audio != null && !audio.startsWith('assets/audio/')) {
@@ -91,16 +112,21 @@ class SeedCatalog {
       }
       if (row['community_id'] != null &&
           !communityIds.contains(row['community_id'])) {
-        throw const FormatException('Palabra con comunidad inexistente.');
+        throw const FormatException('Testimonio con comunidad inexistente.');
       }
-      if (!conceptIds.contains(row['concept_id']) ||
+      if (!wordIds.contains(row['word_id']) ||
           !sourceIds.contains(row['source_id'])) {
-        throw const FormatException('Palabra sin significado o fuente válida.');
+        throw const FormatException('Testimonio sin palabra o fuente válida.');
       }
       if (row['source_page'] != null &&
           (row['source_page'] is! int || (row['source_page'] as int) < 1)) {
         throw const FormatException('Página de fuente inválida.');
       }
+    }
+    if (wordIds.difference({
+      for (final row in testimonies) row['word_id'],
+    }).isNotEmpty) {
+      throw const FormatException('Hay una palabra sin testimonio.');
     }
     for (final row in examples) {
       _text(row, 'example_pur');
@@ -118,11 +144,13 @@ class SeedCatalog {
     }
     return SeedCatalog._(
       version,
+      regions,
       communities,
       sources,
       categories,
       concepts,
       words,
+      testimonies,
       examples,
       retired.cast<String>().toSet(),
     );

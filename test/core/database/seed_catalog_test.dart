@@ -16,10 +16,16 @@ void main() {
     (data['words'] as List).add((data['words'] as List).first);
     expect(() => SeedCatalog.fromJson(jsonEncode(data)), throwsFormatException);
   });
-  test('rechaza palabras con significado, comunidad o fuente inexistente', () {
-    for (final key in ['concept_id', 'community_id', 'source_id']) {
+  test('rechaza referencias inexistentes y palabras sin testimonio', () {
+    for (final (table, key) in [
+      ('words', 'concept_id'),
+      ('testimonies', 'word_id'),
+      ('testimonies', 'community_id'),
+      ('testimonies', 'source_id'),
+      ('communities', 'region_id'),
+    ]) {
       final data = jsonDecode(seed()) as Map<String, dynamic>;
-      data['words'][0][key] = 'missing';
+      data[table][0][key] = 'missing';
       expect(
         () => SeedCatalog.fromJson(jsonEncode(data)),
         throwsFormatException,
@@ -34,7 +40,7 @@ void main() {
       throwsFormatException,
     );
     final doubtful = jsonDecode(seed()) as Map<String, dynamic>;
-    doubtful['words'][0]['review_status'] = 'en_duda';
+    doubtful['testimonies'][0]['review_status'] = 'en_duda';
     expect(
       () => SeedCatalog.fromJson(jsonEncode(doubtful)),
       throwsFormatException,
@@ -44,7 +50,7 @@ void main() {
     'rechaza audio fuera de su carpeta y retirar lo que sigue publicado',
     () {
       final audio = jsonDecode(seed()) as Map<String, dynamic>;
-      audio['words'][0]['audio_asset'] = 'otra/voz.m4a';
+      audio['testimonies'][0]['audio_asset'] = 'otra/voz.m4a';
       final retired = jsonDecode(seed()) as Map<String, dynamic>;
       retired['retired_words'] = ['lathrop-2007-001'];
       for (final data in [audio, retired]) {

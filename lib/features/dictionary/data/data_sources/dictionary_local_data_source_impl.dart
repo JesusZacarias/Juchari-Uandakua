@@ -13,9 +13,13 @@ class DictionaryLocalDataSourceImpl implements DictionaryLocalDataSource {
   Future<List<WordModel>> getAllWords() => searchWords('');
   @override
   Future<WordModel?> getWordById(String id) async {
-    final rows = await db.rawQuery('$wordSelect WHERE w.id = ?', [id]);
-    return rows.isEmpty ? null : WordModel.fromMap(rows.first);
+    final words = await queryWords(db, clause: 'WHERE w.id = ?', args: [id]);
+    return words.firstOrNull;
   }
+
+  @override
+  Future<List<WordModel>> getWordsByConcept(String conceptId) =>
+      queryWords(db, clause: 'WHERE w.concept_id = ?', args: [conceptId]);
 
   @override
   Future<List<WordModel>> searchWords(
@@ -26,14 +30,13 @@ class DictionaryLocalDataSourceImpl implements DictionaryLocalDataSource {
     // Solo signos ignorados: no equivale a pedir todo el catálogo.
     if (term.isEmpty && query.trim().isNotEmpty) return [];
     // instr compara texto literal: % y _ no actúan como comodines.
-    final rows = await db.rawQuery(
-      '$wordSelect '
-      'WHERE (instr(w.search_pur, ?) > 0 OR instr(c.search_es, ?) > 0) '
-      '${categoryId == null ? '' : 'AND c.category_id = ? '}'
-      'ORDER BY w.word_pur ASC, w.id ASC',
-      [term, term, ?categoryId],
+    final words = await queryWords(
+      db,
+      clause:
+          'WHERE (instr(w.search_pur, ?) > 0 OR instr(c.search_es, ?) > 0) '
+          '${categoryId == null ? '' : 'AND c.category_id = ? '}',
+      args: [term, term, ?categoryId],
     );
-    final words = rows.map(WordModel.fromMap).toList();
     // Quien escribe la grafía exacta la encuentra antes que las aproximadas.
     final literal = query.trim().toLowerCase();
     bool isLiteral(WordModel word) =>

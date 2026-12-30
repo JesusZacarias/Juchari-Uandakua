@@ -12,14 +12,15 @@ class TestWord extends Word {
     String pur,
     String es,
     String category, {
-    super.audioAsset,
-    super.isReviewed,
+    super.origin,
+    super.testimonies,
+    String? conceptId,
   }) : super(
          id: id,
          wordPur: pur,
          wordEs: es,
          categoryId: category,
-         conceptId: 'concept-$id',
+         conceptId: conceptId ?? 'concept-$id',
        );
 }
 
@@ -58,6 +59,10 @@ class FakeDictionaryRepository implements DictionaryRepository {
     if (fail) throw StateError('Fallo de lectura');
     return words.where((w) => w.id == id).firstOrNull;
   }
+
+  @override
+  Future<List<Word>> getWordsByConcept(String conceptId) async =>
+      words.where((w) => w.conceptId == conceptId).toList();
 
   @override
   Future<List<Category>> getCategories() async {
@@ -103,6 +108,11 @@ class FakeCreditsRepository implements CreditsRepository {
       edition: 'Edición de prueba',
       url: 'https://example.com',
     );
-    return const ContentCredits([source], {'one': WordReference(source, 1)});
+    return const ContentCredits(
+      [source],
+      {
+        'one': [WordReference(source, 1)],
+      },
+    );
   }
 }

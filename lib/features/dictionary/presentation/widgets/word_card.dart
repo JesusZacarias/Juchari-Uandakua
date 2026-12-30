@@ -4,16 +4,21 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/const/app_colors.dart';
 import '../../../../core/presentation/app_surface.dart';
 import '../../domain/entities/word.dart';
+import 'word_places.dart';
 import '../../../audio/presentation/pronunciation_button.dart';
 import '../../../favorites/presentation/favorites_providers.dart';
 
 class WordCard extends ConsumerWidget {
   final Word word;
-  const WordCard({super.key, required this.word});
+
+  /// En el mapa, limita los pueblos y la voz a la región elegida.
+  final String? regionId;
+  const WordCard({super.key, required this.word, this.regionId});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final favorites = ref.watch(favoritesControllerProvider);
     final saved = favorites.ids.contains(word.id);
+    final places = wordPlaces(word, regionId: regionId);
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: AppSurface(
@@ -41,12 +46,19 @@ class WordCard extends ConsumerWidget {
                           color: AppColors.textSecondary,
                         ),
                       ),
+                      if (places.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          places,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
                     ],
                   ),
                 ),
               ),
             ),
-            if (word.audioAsset case final asset?)
+            if (word.voiceIn(regionId) case final asset?)
               PronunciationButton(asset: asset, wordPur: word.wordPur),
             Padding(
               padding: const EdgeInsets.only(right: 12),

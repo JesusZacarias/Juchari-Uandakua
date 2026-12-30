@@ -31,4 +31,5 @@ Future<Database> initDatabase({String? databasePath, String? seedJson}) async {
 
 Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
   if (oldVersion < 2) await migrateV1ToV2(db);
+  if (oldVersion < 3) await migrateV2ToV3(db);
 }

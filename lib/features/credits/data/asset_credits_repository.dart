@@ -23,13 +23,12 @@ class AssetCreditsRepository implements CreditsRepository {
         )
         .toList();
     final byId = {for (final source in sources) source.id: source};
-    final references = <String, WordReference>{};
-    for (final word in data['words'] as List) {
-      final source = byId[word['source_id']];
+    final references = <String, List<WordReference>>{};
+    for (final row in data['testimonies'] as List) {
+      final source = byId[row['source_id']];
       if (source != null) {
-        references[word['id'] as String] = WordReference(
-          source,
-          word['source_page'] as int?,
+        (references[row['word_id'] as String] ??= []).add(
+          WordReference(source, row['source_page'] as int?),
         );
       }
     }

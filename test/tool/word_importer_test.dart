@@ -7,23 +7,36 @@ import '../../tool/src/csv.dart';
 import '../../tool/src/word_importer.dart';
 
 const header =
-    'id,word_pur,word_es,category,phonetic,region,community,speaker_code,'
-    'audio_file,source,source_page,review_status,reviewer_code,permission_app,notes';
+    'id,word_es,word_pur,origin,distinct_form,phonetic,community,speaker_code,'
+    'audio_file,review_status,reviewer_code,reviewer_community,confirm_source,'
+    'confirm_page,permission_app,category,notes';
+const meanings =
+    'id,tema,significado,aclaracion\n'
+    'agua,Naturaleza,agua,\n'
+    'manana-antes,Tiempo,mañana,parte del día\n'
+    'manana-despues,Tiempo,mañana,día siguiente\n';
 
 /// Textos sintéticos: no representan datos lingüísticos.
 String row({
+  String id = '',
+  String es = 'agua',
   String pur = 'texto a',
-  String es = 'prueba',
-  String category = 'Vida cotidiana',
+  String origin = '',
+  String distinct = '',
   String community = 'Nurio',
   String speaker = 'H01',
   String audio = '',
   String status = 'revisada',
-  String reviewer = 'H02',
+  String reviewer = 'H09',
+  String? reviewerCommunity,
+  String book = '',
+  String page = '',
   String app = 'si',
+  String category = '',
 }) =>
-    ',$pur,$es,$category,,Meseta,$community,$speaker,$audio,$speaker,,'
-    '$status,$reviewer,$app,nota privada';
+    '$id,$es,$pur,$origin,$distinct,,$community,$speaker,$audio,$status,'
+    '$reviewer,${reviewerCommunity ?? community},$book,$page,$app,$category,'
+    'nota privada';
 
 List<int> box(String type, List<int> payload) => [
   ...(ByteData(4)..setUint32(0, payload.length + 8)).buffer.asUint8List(),
@@ -67,38 +80,103 @@ void main() {
   final seed = File('assets/content/catalog.json').readAsStringSync();
   ImportResult run(
     List<String> rows, {
-    String? catalog,
+    ImportResult? after,
     Map<String, Uint8List> files = const {},
     bool pending = false,
   }) => importWords(
-    catalogJson: catalog ?? seed,
+    catalogJson: after == null ? seed : jsonEncode(after.catalog),
+    meaningsCsv: meanings,
     csv: [header, ...rows].join('\n'),
     readAudio: (name) => files[name],
     now: DateTime.utc(2026, 12, 30),
     includePending: pending,
   );
-  Map<String, dynamic> wordOf(ImportResult result, String id) =>
-      (result.catalog['words'] as List)
-          .cast<Map<String, dynamic>>()
-          .singleWhere((word) => word['id'] == id);
+  List<Map<String, dynamic>> table(ImportResult result, String key) =>
+      (result.catalog[key] as List).cast<Map<String, dynamic>>();
+  List<Map<String, dynamic>> newWords(ImportResult result) => table(
+    result,
+    'words',
+  ).where((word) => !(word['id'] as String).startsWith('lathrop')).toList();
+  Map<String, dynamic> testimony(ImportResult result, String id) =>
+      table(result, 'testimonies').singleWhere((item) => item['id'] == id);
 
-  test('agrega una palabra revisada, con su voz y sin datos privados', () {
-    final result = run([row(audio: 'a.m4a')], files: {'a.m4a': m4a()});
-    expect(result.added, ['nurio-h01-prueba']);
-    final word = wordOf(result, 'nurio-h01-prueba');
-    expect(word['community_id'], '160650006');
-    expect(word['audio_asset'], 'assets/audio/nurio-h01-prueba.m4a');
-    expect(result.audio.keys, [word['audio_asset']]);
+  test('agrega una palabra confirmada, con su voz y sin datos privados', () {
+    final files = {'a.m4a': m4a()};
+    final result = run([row(audio: 'a.m4a', origin: 'prestamo')], files: files);
+    expect(result.added, ['nurio-h01-agua']);
+    expect(newWords(result).single['origin'], 'prestamo');
+    final item = testimony(result, 'nurio-h01-agua');
+    expect(item['community_id'], '160650006');
+    expect(item['audio_asset'], 'assets/audio/nurio-h01-agua.m4a');
+    expect(result.audio.keys, [item['audio_asset']]);
     final text = jsonEncode(result.catalog);
     expect(text, isNot(contains('nota privada')));
     expect(text, isNot(contains('permission_app')));
     // Repetir la carga no cambia nada.
     final again = run(
-      [row(audio: 'a.m4a')],
-      catalog: jsonEncode(result.catalog),
-      files: {'a.m4a': m4a()},
+      [row(audio: 'a.m4a', origin: 'prestamo')],
+      after: result,
+      files: files,
     );
     expect(again.changed, isFalse);
+    expect(again.updated, isEmpty);
+  });
+
+  test('dos pueblos: igual es una forma, distinto son dos', () {
+    const tanaco = 'Santa Cruz Tanaco';
+    final same = run([row(), row(community: tanaco, speaker: 'H02')]);
+    expect(newWords(same), hasLength(1));
+    expect(same.added, hasLength(2));
+    final other = run([
+      row(),
+      row(community: tanaco, speaker: 'H02', pur: 'otra forma'),
+    ]);
+    expect(newWords(other), hasLength(2));
+    expect(
+      {for (final word in newWords(other)) word['concept_id']},
+      {'concept-agua'},
+    );
+  });
+
+  test('una escritura muy parecida la decide una persona', () {
+    final first = run([row(pur: 'textó')]);
+    const speaker = 'H03';
+    final similar = run([row(pur: 'téxto', speaker: speaker)], after: first);
+    expect(similar.skipped.single, contains('muy parecida a "textó"'));
+    final distinct = run([
+      row(pur: 'téxto', speaker: speaker, distinct: 'si'),
+    ], after: first);
+    expect(newWords(distinct), hasLength(2));
+    // Letra compuesta y tipo de apóstrofo no crean otra forma.
+    final invisible = run([
+      row(pur: "p'exto\u0301"),
+      row(pur: 'p’extó', speaker: speaker),
+    ]);
+    expect(newWords(invisible).single['word_pur'], 'p’extó');
+  });
+
+  test('corregir la escritura conserva el identificador de la palabra', () {
+    final first = run([row(pur: 'texto')]);
+    final fixed = run([row(pur: 'textó')], after: first);
+    expect(newWords(fixed).single['id'], newWords(first).single['id']);
+    expect(newWords(fixed).single['word_pur'], 'textó');
+    // Si otra persona respalda la forma, la corrección no se la cambia.
+    final shared = run([row(), row(speaker: 'H03')]);
+    final moved = run([row(pur: 'otra forma')], after: shared);
+    expect(newWords(moved), hasLength(2));
+  });
+
+  test('confirma alguien del mismo pueblo o un libro', () {
+    final outsider = run([row(reviewerCommunity: 'Santa Cruz Tanaco')]);
+    expect(outsider.skipped.single, contains('misma comunidad'));
+    final book = run([row(reviewer: '', book: 'lathrop-2007', page: '3')]);
+    final item = testimony(book, 'nurio-h01-agua-libro');
+    expect(item['community_id'], isNull);
+    expect(item['source_page'], 3);
+    expect(
+      run([row(book: 'voz-nurio-h01')]).skipped.single,
+      contains('libro no registrado'),
+    );
   });
 
   test('deja fuera lo que no tiene permiso, revisión o datos válidos', () {
@@ -108,9 +186,11 @@ void main() {
       row(status: 'en_duda'): 'en duda',
       row(reviewer: 'h01'): 'otra persona',
       row(pur: ''): 'falta word_pur',
+      row(origin: 'latin'): 'origin debe ser',
       row(speaker: 'Nombre Real'): 'código como H01',
       row(community: 'Otro pueblo'): 'comunidad no registrada',
-      row(category: ''): 'categoría no reconocida',
+      row(es: 'fuera de la lista'): 'categoría no reconocida',
+      row(es: 'mañana'): 'manana-antes, manana-despues',
       row(audio: 'falta.m4a'): 'no se encontró el audio',
     };
     for (final MapEntry(key: line, value: reason) in cases.entries) {
@@ -119,47 +199,49 @@ void main() {
       expect(result.changed, isFalse);
     }
     expect(run([row(status: 'pendiente')], pending: true).added, hasLength(1));
+    expect(run([row(), row()]).skipped.single, contains('fila repetida'));
   });
 
-  test('retirar el permiso quita la palabra, su voz y su fuente', () {
+  test('retirar el permiso quita solo el testimonio de esa persona', () {
     final files = {'a.m4a': m4a()};
-    final before = run([row(audio: 'a.m4a')], files: files);
-    final catalog = jsonEncode(before.catalog);
+    final before = run([
+      row(audio: 'a.m4a'),
+      row(speaker: 'H03'),
+    ], files: files);
     // Sin el archivo en este equipo, lo publicado se conserva.
-    expect(run([row(audio: 'a.m4a')], catalog: catalog).changed, isFalse);
-    final after = run([row(audio: 'a.m4a', app: 'no')], catalog: catalog);
-    expect(after.removed, ['nurio-h01-prueba']);
-    expect(after.unusedAudio, {'assets/audio/nurio-h01-prueba.m4a'});
-    expect(after.catalog['retired_words'], ['nurio-h01-prueba']);
-    final back = run(
-      [row(audio: 'a.m4a')],
-      catalog: jsonEncode(after.catalog),
-      files: files,
-    );
-    expect(back.catalog['retired_words'], isEmpty);
+    expect(run([row(audio: 'a.m4a')], after: before).changed, isFalse);
+    final one = run([row(audio: 'a.m4a', app: 'no')], after: before);
+    expect(one.removed, ['nurio-h01-agua']);
+    expect(one.unusedAudio, {'assets/audio/nurio-h01-agua.m4a'});
+    expect(newWords(one), hasLength(1));
+    expect(one.catalog.containsKey('retired_words'), isFalse);
+    final none = run([row(speaker: 'H03', app: 'no')], after: one);
+    expect(none.catalog['retired_words'], [newWords(before).single['id']]);
     final original = jsonDecode(seed) as Map<String, dynamic>;
-    for (final key in ['words', 'concepts', 'sources']) {
-      expect(after.catalog[key], original[key]);
+    for (final key in [
+      'words', 'testimonies', 'concepts', 'categories', 'sources', //
+    ]) {
+      expect(none.catalog[key], original[key]);
     }
   });
 
-  test(
-    'comparte el significado y distingue los que solo cambian de acento',
-    () {
-      final result = run([
-        row(es: 'Ajo'),
-        row(es: 'papa'),
-        row(es: 'papá', speaker: 'H03'),
-      ]);
-      expect(
-        wordOf(result, 'nurio-h01-ajo')['concept_id'],
-        'concept-lathrop-2007-002',
-      );
-      expect(wordOf(result, 'nurio-h01-papa')['concept_id'], 'concept-papa');
-      expect(wordOf(result, 'nurio-h03-papa')['concept_id'], 'concept-papa-2');
-      expect(run([row(), row()]).skipped.single, contains('fila repetida'));
-    },
-  );
+  test('usa la lista base y distingue significados por su aclaración', () {
+    final result = run([
+      row(es: 'manana-antes'),
+      row(es: 'mañana (día siguiente)'),
+      row(es: 'Ajo'),
+    ]);
+    expect(result.added, hasLength(3));
+    expect(
+      table(result, 'concepts').map((item) => item['meaning_es']),
+      containsAll(['mañana (parte del día)', 'mañana (día siguiente)']),
+    );
+    expect(
+      table(result, 'categories').map((item) => item['id']),
+      contains('tema-tiempo'),
+    );
+    expect(newWords(result).last['concept_id'], 'concept-lathrop-2007-002');
+  });
 
   test('borra los datos incrustados sin mover el sonido', () {
     final original = m4a(title: 'Calle Privada 12');

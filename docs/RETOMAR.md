@@ -28,6 +28,7 @@ flutter run
 - [x] Transiciones con fondo opaco (por confirmar en el teléfono).
 - [x] A1. Reproducir voces en listas, mapa y detalle.
 - [x] A2. Convertidor de la hoja y los audios (changes/004-audio-importer.md).
+- [x] A9 y A8. Base v3 y vista por región (changes/005-data-v3-regions.md).
 - [x] Lista base de 300 significados (`docs/content/significados-base.csv`), por
       revisar con hablantes.
 
@@ -40,13 +41,13 @@ El orden de trabajo vigente está en ESTRUCTURA_DESARROLLO.md, aprobado el 2026-
 ## Falta para publicar la primera versión
 
 ### Contenido (personas)
-- [ ] C1. Grabar 10 palabras de Nurio en m4a, llenar `primeras-10-nurio.csv` y
+- [ ] C1. Grabar 10 palabras de Nurio en m4a, llenar `piloto-nurio.csv` y
       entregarlas en `docs/content/privado/`. Pasos: `docs/content/README.md`.
 - [ ] C2. Otra persona de Nurio las confirma. Quien graba en Tanaco no puede confirmar
       Nurio.
 - [ ] C3. Llegar a 30 palabras confirmadas (etapa 2) y después a 300 significados,
       100 con voz (etapa 3).
-- [ ] C4. Las mismas 10 palabras en Santa Cruz Tanaco. Falta agregarla al catálogo.
+- [ ] C4. Las mismas 10 palabras en Santa Cruz Tanaco: `piloto-tanaco.csv`.
 - [ ] C5. Fotos de portada y página legal de los libros (diccionario e historia).
       Se toman el 2026-12-29 y se comparten el 2026-12-30.
 - [ ] C7. Corregir con el familiar `docs/content/abecedario.md` y grabar ejemplos.
@@ -57,8 +58,6 @@ El orden de trabajo vigente está en ESTRUCTURA_DESARROLLO.md, aprobado el 2026-
 - [ ] A4. Palabra del día y compartir como imagen. *Por aprobar.*
 - [ ] A5. Emblema e ícono definitivos; hoy son provisionales.
 - [ ] A7. Pantalla del abecedario. *Espera a C7.*
-- [ ] A9. Esquema v3: significado, forma y testimonio; convertidor y pantallas.
-- [ ] A8. Mapa y palabras agrupados por región (`docs/content/regiones.md`). Con A9.
 - [ ] A3. Textos culturales con fuente.
 - [ ] A6. Probar en el Android de casa y cerrar y abrir para revisar favoritos.
 

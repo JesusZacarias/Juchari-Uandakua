@@ -22,12 +22,12 @@ Si no hay equivalente exacto, anótalo en notes. No completes con internet.
 5. Conserva el original sin editar y una copia de respaldo.
 
 ## Entregar las primeras 10
-1. Copia primeras-10-nurio.csv a docs/content/privado/. Escribe ahí word_pur y
+1. Copia piloto-nurio.csv y piloto-tanaco.csv a docs/content/privado/. Escribe ahí word_pur y
    los permisos; lo demás ya viene lleno.
 2. Audio: **m4a**, el formato normal de Notas de voz del iPhone. También sirven
    wav y mp3. En Ajustes, Notas de voz, Calidad de audio, elige Comprimida: la
    versión sin pérdida no suena en todos los Android. Evita mandarlo por WhatsApp, porque vuelve a comprimirlo.
-3. Carpeta: docs/content/privado/audios/nurio/. Las fotos de libros van en
+3. Carpetas: docs/content/privado/audios/nurio/ y audios/tanaco/. Las fotos de libros van en
    docs/content/privado/libros/.
 4. Del iPhone a la Mac: AirDrop. A la PC de casa: cable o una carpeta privada en
    la nube. Git ignora privado/, así que **no viaja con git pull** y hay que
@@ -37,15 +37,25 @@ Si no hay equivalente exacto, anótalo en notes. No completes con internet.
    otra persona de su comunidad (colaboracion.md).
 
 ## Columnas
-- word_pur, word_es, region, community y speaker_code: obligatorias.
-- id: vacía. Se forma con comunidad, código y significado. Si la misma persona da
-  dos formas de decirlo, escribe un id propio en la segunda: nurio-h01-agua-2.
-- category: Naturaleza y alimentos, Vida cotidiana o Cualidades.
-- phonetic y source_page: vacías si no constan. No deduzcas pronunciación.
-- source: persona (con su código) o publicación.
-- review_status: pendiente, revisada o en_duda.
-- reviewer_code: distinto de speaker_code.
-- permission_*: si o no. Vacío significa no.
+Cada fila es lo que dijo **una persona de una comunidad**.
+
+| Columna | Qué va |
+|---|---|
+| id | Vacía. Si la misma persona da dos formas, un id propio en la segunda: nurio-h01-agua-2 |
+| word_es | Un significado de significados-base.csv |
+| word_pur | Como se escribe con el alfabeto elegido |
+| origin | purepecha, prestamo (adaptada del español) o vacía si no se sabe |
+| distinct_form | si, solo cuando el convertidor avisa que se parece a otra y es distinta |
+| phonetic | Vacía si no consta. No deduzcas la pronunciación |
+| community | Donde esa persona aprendió a hablar: Nurio o Santa Cruz Tanaco |
+| speaker_code | Código, nunca el nombre. Un código por persona en todo el proyecto |
+| audio_file | Nombre del archivo; vacía si no hay voz |
+| review_status | pendiente, revisada o en_duda |
+| reviewer_code, reviewer_community | Quién confirma y de dónde: la misma comunidad |
+| confirm_source, confirm_page | O el libro que coincide, por su clave en fuentes.md |
+| permission_* | si o no. Vacío significa no |
+| category | Solo si el significado no está en la lista base |
+| notes | Privada; no pasa a la app |
 
 ## Privacidad
 El CSV usa códigos (H01, H02). La relación entre código, nombre y contacto, los
@@ -55,8 +65,8 @@ los guardas aquí por comodidad, usa la carpeta privado/, que Git ignora.
 ## Pasar la hoja a la app
 Desde la raíz del proyecto. Sirve igual en Mac y Windows.
 ```sh
-dart run tool/import_words.dart docs/content/privado/primeras-10-nurio.csv --revisar
-dart run tool/import_words.dart docs/content/privado/primeras-10-nurio.csv
+dart run tool/import_words.dart docs/content/privado/piloto-nurio.csv --revisar
+dart run tool/import_words.dart docs/content/privado/piloto-nurio.csv
 flutter run
 ```
 La primera línea solo explica qué entraría y qué falta en cada fila. La segunda

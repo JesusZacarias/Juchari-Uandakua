@@ -7,7 +7,7 @@ class CommunityTestWord extends Word {
   CommunityTestWord({
     required super.id,
     required super.wordPur,
-    required super.communityId,
+    required super.testimonies,
     super.conceptId = 'concept-one',
   }) : super(wordEs: 'significado de prueba', categoryId: 'nature');
 }
@@ -20,7 +20,7 @@ class FakeMapRepository implements MapRepository {
       id: '160010001',
       name: 'Pueblo A',
       municipality: 'Municipio A',
-      region: 'Región A',
+      regionId: 'a',
       latitude: 19.3,
       longitude: -102.4,
     ),
@@ -28,12 +28,24 @@ class FakeMapRepository implements MapRepository {
       id: '160020001',
       name: 'Pueblo B',
       municipality: 'Municipio B',
+      regionId: 'b',
       latitude: 19.7,
       longitude: -101.6,
     ),
   ];
   List<Word> words = [
-    CommunityTestWord(id: 'a1', wordPur: 'texto A', communityId: '160010001'),
+    CommunityTestWord(
+      id: 'a1',
+      wordPur: 'texto A',
+      testimonies: const [
+        Testimony(
+          communityId: '160010001',
+          communityName: 'Pueblo A',
+          regionId: 'a',
+          regionName: 'Región A',
+        ),
+      ],
+    ),
   ];
 
   @override
@@ -63,6 +75,11 @@ class FakeMapRepository implements MapRepository {
     );
   }
 
+  @override
+  Future<List<Region>> getRegions() async => const [
+    Region(id: 'a', name: 'Región A'),
+    Region(id: 'b', name: 'Región B'),
+  ];
   @override
   Future<List<Community>> getCommunities() async => communities;
   @override

@@ -102,6 +102,7 @@ void main() {
     }
     final changed = jsonDecode(seed) as Map<String, dynamic>;
     (changed['words'] as List).removeAt(0);
+    (changed['testimonies'] as List).removeAt(0);
     changed['retired_words'] = ['lathrop-2007-001'];
     await importSeedCatalog(
       database,
@@ -138,6 +139,10 @@ void main() {
     changed['categories'][0]['description'] = 'No debe persistir';
     for (final word in changed['words'] as List) {
       word['id'] = 'new-${word['id']}';
+    }
+    for (final item in changed['testimonies'] as List) {
+      item['id'] = 'new-${item['id']}';
+      item['word_id'] = 'new-${item['word_id']}';
     }
     await expectLater(
       importSeedCatalog(database, SeedCatalog.fromJson(jsonEncode(changed))),

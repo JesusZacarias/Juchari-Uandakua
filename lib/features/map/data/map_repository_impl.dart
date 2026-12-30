@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:sqflite/sqlite_api.dart';
 import '../../dictionary/data/data_sources/word_query.dart';
-import '../../dictionary/data/models/word_model.dart';
 import '../../dictionary/domain/entities/word.dart';
 import '../domain/community.dart';
 import '../domain/map_outline.dart';
@@ -29,26 +28,33 @@ class MapRepositoryImpl implements MapRepository {
   }
 
   @override
+  Future<List<Region>> getRegions() async => [
+    for (final row in await db.query('regions', orderBy: 'position ASC'))
+      Region(id: row['id'] as String, name: row['name'] as String),
+  ];
+
+  @override
   Future<List<Community>> getCommunities() async => [
     for (final row in await db.query('communities', orderBy: 'name ASC'))
       Community(
         id: row['id'] as String,
         name: row['name'] as String,
         municipality: row['municipality'] as String,
-        region: row['region'] as String?,
+        regionId: row['region_id'] as String?,
         latitude: (row['latitude'] as num).toDouble(),
         longitude: (row['longitude'] as num).toDouble(),
       ),
   ];
 
   @override
-  Future<List<Word>> getCommunityWords({String? conceptId}) async =>
-      (await db.rawQuery(
-        '$wordSelect WHERE w.community_id IS NOT NULL '
-        '${conceptId == null ? '' : 'AND w.concept_id = ? '}'
-        'ORDER BY w.word_pur ASC, w.id ASC',
-        [?conceptId],
-      )).map(WordModel.fromMap).toList();
+  Future<List<Word>> getCommunityWords({String? conceptId}) => queryWords(
+    db,
+    clause:
+        'WHERE w.id IN (SELECT word_id FROM testimonies '
+        'WHERE community_id IS NOT NULL)'
+        '${conceptId == null ? '' : ' AND w.concept_id = ?'}',
+    args: [?conceptId],
+  );
 
   @override
   Future<String?> getMeaning(String conceptId) async {

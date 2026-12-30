@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../../../core/const/app_colors.dart';
 import '../domain/community.dart';
@@ -27,7 +28,7 @@ class MapProjection {
 
 class CommunityMap extends StatelessWidget {
   final VoicesMap map;
-  final Community? selected;
+  final Region? selected;
   final ValueChanged<Community> onSelected;
   const CommunityMap({
     super.key,
@@ -51,10 +52,11 @@ class CommunityMap extends StatelessWidget {
               Positioned.fill(
                 child: ExcludeSemantics(
                   child: CustomPaint(
-                    painter: _OutlinePainter(
-                      map.outline,
-                      selected?.municipalityId,
-                    ),
+                    painter: _OutlinePainter(map.outline, {
+                      for (final community in map.communities)
+                        if (community.regionId == selected?.id)
+                          community.municipalityId,
+                    }),
                   ),
                 ),
               ),
@@ -68,8 +70,8 @@ class CommunityMap extends StatelessWidget {
                   child: _Marker(
                     key: Key('community-${community.id}'),
                     community: community,
-                    hasVoice: map.hasVoice(community),
-                    selected: community.id == selected?.id,
+                    hasWords: map.hasWords(community),
+                    selected: community.regionId == selected?.id,
                     onTap: () => onSelected(community),
                   ),
                 ),
@@ -83,12 +85,12 @@ class CommunityMap extends StatelessWidget {
 
 class _Marker extends StatelessWidget {
   final Community community;
-  final bool hasVoice, selected;
+  final bool hasWords, selected;
   final VoidCallback onTap;
   const _Marker({
     super.key,
     required this.community,
-    required this.hasVoice,
+    required this.hasWords,
     required this.selected,
     required this.onTap,
   });
@@ -98,7 +100,7 @@ class _Marker extends StatelessWidget {
     button: true,
     selected: selected,
     label:
-        '${community.name}, ${hasVoice ? 'con palabras' : 'todavía sin palabras'}',
+        '${community.name}, ${hasWords ? 'con palabras' : 'todavía sin palabras'}',
     excludeSemantics: true,
     onTap: onTap,
     child: GestureDetector(
@@ -110,9 +112,9 @@ class _Marker extends StatelessWidget {
           height: selected ? 24 : 18,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: hasVoice ? AppColors.primaryPurple : Colors.white,
+            color: hasWords ? AppColors.primaryPurple : Colors.white,
             border: Border.all(
-              color: hasVoice ? Colors.white : AppColors.primaryPurple,
+              color: hasWords ? Colors.white : AppColors.primaryPurple,
               width: 3,
             ),
             boxShadow: const [
@@ -127,8 +129,8 @@ class _Marker extends StatelessWidget {
 
 class _OutlinePainter extends CustomPainter {
   final MapOutline outline;
-  final String? highlightedId;
-  _OutlinePainter(this.outline, this.highlightedId);
+  final Set<String> highlighted;
+  _OutlinePainter(this.outline, this.highlighted);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -147,11 +149,12 @@ class _OutlinePainter extends CustomPainter {
           for (final point in ring) project(point.longitude, point.latitude),
         ], true);
       }
-      final highlighted = municipality.id == highlightedId;
       canvas.drawPath(
         path,
         Paint()
-          ..color = highlighted ? const Color(0xFFD3C3EA) : AppColors.greenSoft,
+          ..color = highlighted.contains(municipality.id)
+              ? const Color(0xFFD3C3EA)
+              : AppColors.greenSoft,
       );
       canvas.drawPath(path, border);
     }
@@ -176,5 +179,5 @@ class _OutlinePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _OutlinePainter old) =>
-      old.outline != outline || old.highlightedId != highlightedId;
+      old.outline != outline || !setEquals(old.highlighted, highlighted);
 }

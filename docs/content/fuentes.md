@@ -26,6 +26,9 @@ En cada palabra o texto: "Fuente: autor, obra, página". En Créditos: la ficha
 completa de cada fuente y las personas que aceptaron aparecer.
 
 ## Registro
+La clave se usa en confirm_source. Antes, el libro debe agregarse a "sources" en
+assets/content/catalog.json con type "book".
+
 | Clave | Obra | Autor | Editorial y año | Situación |
 |---|---|---|---|---|
 | lathrop-2007 | Vocabulario del idioma purépecha | Maxwell Lathrop | ILV, 2007 | Solo pruebas; pedir permiso |

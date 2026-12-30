@@ -23,8 +23,8 @@ void main() {
       containsAll(['Maxwell Lathrop', 'INEGI']),
     );
     expect(credits.references, hasLength(10));
-    expect(credits.references['lathrop-2007-002']!.page, 1);
-    expect(credits.references['lathrop-2007-010']!.page, 2);
+    expect(credits.references['lathrop-2007-002']!.single.page, 1);
+    expect(credits.references['lathrop-2007-010']!.single.page, 2);
   });
   test(
     'propaga fallo de lectura para que la vista ofrezca reintento',

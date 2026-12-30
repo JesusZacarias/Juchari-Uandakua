@@ -20,10 +20,9 @@ class MapScreen extends ConsumerStatefulWidget {
 class _MapScreenState extends ConsumerState<MapScreen> {
   String? _selectedId;
 
-  Community? _selected(VoicesMap map) {
-    if (map.communities.length == 1) return map.communities.single;
-    return map.communities.where((c) => c.id == _selectedId).firstOrNull;
-  }
+  Region? _selected(VoicesMap map) =>
+      map.regions.where((region) => region.id == _selectedId).firstOrNull ??
+      map.initialRegion;
 
   @override
   Widget build(BuildContext context) => ListView(
@@ -40,7 +39,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         ),
       const PageHeading(
         title: 'Mapa de voces',
-        subtitle: 'Cada pueblo tiene su forma de decirlo.',
+        subtitle: 'Cada región tiene su forma de decirlo.',
       ),
       ref
           .watch(voicesMapProvider(widget.conceptId))
@@ -73,7 +72,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         CommunityMap(
           map: map,
           selected: selected,
-          onSelected: (community) => setState(() => _selectedId = community.id),
+          onSelected: (community) =>
+              setState(() => _selectedId = community.regionId),
         ),
         const SizedBox(height: 8),
         Text(
@@ -82,36 +82,49 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 20),
-        if (selected == null)
-          const AppSurface(
-            child: Text('Toca un punto del mapa para conocer ese pueblo.'),
-          )
-        else
-          ..._community(map, selected),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final region in map.regions)
+              ChoiceChip(
+                key: Key('region-${region.id}'),
+                label: Text(region.name),
+                selected: region.id == selected?.id,
+                onSelected: (_) => setState(() => _selectedId = region.id),
+              ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        if (selected != null) ..._region(map, selected),
       ],
     );
   }
 
-  List<Widget> _community(VoicesMap map, Community community) {
-    final words = map.wordsOf(community);
-    final region = community.region;
+  List<Widget> _region(VoicesMap map, Region region) {
+    final words = map.wordsOf(region);
+    final communities = map.communities
+        .where((community) => community.regionId == region.id)
+        .map((community) => community.name)
+        .join(', ');
     return [
       AppSurface(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(community.name, style: Theme.of(context).textTheme.titleLarge),
+            Text(region.name, style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 4),
             Text(
-              'Municipio de ${community.municipality}'
-              '${region == null ? '' : ' · $region'}',
+              communities.isEmpty
+                  ? 'Todavía no participa ningún pueblo.'
+                  : 'Pueblos participantes: $communities',
             ),
             if (words.isEmpty) ...[
               const SizedBox(height: 16),
               Text(
                 map.meaning == null
-                    ? 'Aún no tenemos la voz de este pueblo.'
-                    : 'Aún no sabemos cómo se dice en este pueblo.',
+                    ? 'Aún no tenemos palabras de esta región.'
+                    : 'Aún no sabemos cómo se dice en esta región.',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 6),
@@ -123,7 +136,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         ),
       ),
       const SizedBox(height: 16),
-      for (final word in words) WordCard(word: word),
+      for (final word in words) WordCard(word: word, regionId: region.id),
     ];
   }
 }

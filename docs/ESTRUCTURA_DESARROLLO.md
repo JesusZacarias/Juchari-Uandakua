@@ -1,7 +1,7 @@
 # Estructura para construir la base
 
-Estado: APROBADA por el autor el 2026-12-30, incluido el esquema de datos v3. El
-esquema y las pantallas todavía no están programados.
+Estado: APROBADA por el autor el 2026-12-30, incluido el esquema de datos v3, ya
+programado (changes/005-data-v3-regions.md).
 
 ## La idea que evita lo imposible
 No se persigue "todas las palabras". Se fija una **lista cerrada de significados en

@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/presentation/app_surface.dart';
 import '../../../../core/presentation/status_panel.dart';
+import '../../domain/entities/word.dart';
 import '../providers/dictionary_providers.dart';
+import '../widgets/word_card.dart';
 import '../../../audio/presentation/pronunciation_button.dart';
 import '../../../favorites/presentation/favorites_providers.dart';
 import '../../../credits/presentation/credits_providers.dart';
@@ -79,12 +81,16 @@ class WordDetailScreen extends ConsumerWidget {
                               label: Text(detail.category!.nameEs),
                               avatar: const Icon(Icons.spa_outlined, size: 18),
                             ),
+                          if (word.origin == WordOrigin.loan) ...[
+                            const SizedBox(height: 12),
+                            const Text('Palabra adaptada del español.'),
+                          ],
                           if (word.phonetic?.isNotEmpty ?? false) ...[
                             const SizedBox(height: 16),
                             Text('Pronunciación escrita: ${word.phonetic}'),
                           ],
                           const SizedBox(height: 16),
-                          if (word.audioAsset case final asset?)
+                          if (word.voiceIn() case final asset?)
                             PronunciationButton(
                               asset: asset,
                               wordPur: word.wordPur,
@@ -146,6 +152,18 @@ class WordDetailScreen extends ConsumerWidget {
                       label: const Text('Ver en el mapa'),
                     ),
                     const SizedBox(height: 20),
+                    _Places(word),
+                    if (detail.otherForms.isNotEmpty) ...[
+                      const SizedBox(height: 20),
+                      Text(
+                        'También se dice',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 10),
+                      for (final form in detail.otherForms)
+                        WordCard(word: form),
+                    ],
+                    const SizedBox(height: 20),
                     AppSurface(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -190,33 +208,30 @@ class WordDetailScreen extends ConsumerWidget {
                             child: const Text('Reintentar carga de la fuente'),
                           ),
                           data: (credits) {
-                            final reference = credits.references[word.id];
+                            final references =
+                                credits.references[word.id] ?? const [];
                             return AppSurface(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Fuente de esta palabra',
+                                    'Fuentes de esta palabra',
                                     style: Theme.of(
                                       context,
                                     ).textTheme.titleMedium,
                                   ),
                                   const SizedBox(height: 8),
-                                  Text(
-                                    reference == null
-                                        ? 'Referencia pendiente de incorporar.'
-                                        : '${reference.source.author} · ${reference.source.title}${reference.page == null ? '' : ' · p. ${reference.page}'}',
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    'Comunidad: ${word.communityName ?? 'sin registrar'}',
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    word.isReviewed
-                                        ? 'Revisada por otra persona hablante.'
-                                        : 'La escritura corresponde a la fuente consultada. Revisión comunitaria pendiente.',
-                                  ),
+                                  if (references.isEmpty)
+                                    const Text(
+                                      'Referencia pendiente de incorporar.',
+                                    ),
+                                  for (final item in references)
+                                    Padding(
+                                      padding: const EdgeInsets.only(bottom: 8),
+                                      child: Text(
+                                        '${item.source.author} · ${item.source.title}${item.page == null ? '' : ' · p. ${item.page}'}',
+                                      ),
+                                    ),
                                   TextButton(
                                     onPressed: () => context.go('/credits'),
                                     child: const Text('Ver créditos y fuentes'),
@@ -232,6 +247,58 @@ class WordDetailScreen extends ConsumerWidget {
             ),
         const SizedBox(height: 24),
       ],
+    );
+  }
+}
+
+/// Pueblos que dicen la palabra así, con su voz cuando existe.
+class _Places extends StatelessWidget {
+  final Word word;
+  const _Places(this.word);
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
+    final places = word.placesIn().toList();
+    return AppSurface(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Dónde se dice así', style: theme.titleLarge),
+          const SizedBox(height: 12),
+          if (places.isEmpty)
+            const Text(
+              'Comunidad sin registrar. La escritura es la de la fuente '
+              'consultada y falta que una comunidad la confirme.',
+            ),
+          for (final item in places)
+            Row(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          item.regionName ?? 'Región sin registrar',
+                          style: theme.titleMedium,
+                        ),
+                        Text(
+                          '${item.audioAsset == null ? '' : 'Voz de '}'
+                          '${item.communityName} · '
+                          '${item.isReviewed ? 'confirmada' : 'por confirmar'}',
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                if (item.audioAsset case final asset?)
+                  PronunciationButton(asset: asset, wordPur: word.wordPur),
+              ],
+            ),
+        ],
+      ),
     );
   }
 }

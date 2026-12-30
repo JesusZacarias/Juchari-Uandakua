@@ -54,22 +54,26 @@ void main() {
     expect(project(-102, 19.5), const Offset(100, 50));
   });
 
-  testWidgets('tocar un pueblo muestra su palabra o que falta su voz', (
+  testWidgets('se elige la región desde el mapa o desde la lista', (
     tester,
   ) async {
     await open(tester, FakeMapRepository(), '/map');
-    expect(
-      find.text('Toca un punto del mapa para conocer ese pueblo.'),
-      findsOneWidget,
-    );
-    await tester.tap(find.byKey(const Key('community-160010001')));
-    await tester.pumpAndSettle();
-    expect(find.text('Municipio de Municipio A · Región A'), findsOneWidget);
+    // Abre en la región que ya tiene palabras y nombra el pueblo.
+    expect(find.text('Pueblos participantes: Pueblo A'), findsOneWidget);
     expect(find.text('texto A'), findsOneWidget);
+    expect(find.text('Región A · Pueblo A'), findsOneWidget);
     await tester.tap(find.byKey(const Key('community-160020001')));
     await tester.pumpAndSettle();
     expect(find.text('texto A'), findsNothing);
-    expect(find.text('Aún no tenemos la voz de este pueblo.'), findsOneWidget);
+    expect(
+      find.text('Aún no tenemos palabras de esta región.'),
+      findsOneWidget,
+    );
+    await tester.ensureVisible(find.byKey(const Key('region-a')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('region-a')));
+    await tester.pumpAndSettle();
+    expect(find.text('texto A'), findsOneWidget);
   });
 
   testWidgets('del detalle se llega al mapa de ese significado', (
@@ -80,14 +84,9 @@ void main() {
     await tester.tap(find.byKey(const Key('detail-map')));
     await tester.pumpAndSettle();
     expect(find.text('¿Cómo se dice «significado de prueba»?'), findsOneWidget);
-    // La palabra registrada es de otro significado: ningún pueblo la tiene.
-    final marker = find.byKey(const Key('community-160010001'));
-    await tester.ensureVisible(marker);
-    await tester.pumpAndSettle();
-    await tester.tap(marker);
-    await tester.pumpAndSettle();
+    // La palabra registrada es de otro significado: ninguna región la tiene.
     expect(
-      find.text('Aún no sabemos cómo se dice en este pueblo.'),
+      find.text('Aún no sabemos cómo se dice en esta región.'),
       findsOneWidget,
     );
     await tester.drag(find.byType(ListView), const Offset(0, 1000));

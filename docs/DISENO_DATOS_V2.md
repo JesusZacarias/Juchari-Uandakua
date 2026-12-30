@@ -1,5 +1,7 @@
 # Diseño de datos v2
 
+SUSTITUIDO por el esquema v3 (changes/005-data-v3-regions.md). Se conserva como historia.
+
 Estado: aprobado e implementado el 2026-12-29. Las tablas articles y
 article_sources existen, pero todavía no tienen contenido ni pantalla.
 

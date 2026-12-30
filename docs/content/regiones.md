@@ -1,7 +1,7 @@
 # Regiones y formas de hablar
 
 Consulta: 2026-12-30. Estado: APROBADO por el autor mostrar por región y
-guardar por pueblo. La app todavía muestra pueblos; falta programarlo (A8).
+guardar por pueblo. Programado (../changes/005-data-v3-regions.md).
 
 ## Qué dicen las fuentes
 - **Cuatro regiones:** Sierra o Meseta, Lago de Pátzcuaro, Cañada de los Once Pueblos

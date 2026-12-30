@@ -4,6 +4,7 @@ import 'map_outline.dart';
 
 abstract class MapRepository {
   Future<MapOutline> getOutline();
+  Future<List<Region>> getRegions();
   Future<List<Community>> getCommunities();
 
   /// Palabras con comunidad conocida; con [conceptId], solo ese significado.

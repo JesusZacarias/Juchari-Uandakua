@@ -6,7 +6,9 @@ v2, búsqueda tolerante y mapa con Nurio. Resultados y límites en
 anterior; donde difieran, valen los incrementos 003 y 004.
 
 Actualización 2026-12-30: la app reproduce voces y existe el convertidor desde la
-hoja de captura (../changes/004-audio-importer.md). Aún no hay voces reales.
+hoja de captura (../changes/004-audio-importer.md). La base está en la versión 3 y el
+mapa se consulta por región (../changes/005-data-v3-regions.md), que manda donde difiera
+de lo anterior. Aún no hay voces reales.
 
 La v1 y la v2 abrieron en un iPhone 15 Pro Max físico en modo profile, según la
 prueba del autor. Pendientes puntuales y avance: ../RETOMAR.md.

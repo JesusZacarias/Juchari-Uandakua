@@ -13,6 +13,9 @@ class DictionaryRepositoryImpl implements DictionaryRepository {
   Future<Word?> getWordById(String id) =>
       dictionaryLocalDataSource.getWordById(id);
   @override
+  Future<List<Word>> getWordsByConcept(String conceptId) =>
+      dictionaryLocalDataSource.getWordsByConcept(conceptId);
+  @override
   Future<List<Word>> searchWords(String query, {String? categoryId}) =>
       dictionaryLocalDataSource.searchWords(query, categoryId: categoryId);
   @override

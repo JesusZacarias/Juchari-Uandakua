@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:juchari_uandakua/core/database/app_database.dart';
+import 'package:juchari_uandakua/features/dictionary/presentation/widgets/word_places.dart';
 import 'package:juchari_uandakua/features/map/data/map_repository_impl.dart';
 import 'package:juchari_uandakua/features/map/domain/get_voices_map_use_case.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -33,39 +34,59 @@ void main() {
     await directory.delete(recursive: true);
   });
 
-  test(
-    'Nurio está en el mapa, en su municipio y todavía sin palabras',
-    () async {
-      final repository = MapRepositoryImpl(db, FileBundle());
-      final map = await GetVoicesMapUseCase(repository)();
-      final nurio = map.communities.single;
-      expect(nurio.name, 'Nurio');
-      // Las palabras de Lathrop no indican comunidad: no se atribuyen a Nurio.
-      expect(map.hasVoice(nurio), isFalse);
-      final outline = map.outline;
-      expect(nurio.longitude, inInclusiveRange(outline.west, outline.east));
-      expect(nurio.latitude, inInclusiveRange(outline.south, outline.north));
+  test('dos pueblos en la Sierra, en su municipio y sin palabras', () async {
+    final map = await GetVoicesMapUseCase(
+      MapRepositoryImpl(db, FileBundle()),
+    )();
+    expect(map.regions, hasLength(4));
+    expect(map.initialRegion!.id, 'sierra');
+    expect(map.communities.map((item) => item.name), [
+      'Nurio',
+      'Santa Cruz Tanaco',
+    ]);
+    // Las palabras de Lathrop no indican comunidad: no se atribuyen a nadie.
+    expect(map.words, isEmpty);
+    final outline = map.outline;
+    for (final item in map.communities) {
+      expect(item.regionId, 'sierra');
+      expect(item.longitude, inInclusiveRange(outline.west, outline.east));
+      expect(item.latitude, inInclusiveRange(outline.south, outline.north));
       final home = outline.municipalities.singleWhere(
-        (item) => item.id == nurio.municipalityId,
+        (municipality) => municipality.id == item.municipalityId,
       );
-      expect(home.name, nurio.municipality);
+      expect(home.name, item.municipality);
+    }
+  });
+
+  test(
+    'una forma igual en dos pueblos es una palabra, dos testimonios',
+    () async {
+      for (final (id, community) in [('n', '160650006'), ('t', '160240004')]) {
+        await db.insert('testimonies', {
+          'id': id,
+          'word_id': 'lathrop-2007-002',
+          'community_id': community,
+          'audio_asset': id == 't' ? 'assets/audio/t.m4a' : null,
+          'review_status': 'pendiente',
+        });
+      }
+      await db.insert('testimonies', {
+        'id': 'otra',
+        'word_id': 'lathrop-2007-006',
+        'community_id': '160650006',
+        'review_status': 'pendiente',
+      });
+      final useCase = GetVoicesMapUseCase(MapRepositoryImpl(db, FileBundle()));
+      expect((await useCase()).words, hasLength(2));
+      final one = await useCase(conceptId: 'concept-lathrop-2007-002');
+      expect(one.meaning, 'ajo');
+      final word = one.wordsOf(one.regions.first).single;
+      expect(word.testimonies, hasLength(3));
+      expect(
+        wordPlaces(word),
+        'Sierra o Meseta · Voz de Santa Cruz Tanaco; también en Nurio',
+      );
+      expect(one.wordsOf(one.regions.last), isEmpty);
     },
   );
-
-  test('compara solo las palabras del significado pedido', () async {
-    await db.update(
-      'words',
-      {'community_id': '160650006'},
-      where: 'id IN (?, ?)',
-      whereArgs: ['lathrop-2007-002', 'lathrop-2007-006'],
-    );
-    final useCase = GetVoicesMapUseCase(MapRepositoryImpl(db, FileBundle()));
-    final all = await useCase();
-    expect(all.wordsOf(all.communities.single), hasLength(2));
-    final one = await useCase(conceptId: 'concept-lathrop-2007-002');
-    expect(one.meaning, 'ajo');
-    final word = one.wordsOf(one.communities.single).single;
-    expect(word.wordPur, 'ajusï');
-    expect(word.communityName, 'Nurio');
-  });
 }

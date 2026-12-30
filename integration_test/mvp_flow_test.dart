@@ -85,7 +85,8 @@ void main() {
     await tester.tap(find.text('Mapa de voces'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('community-160650006')), findsOneWidget);
-    expect(find.text('Nurio'), findsOneWidget);
+    expect(find.byKey(const Key('community-160240004')), findsOneWidget);
+    expect(find.text('Sierra o Meseta'), findsWidgets);
     await capture('09-map');
     expect(tester.takeException(), isNull);
   });

@@ -10,6 +10,7 @@ import 'package:juchari_uandakua/features/audio/presentation/pronunciation_contr
 import 'package:juchari_uandakua/features/credits/presentation/credits_providers.dart';
 import 'package:juchari_uandakua/features/dictionary/presentation/providers/dictionary_providers.dart';
 import 'package:juchari_uandakua/features/favorites/presentation/favorites_providers.dart';
+import 'package:juchari_uandakua/features/dictionary/domain/entities/word.dart';
 import '../../support/fake_repositories.dart';
 
 class FakePlayer implements PronunciationPlayer {
@@ -73,10 +74,25 @@ void main() {
                 'texto A',
                 'prueba',
                 'nature',
-                audioAsset: 'a',
-                isReviewed: true,
+                origin: WordOrigin.loan,
+                testimonies: const [
+                  Testimony(
+                    communityId: '1',
+                    communityName: 'Pueblo A',
+                    regionId: 'r',
+                    regionName: 'Región R',
+                    audioAsset: 'a',
+                    isReviewed: true,
+                  ),
+                ],
               ),
-              TestWord('two', 'texto B', 'otra', 'nature'),
+              TestWord(
+                'two',
+                'texto B',
+                'prueba',
+                'nature',
+                conceptId: 'concept-one',
+              ),
             ]),
           ),
           favoritesRepositoryProvider.overrideWithValue(
@@ -88,6 +104,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.text('Región R · Voz de Pueblo A'), findsOneWidget);
     // La palabra sin grabación no ofrece un botón que no funcionaría.
     expect(find.byTooltip('Escuchar texto B'), findsNothing);
     await tester.tap(find.byTooltip('Escuchar texto A'));
@@ -106,10 +123,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('No pudimos reproducir esta voz.'), findsOneWidget);
     expect(find.text('Escuchar'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Revisada por otra persona hablante.'),
-      200,
-      scrollable: find.byType(Scrollable).last,
-    );
+    expect(find.text('Palabra adaptada del español.'), findsOneWidget);
+    expect(find.text('Voz de Pueblo A · confirmada'), findsOneWidget);
+    // La otra forma del mismo significado se ofrece desde el detalle.
+    expect(find.text('También se dice'), findsOneWidget);
+    expect(find.text('texto B'), findsOneWidget);
   });
 }

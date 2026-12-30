@@ -1,6 +1,6 @@
 // Pasa la hoja de captura y sus grabaciones a la app.
 //
-//   dart run tool/import_words.dart docs/content/privado/primeras-10-nurio.csv
+//   dart run tool/import_words.dart docs/content/privado/piloto-nurio.csv
 //
 // --revisar         muestra el resultado sin cambiar archivos.
 // --con-pendientes  incluye palabras sin revisar, solo para probar en tu
@@ -11,6 +11,7 @@ import 'dart:typed_data';
 import 'src/word_importer.dart';
 
 const _catalogPath = 'assets/content/catalog.json';
+const _meanings = 'docs/content/significados-base.csv';
 const _recordings = 'docs/content/privado/audios';
 const _options = {'--revisar', '--con-pendientes'};
 
@@ -57,6 +58,7 @@ void _run(String sheet, Set<String> options) {
   final includePending = options.contains('--con-pendientes');
   final result = importWords(
     catalogJson: File(_catalogPath).readAsStringSync(),
+    meaningsCsv: File(_meanings).readAsStringSync(),
     csv: csv,
     readAudio: (name) => recordings[name]?.readAsBytesSync(),
     now: DateTime.now(),

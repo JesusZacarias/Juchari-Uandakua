@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:juchari_uandakua/core/database/app_database.dart';
+import 'package:juchari_uandakua/core/database/schema.dart';
 import 'package:juchari_uandakua/features/dictionary/data/data_sources/dictionary_local_data_source_impl.dart';
 import 'package:juchari_uandakua/features/favorites/data/sqlite_favorites_repository.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -72,9 +73,9 @@ void main() {
   });
   tearDown(() => directory.delete(recursive: true));
 
-  test('migrar de v1 a v2 conserva favoritos, palabras y ejemplos', () async {
+  test('migrar desde v1 conserva favoritos, palabras y ejemplos', () async {
     var db = await initDatabase(databasePath: path, seedJson: seed);
-    expect(await db.getVersion(), 2);
+    expect(await db.getVersion(), 3);
     final favorites = await SqliteFavoritesRepository(db).getFavorites();
     expect(
       favorites.map((word) => (word.id, word.wordPur, word.wordEs)),
@@ -95,6 +96,62 @@ void main() {
     await db.close();
     db = await initDatabase(databasePath: path, seedJson: seed);
     expect(await SqliteFavoritesRepository(db).getFavorites(), hasLength(2));
+    await db.close();
+  });
+
+  test('migrar de v2 a v3 conserva favoritos y separa testimonios', () async {
+    final v2 = '${directory.path}/v2.db';
+    final old = await openDatabase(
+      v2,
+      version: 2,
+      onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
+      onCreate: (db, _) => createSchemaV2(db),
+    );
+    await old.insert('communities', {
+      'id': '160650006',
+      'name': 'Nurio',
+      'municipality': 'Paracho',
+      'region': 'Meseta',
+      'latitude': 19.6,
+      'longitude': -102.1,
+    });
+    await old.insert('categories', {
+      'id': 'seed-nature',
+      'name_es': 'Naturaleza y alimentos',
+      'name_pur': '',
+    });
+    await old.insert('concepts', {
+      'id': 'local-concept',
+      'meaning_es': 'prueba',
+      'search_es': 'prueba',
+      'category_id': 'seed-nature',
+    });
+    await old.insert('words', {
+      'id': 'local-only',
+      'concept_id': 'local-concept',
+      'community_id': '160650006',
+      'word_pur': 'texto de prueba',
+      'search_pur': 'texto de prueba',
+      'audio_asset': 'assets/audio/prueba.m4a',
+      'review_status': 'revisada',
+      'create_at': '2026-10-18T00:00:00.000Z',
+    });
+    await old.insert('favorites', {
+      'word_id': 'local-only',
+      'created_at': '2026-10-19T00:00:00.000Z',
+    });
+    await old.close();
+
+    final db = await initDatabase(databasePath: v2, seedJson: seed);
+    expect(await db.getVersion(), 3);
+    final word = (await SqliteFavoritesRepository(db).getFavorites()).single;
+    expect(word.id, 'local-only');
+    final testimony = word.testimonies.single;
+    expect(testimony.communityName, 'Nurio');
+    expect(testimony.regionName, 'Sierra o Meseta');
+    expect(testimony.isReviewed, isTrue);
+    expect(word.voiceIn('sierra'), 'assets/audio/prueba.m4a');
+    expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty);
     await db.close();
   });
 }
